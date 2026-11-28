@@ -3,6 +3,7 @@
 Automated daily Facebook Reel for the **Diabetic Eats** page (Metricool brand/blogId `8110748`, timezone `Asia/Karachi`).
 
 ## Audience & strategy
+- **December 2026 pause (Sheraz, 2026-11-28):** no December reels are scheduled until November's posts have been analysed on/after Dec 1 and improvements agreed. When December resumes, post only until **Dec 20** — Metricool Free plan = 20 published posts/month (resets on the 1st). Never more than one post per day.
 - **International audience (mainly US/UK), not Pakistan.** US spelling, US/UK foods and holidays.
 - Post at **6:30 PM Asia/Karachi** (= 8:30 AM New York, 1:30 PM London, 5:30 AM California). Changed from 11 PM on 2026-11-22 at Sheraz's request, based on Metricool's Facebook best-time data.
 - Mostly **food** content (the page is "Diabetic Eats"): swaps, myth-busters, plate building, quick recipes, food comparisons, rankings, label reading, eating order, walking after meals. Occasional health topic. Tie into US calendar (holidays, seasons, game days).
