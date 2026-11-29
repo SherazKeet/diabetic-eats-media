@@ -1,0 +1,129 @@
+{
+ "style": "talk",
+ "voice": "af_heart",
+ "speed": 1.15,
+ "mascot": "🥦",
+ "bg_icons": [
+  "🛒",
+  "🔍",
+  "🥦",
+  "🍞",
+  "📦"
+ ],
+ "scenes": [
+  {
+   "say": "Stop checking the sugar line first. Read a food label in thirty seconds instead.",
+   "headline": "STOP CHECKING SUGAR FIRST",
+   "sub": "The 30-second label check",
+   "character": "🍞",
+   "with": [
+    "🔍"
+   ],
+   "accent": "#B6F35C",
+   "mood": "surprised"
+  },
+  {
+   "say": "Step one: serving size. Every number is for one serving, and a package can hold several.",
+   "headline": "1. SERVING SIZE",
+   "items": [
+    [
+     "🥄",
+     "Numbers = 1 serving"
+    ],
+    [
+     "📦",
+     "Box may hold several"
+    ],
+    [
+     "✖️",
+     "Eat 2? Double it"
+    ]
+   ],
+   "accent": "#B6F35C"
+  },
+  {
+   "say": "Step two: total carbs, not just sugars. Total carbs include sugar, starch and fiber.",
+   "headline": "2. TOTAL CARBS",
+   "swap": [
+    [
+     "🍬",
+     "Sugars only"
+    ],
+    [
+     "🍞",
+     "Total carbs"
+    ]
+   ],
+   "accent": "#FFC93C"
+  },
+  {
+   "say": "Step three: fiber and added sugars. Aim for more fiber, and less added sugar.",
+   "headline": "3. FIBER AND ADDED SUGAR",
+   "items": [
+    [
+     "🥦",
+     "More fiber"
+    ],
+    [
+     "🍭",
+     "Less added sugar"
+    ]
+   ],
+   "accent": "#B6F35C"
+  },
+  {
+   "say": "But here's the shortcut most people miss. The percent daily value column.",
+   "headline": "THE SECRET SHORTCUT",
+   "sub": "The % Daily Value column",
+   "emoji": [
+    "🍎",
+    "🥕"
+   ],
+   "faces": true,
+   "accent": "#FFC93C",
+   "mood": "surprised"
+  },
+  {
+   "say": "Five percent or less is low. Twenty percent or more is high.",
+   "headline": "THE 5-20 RULE",
+   "stat": [
+    [
+     "Low",
+     "5%"
+    ],
+    [
+     "High",
+     "20%"
+    ]
+   ],
+   "accent": "#FF7A59"
+  },
+  {
+   "say": "The daily value for fiber is twenty eight grams. For added sugars, fifty.",
+   "headline": "DAILY VALUES",
+   "sub": "On a 2,000-calorie diet",
+   "stat": [
+    [
+     "Fiber",
+     "28g"
+    ],
+    [
+     "Added sugars",
+     "50g"
+    ]
+   ],
+   "accent": "#B6F35C"
+  },
+  {
+   "say": "Serving size, total carbs, then fiber. Thirty seconds, and you shop smarter.",
+   "headline": "SERVING. CARBS. FIBER.",
+   "character": "🥦",
+   "with": [
+    "🛒"
+   ],
+   "accent": "#B6F35C",
+   "mood": "happy",
+   "footer": "Educational only. Not medical advice."
+  }
+ ]
+}
