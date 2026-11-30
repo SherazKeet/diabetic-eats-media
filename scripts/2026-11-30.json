@@ -1,0 +1,119 @@
+{
+ "style": "quiz",
+ "voice": "af_heart",
+ "speed": 1.15,
+ "mascot": "🥦",
+ "bg_icons": [
+  "🍪",
+  "🍫",
+  "🍬",
+  "❓",
+  "🔍"
+ ],
+ "scenes": [
+  {
+   "say": "True or false? Sugar free cookies have no carbs.",
+   "headline": "TRUE OR FALSE?",
+   "quiz": {
+    "statement": "Sugar-free cookies have no carbs.",
+    "label": "TRUE OR FALSE?",
+    "character": [
+     "🍪",
+     "surprised"
+    ]
+   },
+   "accent": "#FFD600"
+  },
+  {
+   "say": "Myth! Sugar free just means no sugar. It's still made with flour, and flour is carbs.",
+   "headline": "STILL HAS CARBS",
+   "sub": "Sugar-free is not carb-free",
+   "reveal": {
+    "answer": "myth",
+    "statement": "Sugar-free cookies have no carbs"
+   },
+   "accent": "#FFD600"
+  },
+  {
+   "say": "One popular brand: three cookies, zero grams of sugar, but twenty grams of carbs.",
+   "headline": "3 SUGAR-FREE COOKIES",
+   "sub": "One popular brand's label",
+   "stat": [
+    [
+     "SUGAR",
+     "0g"
+    ],
+    [
+     "CARBS",
+     "20g"
+    ]
+   ],
+   "accent": "#FFD600"
+  },
+  {
+   "say": "Round two is the sneaky one. Sugar alcohols don't count at all?",
+   "headline": "ROUND TWO",
+   "quiz": {
+    "statement": "Sugar alcohols don't count at all.",
+    "label": "ROUND TWO",
+    "character": [
+     "🍫",
+     "surprised"
+    ]
+   },
+   "accent": "#FFD600"
+  },
+  {
+   "say": "Myth! Sugar alcohols like maltitol are still carbs. They can raise blood sugar, just less than sugar.",
+   "headline": "THEY STILL COUNT",
+   "sub": "Less than sugar, but not zero",
+   "reveal": {
+    "answer": "myth",
+    "statement": "Sugar alcohols don't count"
+   },
+   "accent": "#FFD600"
+  },
+  {
+   "say": "And eat too many, and you may get gas, bloating, and a very unhappy stomach.",
+   "headline": "TOO MANY? OUCH",
+   "emoji": [
+    "🍫",
+    "🧁"
+   ],
+   "faces": true,
+   "mood": "sad",
+   "accent": "#FFD600"
+  },
+  {
+   "say": "So flip the box. Check the serving size and the total carbs, not the sugar free claim.",
+   "headline": "FLIP THE BOX",
+   "items": [
+    [
+     "🍽️",
+     "Serving size"
+    ],
+    [
+     "🔍",
+     "Total carbs"
+    ],
+    [
+     "🚫",
+     "Ignore the claim"
+    ]
+   ],
+   "accent": "#FFD600"
+  },
+  {
+   "say": "Sugar free treats can fit. Just remember, sugar free does not mean carb free.",
+   "headline": "SUGAR-FREE IS NOT CARB-FREE",
+   "character": "🍪",
+   "with": [
+    "🍫",
+    "🧁"
+   ],
+   "mood": "happy",
+   "accent": "#FFD600",
+   "footer": "Educational only. Not medical advice."
+  }
+ ]
+}
