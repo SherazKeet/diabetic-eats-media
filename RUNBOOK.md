@@ -44,7 +44,7 @@ Every reel uses one of 5 styles (top-level `"style"` in the script). Each has it
 | 2026-11-27 | "Is fruit bad for diabetes?" — myth or fact (DONE; avoided juice angle — page covered juice vs whole fruit on 2026-11-10) | quiz |
 | 2026-11-28 | Breakfast mistakes → build a better breakfast plate (DONE) | kitchen |
 | 2026-11-29 | Read a nutrition label in 30 seconds (DONE) | talk |
-| 2026-11-30 | "Sugar-free" doesn't mean carb-free | quiz |
+| 2026-11-30 | "Sugar-free" doesn't mean carb-free (DONE) | quiz |
 After the plan ends, pick a new topic following the strategy above, choose its style with the rules above, and add both to this table. Keep a healthy mix — roughly 1–2 recipes/plates (`kitchen`) per week.
 
 ## Daily steps
