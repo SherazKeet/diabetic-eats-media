@@ -1,10 +1,32 @@
-# Performance notes (updated by the daily run)
+# Performance notes
 
-## Baseline (reels Oct 26 – Nov 20, before the new style)
-- Views per reel: 11–241, most 150–240. Likes/comments: ~0–1 per reel.
-- Best: CGM/ketone wearable news (241), low blood sugar 15-15 rule (215), "Rice lovers" (213), daily foot check (198).
-- Worst: drink quiz (11), oral health (34).
-- Old reels were posted at 4–6 PM PKT with long captions and source lists.
+## November review (2026-12-01) — new-style reels, Nov 21–30
+| Reel | Style | Views | Likes | Avg watch |
+|---|---|---|---|---|
+| Popcorn vs chips | fight | **455** | **5** | **6 s** |
+| Honey vs sugar | animated v1 | 270 | 1 | 5 s |
+| Breakfast plate | kitchen | 264 | 0 | 4 s |
+| Eating order | animated v2 | 251 | 0 | 4 s |
+| Is fruit bad? | quiz | 244 | 1 | 4 s |
+| Pie ranking | countdown | 240 | 0 | 5 s |
+| Food labels | talk | 227 | 0 | 4 s |
+| Thanksgiving sides | animated v2 | 222 | 0 | 4 s |
+| Walk after dinner | talk | 199 | 0 | 3 s |
+| Sugar-free cookies | quiz | 103 (still collecting) | 0 | 2 s |
+Old text-slide reels (Oct 26 – Nov 20): mostly 150–245 views, 1–2 s avg watch.
 
 ## Learnings
-- (none yet — fill in after the first new-style reels have 24 h of data)
+- **Food Fight is the clear winner**: ~1.9× the views of any other reel, the only one with real likes (5), longest watch (6 s) and 2.3× the total watch time. A head-to-head between two familiar foods + "which wins?" + rounds/score gives viewers a reason to stay to the end.
+- Every other style landed in the same **200–265 view band** — the new visuals roughly doubled watch time vs the old text slides (2 s → 4–5 s) but didn't break Facebook's test-audience ceiling on their own.
+- **Habit/how-to topics did worst** (walk after dinner 199, food labels 227). Concrete, recognizable foods beat abstract advice.
+- **Watch time is still the bottleneck**: ~4 s of 35–40 s (≈10–12%). The best reel was the shortest (35 s) and opened with two foods on screen and a direct question.
+- **Comments ≈ 0** (the only comment on each reel is our own first comment). Caption questions buried under the text don't drive replies — a simple pick-a-side question works better.
+- Followers 33 → 39 during November (+6).
+- Small sample: one reel per style for most styles, so treat style rankings as directional and keep testing.
+
+## What we changed for December
+- More Food Fights (about every other day), and "A vs B" framing inside other styles where it fits.
+- Live scoreboard in fights (0-0 → 3-1) to keep people watching for the result.
+- On-screen gold "pick a side" prompt on the final scene (`ask`), the first comment is now the pick-a-side question, and the caption starts with it.
+- Target 30–35 s (7–8 scenes).
+- Metrics loop switched back on: each run updates `posted.md` and these learnings.

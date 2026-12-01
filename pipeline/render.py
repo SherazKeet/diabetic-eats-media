@@ -555,6 +555,19 @@ def sc_fight(c):
                     paste_c(c.layer, emoji_img("⚡", 90).rotate(15 if k else -15, expand=True), 540 + dx, cy - 120)
         paste_c(c.layer, scaled(vs, s), 540, cy - 10)
         c.shake_at = c.flash_at = 0.47
+    sb = c.sc.get("_score")
+    if sb:
+        (b0, b1), (a0, a1) = sb
+        nb = len(bars[:3]); done_t = 0.35 + max(0, nb-1)*0.45 + 0.85
+        after = (ta >= done_t) or not bars
+        l_s, r_s = (a0, a1) if after else (b0, b1)
+        pop = 1 + 0.35*(1 - ease_out((ta - done_t)/0.3)) if (bars and ta >= done_t and (a0, a1) != (b0, b1)) else 1.0
+        board = Image.new("RGBA", (400, 96), (0, 0, 0, 0)); bd = ImageDraw.Draw(board)
+        bd.rounded_rectangle([0, 0, 399, 95], 48, fill=(0, 0, 0, 150), outline=GOLD, width=4)
+        board.alpha_composite(emoji_img(f["left"][0], 64), (30, 16))
+        board.alpha_composite(emoji_img(f["right"][0], 64), (306, 16))
+        bd.text((200, 50), f"{l_s} - {r_s}", font=font(FONT_HEAD, 66), fill=WHITE, anchor="mm")
+        paste_c(c.layer, scaled(board, pop), 540, 255)
     y_bars = 780 + c.head_h + (25 if c.head_h else 0)
     flab = font(FONT_BOLD, 38); fval = font(FONT_HEAD, 58); maxlen = 330
     for k, bar in enumerate(bars[:3]):
@@ -778,6 +791,23 @@ def render_scene(sc, idx, dur, total_before, total, out, style, bg_icons, mouth,
             yb = top_text + int(lh*len(hlines)) + 20 + int((1-a)*30)
             for li, line in enumerate(slines):
                 c.dr.text((W//2, yb + li*68), line, font=fsub, fill=st["sub"] + (int(255*a),), anchor="mt")
+        if sc.get("ask"):
+            aa = ease_out_back((t - min(1.2, dur*0.4))/0.4)
+            if aa > 0:
+                if "askimg" not in c.cache:
+                    ask = sc["ask"]; fa = font(FONT_BOLD, 44)
+                    txt = ask.get("text", "") if isinstance(ask, dict) else str(ask)
+                    ems = (ask.get("emoji", []) if isinstance(ask, dict) else []) + ["👇"]
+                    tw = fa.getlength(txt); wpx = int(tw + 60 + len(ems)*70 + 20)
+                    im = Image.new("RGBA", (wpx, 96), (0, 0, 0, 0)); idr = ImageDraw.Draw(im)
+                    idr.rounded_rectangle([0, 0, wpx-1, 95], 48, fill=GOLD)
+                    idr.text((30, 48), txt, font=fa, fill=INK, anchor="lm")
+                    x = 30 + tw + 20
+                    for e in ems:
+                        im.alpha_composite(emoji_img(e, 58), (int(x), 19)); x += 70
+                    c.cache["askimg"] = im if im.width <= W - 60 else scaled(im, (W - 60)/im.width)
+                bob = math.sin(t*4)*4
+                paste_c(c.layer, scaled(c.cache["askimg"], aa), W//2, 1250 + bob)
         for conf, t0 in c.confetti: conf.draw(c.dr, c.ta - t0)
         ea = 1.0 if idx == 0 else ease_out(t/0.2)
         dx = dy = 0
@@ -847,6 +877,17 @@ def main(script_path, out_path):
         mouths.append(mouth_track(tm, n, lead, e))
     full = np.concatenate([np.pad(a, (0, max(0, int(d*sr)-len(a))))[:int(d*sr)] for a, d in zip(auds, durs)])
     sf.write(f"{work}/voice.wav", full, sr)
+    if any(s.get("fight", {}).get("bars") for s in sc["scenes"]):      # running scoreboard for fights
+        L = R = 0
+        for s in sc["scenes"]:
+            if "fight" not in s: continue
+            b = (L, R)
+            for bar in s["fight"].get("bars", []):
+                lv, rv = float(bar[1]), float(bar[2]); better = bar[4] if len(bar) > 4 else "high"
+                if lv == rv: continue
+                if (lv > rv) == (better == "high"): L += 1
+                else: R += 1
+            s["_score"] = (b, (L, R))
     bg_icons = sc.get("bg_icons", DEFAULT_BG_ICONS)
     total = sum(durs); before = 0; files = []
     only = os.environ.get("ONLY")
