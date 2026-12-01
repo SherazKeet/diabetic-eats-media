@@ -11,5 +11,6 @@ python3 build.py "$SCRIPT"
 node song.js
 node engine/render.js video
 node engine/render.js mux
-cp out/studio.mp4 "$OUT"
+# compress for upload (engine master is very high bitrate)
+ffmpeg -loglevel error -y -i out/studio.mp4 -c:v libx264 -crf 21 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$OUT"
 echo "reel ready: $OUT ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")s)"
