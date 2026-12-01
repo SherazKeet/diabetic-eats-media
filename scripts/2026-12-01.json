@@ -1,0 +1,11 @@
+{"style":"showdown","voice":"af_heart","speed":1.12,"bg_icons":["🥣","🌽","☕","🍓"],
+"title":"Spike Showdown #1: Oatmeal vs Corn Flakes",
+"scenes":[
+{"say":"Oatmeal or corn flakes. Which breakfast spikes your blood sugar more? Pick A or B.","headline":"WHICH SPIKES MORE?","fight":{"left":["🥣","OATMEAL"],"right":["🌽","CORN FLAKES"],"guess":true},"dee":"corner"},
+{"say":"Round one, carbs. In the same one fifty calorie bowl, oats have twenty seven grams. Corn flakes, thirty six.","headline":"ROUND 1/3 · CARBS","fight":{"left":["🥣","OATMEAL"],"right":["🌽","CORN FLAKES"],"bars":[["CARBS",27,36,"g","low"]]}},
+{"say":"Round two, fiber. Oats bring four grams. Corn flakes? About one.","headline":"ROUND 2/3 · FIBER","fight":{"left":["🥣","OATMEAL"],"right":["🌽","CORN FLAKES"],"bars":[["FIBER",4,1,"g","high"]]}},
+{"say":"Now the big one. Corn flakes digest fast and spike high. Rolled oats rise slower.","headline":"ROUND 3/3 · SPIKE","curve":{"left":["🥣","ROLLED OATS",0.5],"right":["🌽","CORN FLAKES",0.95]}},
+{"say":"Oatmeal wins, three to zero!","headline":"OATMEAL WINS","fight":{"left":["🥣","OATMEAL"],"right":["🌽","CORN FLAKES"],"winner":"left"}},
+{"say":"One catch. Instant oatmeal packets spike almost like corn flakes. Choose rolled or steel cut oats.","headline":"ROLLED, NOT INSTANT","character":"🥣","gesture":"pointUp"},
+{"say":"Spike or nah? Tell me, team oats or team flakes?","headline":"SPIKE OR NAH?","swap":[["🌽","Corn flakes"],["🥣","Rolled oats"]],"ask":{"text":"TEAM OATS OR FLAKES?","emoji":["🥣","🌽"]},"footer":"Educational only. Not medical advice."}
+]}
