@@ -1,0 +1,6 @@
+{"style":"tier","voice":"af_heart","speed":1.12,"bg_icons":["🥚","🥣","🍩"],
+"scenes":[
+{"say":"Ranking breakfast foods for blood sugar.","tier":{"title":"BREAKFAST TIER LIST"}},
+{"say":"Eggs. Almost zero carbs. S tier.","headline":"EGGS: S TIER","tier":{"add":["🥚","EGGS","S"]}},
+{"say":"Donuts. F tier, sorry.","headline":"DONUTS: F TIER","tier":{"add":["🍩","DONUT","F"]}}
+]}

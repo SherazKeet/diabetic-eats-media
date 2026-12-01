@@ -22,7 +22,7 @@
   const PROG = {
     talk: ['F', 'C', 'Dm', 'Bb'], fight: ['Dm', 'Bb', 'C', 'A'], quiz: ['Am', 'F', 'C', 'G'],
     kitchen: ['Fmaj7', 'Em7', 'Dm7', 'Cmaj7'], countdown: ['Dm', 'Bb', 'F', 'C'],
-  }[TL.style] || ['F', 'C', 'Dm', 'Bb'];
+  }[({ showdown: 'fight', guess: 'quiz', swap: 'talk', tier: 'countdown', plate: 'kitchen', fixer: 'kitchen' })[TL.style] || TL.style] || ['F', 'C', 'Dm', 'Bb'];
   const TABLE = {
     F: { notes: ['F3', 'A3', 'C4'], bass: 'F2' }, C: { notes: ['E3', 'G3', 'C4'], bass: 'C2' }, Dm: { notes: ['D3', 'F3', 'A3'], bass: 'D2' },
     Bb: { notes: ['D3', 'F3', 'Bb3'], bass: 'Bb1' }, A: { notes: ['C#3', 'E3', 'A3'], bass: 'A1' }, Am: { notes: ['C3', 'E3', 'A3'], bass: 'A1' },

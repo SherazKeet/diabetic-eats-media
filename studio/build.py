@@ -19,8 +19,10 @@ import render as R  # reuse phoneme → mouth-shape mapping (VIS / mouth_track)
 
 FPS = 30
 TTS = os.environ.get("TTS_DIR", "/home/claude/tts")
-STYLE_BPM = {"talk": 104, "fight": 140, "quiz": 92, "kitchen": 84, "countdown": 124}
-STYLE_GENRE = {"talk": "afrobeats", "fight": "chiptune", "quiz": "boombap", "kitchen": "lofi", "countdown": "edm"}
+STYLE_BPM = {"talk": 104, "fight": 140, "quiz": 92, "kitchen": 84, "countdown": 124,
+             "showdown": 140, "guess": 96, "swap": 104, "fixer": 100, "tier": 124, "plate": 84}
+STYLE_GENRE = {"talk": "afrobeats", "fight": "chiptune", "quiz": "boombap", "kitchen": "lofi", "countdown": "edm",
+               "showdown": "chiptune", "guess": "boombap", "swap": "afrobeats", "fixer": "orchestral", "tier": "edm", "plate": "lofi"}
 LEAD, TAIL = 0.12, 0.38          # silence before / after each scene's line
 PUNCT = set(".,!?;:—…\"'()-“”")
 
@@ -55,6 +57,22 @@ def scene_events(sc, t0, dur):
             for k in range(len(f["bars"][:2])): ev.append(("bar", t0 + 0.55 + k*0.6 + 0.8))
             ev.append(("point", t0 + 0.55 + (len(f["bars"][:2]) - 1)*0.6 + 1.0))
         else: ev.append(("slam", t0 + 0.45))
+    if "curve" in sc:
+        draw = min(2.6, dur*0.55)
+        ev += [("draw", t0 + 0.35), ("whoomp", t0 + 0.35 + draw + 0.05)]
+        if sc["curve"].get("score", True): ev.append(("point", t0 + 0.35 + draw + 0.25))
+    if "guess" in sc:
+        if sc["guess"].get("reveal"): ev += [("drum", t0 + 0.05), ("ding", t0 + 0.6)]
+        else:
+            for s_ in range(3): ev.append(("tick", t0 + 0.4 + s_*max(0.5, (dur - 0.8)/3)))
+    if "cubes" in sc:
+        for k in range(max(1, min(24, int(sc["cubes"].get("n", 1))))): ev.append(("cube", t0 + 0.3 + k*0.09 + 0.3))
+    if "tier" in sc:
+        ev.append(("thud", t0 + 0.6) if sc["tier"].get("add") else ("pop", t0 + 0.2))
+    if "grid" in sc:
+        for k in range(len(sc["grid"][:4])): ev.append(("pop", t0 + 0.25 + k*0.35 + 0.1))
+    if "fight" in sc and sc["fight"].get("guess") and not sc["fight"].get("bars") and not sc["fight"].get("winner"):
+        for s_ in range(3): ev.append(("tick", t0 + 1.0 + s_*max(0.5, (dur - 1.3)/3)))
     if "quiz" in sc:
         for s in range(3): ev.append(("tick", t0 + 0.6 + s*max(0.5, (dur - 1.0)/3)))
     if "reveal" in sc: ev.append(("stamp", t0 + 0.35))
@@ -105,7 +123,9 @@ def main(script_path):
             ch = words[c0:c0+6]
             subtitles.append({"t": ch[0]["t"], "end": ch[-1]["end"] + 0.25, "text": " ".join(w["w"] for w in ch), "words": ch})
         sd = dict(s); sd.update({"i": i, "t0": round(t, 3), "t1": round(t + dur, 3)})
-        if sd.get("headline"): sd["headline"] = " ".join(sd["headline"].replace("≠", " ISN'T ").split())
+        def _clean(x): return " ".join(str(x).replace("≠", " ISN'T ").replace("≈", "ABOUT ").replace("~", "ABOUT ").split())
+        if sd.get("headline"): sd["headline"] = _clean(sd["headline"])
+        if isinstance(sd.get("cubes"), dict) and sd["cubes"].get("label"): sd["cubes"]["label"] = _clean(sd["cubes"]["label"])
         scenes.append(sd)
         if i > 0: events.append({"k": "cut", "t": round(t, 3)})
         events += scene_events(s, t, dur)

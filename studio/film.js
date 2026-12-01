@@ -12,13 +12,16 @@
   const GOLD = '#FFD23F', GOOD = '#5DBB63', BAD = '#E8604C';
 
   // ---------- look per style ----------
-  const LOOK = {
+  const LOOKS = {
     talk:      { bg: ['#FFF4DE', '#F6D9A8'], ink: INK, head: '#2B2118', accent: '#3E9B4F', sub: '#6B4A2E', dark: false, rays: null },
     fight:     { bg: 'split', ink: '#FFFFFF', head: '#FFF8E6', accent: GOLD, sub: '#FFE9C2', dark: true, rays: 'rgba(255,255,255,0.07)' },
     quiz:      { bg: ['#2B3A8C', '#141A45'], ink: '#FFFFFF', head: '#FFF8E6', accent: GOLD, sub: '#D7DEFF', dark: true, rays: 'rgba(255,255,255,0.06)' },
     kitchen:   { bg: ['#FFF7EA', '#FFD9AE'], ink: INK, head: '#4E2C14', accent: '#E07B28', sub: '#7D502D', dark: false, rays: null, gingham: true },
     countdown: { bg: ['#FF8A3D', '#A51C62'], ink: '#FFFFFF', head: '#FFFFFF', accent: GOLD, sub: '#FFECE2', dark: true, rays: 'rgba(255,255,255,0.10)' },
-  }[TL.style] || {};
+    fixer:     { bg: ['#EEF9F4', '#C9EBDD'], ink: INK, head: '#1F3B33', accent: '#16A085', sub: '#2F5F52', dark: false, rays: null, grid: true },
+  };
+  const ALIAS = { showdown: 'fight', guess: 'quiz', swap: 'talk', tier: 'countdown', plate: 'kitchen' };
+  const LOOK = LOOKS[ALIAS[TL.style] || TL.style] || LOOKS.talk;
 
   // ---------- the presenter: Dee, a friendly dietitian (matches the narrator's voice) ----------
   const DEE = { skin: '#E0AC8A', hair: '#3B2416', hairStyle: 'long', glasses: 'round', glassesColor: '#5A3B2A',
@@ -101,6 +104,12 @@
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     }
     if (LOOK.rays) G.rays(ctx, CX, 640, { n: 18, r0: 230, r1: 2400, color: LOOK.rays, lw: 120, alpha: 1, spin: t * 0.12 });
+    if (LOOK.grid) {
+      ctx.save(); ctx.strokeStyle = 'rgba(22,160,133,0.12)'; ctx.lineWidth = 2;
+      for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.restore();
+    }
     if (LOOK.gingham) {
       for (let y = 1640; y < H; y += 56) for (let x = 0; x < W; x += 56) {
         ctx.fillStyle = ((x / 56 + y / 56) % 2) ? 'rgba(220,90,80,0.85)' : 'rgba(255,245,235,0.9)'; ctx.fillRect(x, y, 56, 56);
@@ -184,6 +193,7 @@
     });
     const aa = ease.outCubic(clamp((u - 0.45) / 0.35));
     if (aa > 0) emoji(ctx, '➡️', CX + Math.sin(t * 6) * 10, cy, 110 * aa);
+    if (sc.badge) pillTxt(ctx, sc.badge, W - 290, cy + 290, { bg: LOOK.accent, fg: '#FFFFFF', size: 40, scale: pop(u - 1.6, 0.35), seed: 39 });
     const s1 = pop(u - 1.25, 0.3), s2 = pop(u - 1.45, 0.3);
     if (s1 > 0) emoji(ctx, '❌', 270 + 150, cy - 210, 110 * s1, { rot: -0.15 });
     if (s2 > 0) emoji(ctx, '✅', W - 290 + 150, cy - 210, 110 * s2, { rot: 0.15 });
@@ -206,12 +216,15 @@
   }
 
   const fmt = (v) => (Math.abs(v - Math.round(v)) > 1e-6 ? v.toFixed(1).replace(/\.0$/, '') : String(Math.round(v)));
+  const hasFight = TL.scenes.some((s) => s.fight && s.fight.bars && s.fight.bars.length);
+  const fightSides = (TL.scenes.find((s) => s.fight) || {}).fight;
   function fightScore(sc) {
     let L = 0, R = 0;
     for (const s of TL.scenes) {
-      if (!s.fight) continue;
+      if (!s.fight && !(s.curve && s.curve.score !== false && hasFight)) continue;
+      if (s.curve) { const before = [L, R]; const lp = +s.curve.left[2], rp = +s.curve.right[2]; if (lp < rp) L++; else if (rp < lp) R++; if (s === sc) return { before, after: [L, R] }; continue; }
       const before = [L, R];
-      for (const b of s.fight.bars || []) {
+      for (const b of (s.fight ? s.fight.bars || [] : [])) {
         const lv = +b[1], rv = +b[2], better = b[4] || 'high'; if (lv === rv) continue;
         if ((lv > rv) === (better === 'high')) L++; else R++;
       }
@@ -223,7 +236,8 @@
     const f = sc.fight, bars = (f.bars || []).slice(0, 2), win = f.winner;
     const cy = 640;
     // scoreboard
-    const anyBars = TL.scenes.some((s) => s.fight && s.fight.bars && s.fight.bars.length);
+    const anyBars = false;
+    drawScore(ctx, sc, u, 0.55 + Math.max(0, bars.length - 1) * 0.6 + 1.0);
     if (anyBars) {
       const { before, after } = fightScore(sc);
       const done = 0.55 + Math.max(0, bars.length - 1) * 0.6 + 1.0;
@@ -250,7 +264,7 @@
         if (u > 0.5) emoji(ctx, '👑', x, yy + bob, 150, { rot: -0.15 });
         G.confetti(ctx, t, sc.t0 + 1.0, { n: 120, seed: 7, x0: 0, x1: W });
       }
-      pillTxt(ctx, isW ? 'WINNER!' : name, x, cy + 215, { bg: isW ? GOLD : col, fg: isW ? INK : '#FFFFFF', size: 42, scale: pop(u - 0.15, 0.35), seed: side === 'left' ? 71 : 72 });
+      pillTxt(ctx, isW ? 'WINNER!' : (f.guess ? (side === 'left' ? 'A · ' : 'B · ') + name : name), x, cy + 215, { bg: isW ? GOLD : col, fg: isW ? INK : '#FFFFFF', size: 42, scale: pop(u - 0.15, 0.35), seed: side === 'left' ? 71 : 72 });
     });
     if (!win && !bars.length) {
       const st = 0.3;
@@ -264,6 +278,7 @@
     } else if (!win) emoji(ctx, '⚡', CX, cy - 20, 100 + Math.sin(t * 12) * 8, { shadow: false });
     let y = headline(ctx, sc.headline, 950, u, { size: 96 });
     y += 30;
+    if (f.guess && !win && !bars.length) timerRing(ctx, CX, Math.max(1190, y + 100), sc.i === 0 ? t - sc.t0 : u, sc.t1 - sc.t0, 80);
     bars.forEach((b, k) => {
       const [label, lv0, rv0] = b, lv = +lv0, rv = +rv0, unit = b[3] || '', better = b[4] || 'high';
       const p = ease.outCubic(clamp((u - 0.55 - k * 0.6) / 0.8)); if (p <= 0) return;
@@ -354,6 +369,7 @@
       const tot = Math.min(3, badges.length);
       pillTxt(ctx, `${lab} ${val}`, CX + (k - (tot - 1) / 2) * 330, cy + R + 70, { bg: LOOK.accent, fg: '#FFFFFF', size: 38, scale: ba, seed: 130 + k });
     });
+    if (p.gauge !== undefined) { const g0 = p.gauge_from !== undefined ? +p.gauge_from : +p.gauge; gauge(ctx, 870, 345, lerp(g0, +p.gauge, ease.outCubic(clamp((u - 0.5) / 0.8)))); }
     headline(ctx, sc.headline, cy + R + 175, u, { size: 92 });
   }
 
@@ -379,7 +395,182 @@
     subline(ctx, sc.sub, y + 20, u);
   }
 
-  const KINDS = [['fight', sFight], ['quiz', sQuiz], ['reveal', sReveal], ['plate', sPlate], ['rank', sRank],
+
+  // ---------- shared bits for the research-based formats ----------
+  function timerRing(ctx, cx, cy, u, dur, r = 88) {
+    const frac = clamp(u / Math.max(0.5, dur - 0.3)), rem = 1 - frac;
+    G.ellipse(ctx, cx, cy, r, r, { fill: 'rgba(0,0,0,0.35)', lw: 0, seed: 301 });
+    ctx.save(); ctx.strokeStyle = GOLD; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath();
+    ctx.arc(cx, cy, r - 13, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.001, rem)); ctx.stroke(); ctx.restore();
+    const num = rem > 0.02 ? String(Math.max(1, Math.ceil(rem * 3))) : '?';
+    const pl = 1 + 0.3 * Math.max(0, 1 - ((frac * 3) % 1) / 0.25);
+    ctx.save(); ctx.translate(cx, cy + 4); ctx.scale(pl, pl);
+    G.text(ctx, num, 0, 0, { size: r * 1.1, fam: HEAD, weight: 400, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+    ctx.restore();
+  }
+  function drawScore(ctx, sc, u, doneT) {
+    if (!hasFight || !fightSides) return;
+    const { before, after } = fightScore(sc);
+    const changed = after[0] !== before[0] || after[1] !== before[1];
+    const [a0, a1] = (u >= doneT) ? after : before;
+    const bump = changed && u >= doneT ? 1 + 0.3 * Math.max(0, 1 - (u - doneT) / 0.3) : 1;
+    ctx.save(); ctx.translate(CX, 400); ctx.scale(bump, bump);
+    G.rrect(ctx, -210, -58, 420, 116, 58, { fill: 'rgba(20,12,30,0.75)', stroke: GOLD, lw: 5, seed: 61 });
+    emoji(ctx, fightSides.left[0], -140, 0, 70, { shadow: false }); emoji(ctx, fightSides.right[0], 140, 0, 70, { shadow: false });
+    G.text(ctx, `${a0} - ${a1}`, 0, 6, { size: 72, fam: HEAD, weight: 400, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+    ctx.restore();
+  }
+  // illustrative glucose response: baseline → peak (~30-45 min) → back by 2 h; bigger spikes rise faster and dip after
+  function curveY(x, peak) {
+    const xp = 0.34 - 0.1 * peak, a = 2.4;
+    let y = peak * Math.pow(Math.max(0, x) / xp, a) * Math.exp(a * (1 - x / xp));
+    if (peak > 0.7 && x > 0.55) y -= 0.1 * peak * Math.sin(clamp((x - 0.55) / 0.45) * Math.PI);
+    return y;
+  }
+  const curveDraw = (sc) => Math.min(2.6, (sc.t1 - sc.t0) * 0.55);
+  function sCurve(ctx, sc, t, u) {
+    const c = sc.curve, board = hasFight;
+    if (board) drawScore(ctx, sc, u, 0.35 + curveDraw(sc) + 0.25);
+    const hy = board ? 520 : 395;
+    const hEnd = headline(ctx, sc.headline || 'THE SPIKE', hy, u, { size: 84 });
+    const gx = 150, gw = 800, gy = Math.max(board ? 650 : 580, hEnd + 40), gh = Math.min(440, 1250 - 120 - gy);
+    const a = ease.outCubic(clamp(u / 0.3));
+    ctx.save(); ctx.globalAlpha *= a;
+    G.rrect(ctx, gx - 40, gy - 30, gw + 80, gh + 110, 30, { fill: LOOK.dark ? 'rgba(255,255,255,0.93)' : '#FFFFFF', stroke: INK, lw: 4, seed: 311 });
+    G.line(ctx, [[gx, gy], [gx, gy + gh]], { color: INK, lw: 5, seed: 312 });
+    G.line(ctx, [[gx, gy + gh], [gx + gw, gy + gh]], { color: INK, lw: 5, seed: 313 });
+    ctx.save(); ctx.setLineDash([12, 12]); ctx.strokeStyle = 'rgba(43,33,24,0.35)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(gx, gy + gh * 0.85); ctx.lineTo(gx + gw, gy + gh * 0.85); ctx.stroke(); ctx.restore();
+    [['0', 0], ['1 HR', 0.5], ['2 HR', 1]].forEach(([l, f]) => G.text(ctx, l, gx + gw * f, gy + gh + 38, { size: 30, fam: BODY, weight: 800, color: '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 }));
+    ctx.save(); ctx.translate(gx - 26, gy + gh / 2); ctx.rotate(-Math.PI / 2);
+    G.text(ctx, 'BLOOD SUGAR', 0, 0, { size: 28, fam: BODY, weight: 800, color: '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 }); ctx.restore();
+    G.text(ctx, c.note || 'ILLUSTRATIVE · TYPICAL RESPONSE', gx + gw, gy - 6, { size: 24, fam: BODY, weight: 600, color: '#8A7A6E', align: 'right', baseline: 'bottom', boil: 0 });
+    ctx.restore();
+    const p = clamp((u - 0.35) / curveDraw(sc));
+    const sides = [c.left, c.right], peaks = sides.map((s_) => +s_[2]);
+    sides.forEach(([e, lab, pk], k) => {
+      const hi = peaks[k] >= Math.max(...peaks) && peaks[0] !== peaks[1];
+      const col = peaks[0] === peaks[1] ? (k ? '#3F7BF0' : '#E8434F') : hi ? BAD : GOOD;
+      const N = 64, pts = [];
+      for (let i = 0; i <= N * p; i++) { const x = i / N; pts.push([gx + gw * x, gy + gh * 0.85 - curveY(x, +pk) * gh * 0.8]); }
+      if (pts.length > 1) G.line(ctx, pts, { color: col, lw: 12, seed: 320 + k, boil: 0.4 });
+      if (pts.length) { const tip = pts[pts.length - 1]; emoji(ctx, e, tip[0], tip[1] - 46, 74, { shadow: false }); }
+      const lx = CX + (k ? 1 : -1) * 225, ly = gy + gh + 120;
+      pillTxt(ctx, lab, lx, ly, { bg: col, fg: '#FFFFFF', size: 34, padX: 22, scale: pop(u - 0.2 - k * 0.15, 0.35), seed: 330 + k });
+    });
+    if (p >= 1 && peaks[0] !== peaks[1]) {
+      const k = peaks[0] > peaks[1] ? 0 : 1, xp = 0.34 - 0.1 * peaks[k];
+      const yTop = gy + gh * 0.85 - curveY(xp, peaks[k]) * gh * 0.8, yLow = gy + gh * 0.85 - curveY(xp, peaks[1 - k]) * gh * 0.8;
+      const s_ = pop(u - 0.35 - curveDraw(sc), 0.3);
+      if (s_ > 0) {
+        const ax = gx + gw * xp + 70;
+        G.line(ctx, [[ax, yLow - 6], [ax, yTop + 14]], { color: INK, lw: 6, seed: 340 });
+        G.line(ctx, [[ax - 16, yTop + 34], [ax, yTop + 10], [ax + 16, yTop + 34]], { color: INK, lw: 6, seed: 341 });
+        pillTxt(ctx, 'BIGGER SPIKE', ax + 150, (yTop + yLow) / 2, { bg: BAD, fg: '#FFFFFF', size: 30, padX: 18, scale: s_, seed: 342 });
+      }
+    }
+  }
+
+  function sGuess(ctx, sc, t, u) {
+    const g = sc.guess, opts = g.options || [], n = opts.length, reveal = !!g.reveal, ans = +g.answer;
+    pillTxt(ctx, g.label || 'GUESS THE CARBS', CX, 370, { bg: GOLD, size: 56, fam: HEAD, weight: 400, scale: pop(u, 0.4), seed: 351 });
+    emoji(ctx, g.item, CX, 610 + Math.sin(t * 2.4) * 12, 290 * pop(u - 0.05, 0.45), { rot: Math.sin(t * 1.7) * 0.06 });
+    if (g.note) G.text(ctx, g.note, CX, 800, { size: 52, fam: HAND, weight: 700, color: LOOK.sub, align: 'center', baseline: 'middle', boil: 0.4, stroke: LOOK.dark ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.85)', strokeW: 8 });
+    const gap = 26, cw = (W - 160 - (n - 1) * gap) / Math.max(1, n), y0 = 870, ch = 190;
+    const rv = reveal ? ease.outBack(clamp((u - 0.6) / 0.35), 2) : 0;
+    opts.forEach((o, k) => {
+      const a = pop(u - 0.15 - k * 0.12, 0.35); if (a <= 0) return;
+      const x = 80 + k * (cw + gap), right = reveal && k === ans, wrong = reveal && k !== ans && u > 0.6;
+      ctx.save(); ctx.translate(x + cw / 2, y0 + ch / 2); const sc_ = a * (right ? 1 + 0.1 * rv : 1); ctx.scale(sc_, sc_);
+      if (wrong) ctx.globalAlpha *= 0.45;
+      if (right && rv > 0) { const gl = ctx.createRadialGradient(0, 0, 0, 0, 0, cw); gl.addColorStop(0, 'rgba(255,214,0,0.6)'); gl.addColorStop(1, 'rgba(255,214,0,0)'); ctx.fillStyle = gl; ctx.fillRect(-cw, -cw, cw * 2, cw * 2); }
+      card(ctx, -cw / 2, -ch / 2, cw, ch, { seed: 360 + k, fill: right && rv > 0 ? '#E9FBEA' : '#FFFFFF', stroke: right && rv > 0 ? '#2FA84F' : INK, lw: right && rv > 0 ? 8 : 4 });
+      G.ellipse(ctx, -cw / 2 + 36, -ch / 2 + 36, 26, 26, { fill: LOOK.accent, stroke: INK, lw: 3, seed: 370 + k });
+      G.text(ctx, 'ABCD'[k], -cw / 2 + 36, -ch / 2 + 38, { size: 30, fam: HEAD, weight: 400, color: INK, align: 'center', baseline: 'middle', boil: 0 });
+      G.text(ctx, String(o), 0, 12, { size: n > 3 ? 54 : 66, fam: HEAD, weight: 400, color: INK, align: 'center', baseline: 'middle', boil: 0 });
+      ctx.restore();
+      if (wrong) emoji(ctx, '❌', x + cw - 30, y0 + 20, 56 * clamp((u - 0.6) / 0.2), { shadow: false });
+      if (right && rv > 0) emoji(ctx, '✅', x + cw - 26, y0 + 18, 70 * rv, { shadow: false });
+    });
+    if (!reveal) {
+      const frac = clamp(u / Math.max(0.5, sc.t1 - sc.t0 - 0.3));
+      const bx = sc.dee === 'corner' ? 280 : 140, bw = W - 140 - bx;
+      G.rrect(ctx, bx, 1100, bw, 26, 13, { fill: 'rgba(0,0,0,0.25)', lw: 0, seed: 380 });
+      G.rrect(ctx, bx, 1100, Math.max(26, bw * (1 - frac)), 26, 13, { fill: GOLD, stroke: INK, lw: 3, seed: 381 });
+      G.text(ctx, g.prompt || 'LOCK IN YOUR ANSWER', bx + bw / 2, 1175, { size: 44, fam: HEAD, weight: 400, color: LOOK.head, align: 'center', baseline: 'middle', boil: 0.4, stroke: LOOK.dark ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.9)', strokeW: 8 });
+    } else if (sc.headline) headline(ctx, sc.headline, 1150, u - 0.6, { size: 80 });
+  }
+
+  function sCubes(ctx, sc, t, u) {
+    const c = sc.cubes, n = Math.max(1, Math.min(24, +c.n || 1));
+    headline(ctx, sc.headline || 'IN SUGAR CUBES…', 395, u, { size: 90 });
+    if (c.item) emoji(ctx, c.item, CX, 610 + Math.sin(t * 2.2) * 10, 200 * pop(u - 0.05, 0.4));
+    const per = 6, cs = 92, gap = 10, rows = Math.ceil(n / per), bottom = 1170;
+    for (let k = 0; k < n; k++) {
+      const r = Math.floor(k / per), cnum = Math.min(per, n - r * per), j = k % per;
+      const x = CX - (cnum * (cs + gap) - gap) / 2 + j * (cs + gap), y = bottom - (r + 1) * (cs + gap);
+      const d = (u - 0.3 - k * 0.09) / 0.35; if (d <= 0) continue;
+      const yy = y - 520 * (1 - ease.outBounce(clamp(d)));
+      G.rrect(ctx, x, yy, cs, cs, 14, { fill: '#FFFFFF', stroke: INK, lw: 4, seed: 400 + k });
+      G.rrect(ctx, x + 10, yy + 10, cs * 0.35, cs * 0.22, 6, { fill: 'rgba(200,215,235,0.8)', lw: 0, seed: 430 + k });
+    }
+    const lt = 0.3 + n * 0.09 + 0.3;
+    if (c.label) pillTxt(ctx, c.label, CX, 1240, { bg: GOLD, size: 48, fam: HEAD, weight: 400, scale: pop(u - lt, 0.35), seed: 460 });
+  }
+
+  const TIERS = [['S', '#FF7F7F'], ['A', '#FFBF7F'], ['B', '#FFDF80'], ['C', '#BFF27F'], ['F', '#9AC8FF']];
+  function sTier(ctx, sc, t, u) {
+    const tr = sc.tier;
+    pillTxt(ctx, tr.title || (TL.scenes.find((s) => s.tier && s.tier.title) || { tier: {} }).tier.title || 'TIER LIST', CX, 370, { bg: GOLD, size: 50, fam: HEAD, weight: 400, scale: sc.i === 0 ? 1 : pop(u, 0.35), seed: 470 });
+    const y0 = 450, rh = 124, lw = 120, x0 = 70, bw = W - 140;
+    const placed = [];
+    for (const s of TL.scenes) { if (s.i > sc.i) break; if (s.tier && s.tier.add) placed.push({ add: s.tier.add, cur: s === sc }); }
+    TIERS.forEach(([lab, col], r) => {
+      const y = y0 + r * rh;
+      G.rrect(ctx, x0, y, bw, rh - 10, 18, { fill: 'rgba(255,255,255,0.88)', stroke: INK, lw: 4, seed: 480 + r });
+      G.rrect(ctx, x0, y, lw, rh - 10, 18, { fill: col, stroke: INK, lw: 4, seed: 490 + r });
+      G.text(ctx, lab, x0 + lw / 2, y + (rh - 10) / 2 + 4, { size: 72, fam: HEAD, weight: 400, color: INK, align: 'center', baseline: 'middle', boil: 0 });
+    });
+    const counts = {};
+    placed.forEach(({ add: [e, , tierL], cur }) => {
+      const r = Math.max(0, TIERS.findIndex(([l]) => l === String(tierL).toUpperCase()));
+      const j = counts[r] = (counts[r] || 0) + 1;
+      const x = x0 + lw + 20 + (j - 1) * 118 + 50, y = y0 + r * rh + (rh - 10) / 2;
+      let yy = y, s_ = 1;
+      if (cur) { const d = (u - 0.25) / 0.35; if (d <= 0) return; yy = y - 600 * (1 - ease.outBounce(clamp(d))); s_ = 1 + 0.25 * Math.max(0, 1 - (u - 0.6) / 0.3); }
+      emoji(ctx, e, x, yy, 96 * s_);
+    });
+    if (sc.headline) headline(ctx, sc.headline, y0 + 5 * rh + 70, u, { size: 76 });
+  }
+
+  function sGrid(ctx, sc, t, u) {
+    const rows = sc.grid || [];
+    const hEnd = headline(ctx, sc.headline || 'SCREENSHOT THIS', 395, u, { size: 92 });
+    rows.slice(0, 4).forEach(([fe, te, badge], k) => {
+      const a = pop(u - 0.25 - k * 0.35, 0.35); if (a <= 0) return;
+      const y = Math.max(520, hEnd + 20) + k * 175;
+      ctx.save(); ctx.translate(CX, y + 75); ctx.scale(a, a); ctx.translate(-CX, -(y + 75));
+      card(ctx, 80, y, W - 160, 150, { seed: 500 + k, fill: '#FFFFFF' });
+      emoji(ctx, fe, 190, y + 75, 100); emoji(ctx, '❌', 245, y + 30, 44, { shadow: false });
+      emoji(ctx, '➡️', 345, y + 75, 70, { shadow: false });
+      emoji(ctx, te, 490, y + 75, 100); emoji(ctx, '✅', 545, y + 30, 44, { shadow: false });
+      if (badge) pillTxt(ctx, badge, 790, y + 75, { bg: LOOK.accent, fg: '#FFFFFF', size: 36, padX: 18, seed: 510 + k });
+      ctx.restore();
+    });
+  }
+
+  function gauge(ctx, cx, cy, v, label) {
+    const r = 82;
+    [['#5DBB63', Math.PI, Math.PI * 1.34], ['#FFD23F', Math.PI * 1.34, Math.PI * 1.67], ['#E8604C', Math.PI * 1.67, Math.PI * 2]].forEach(([c_, a0, a1]) => {
+      ctx.save(); ctx.strokeStyle = c_; ctx.lineWidth = 26; ctx.beginPath(); ctx.arc(cx, cy, r, a0, a1); ctx.stroke(); ctx.restore();
+    });
+    const ang = Math.PI + Math.PI * clamp(v);
+    G.line(ctx, [[cx, cy], [cx + Math.cos(ang) * (r - 8), cy + Math.sin(ang) * (r - 8)]], { color: INK, lw: 8, seed: 520 });
+    G.ellipse(ctx, cx, cy, 12, 12, { fill: INK, lw: 0, seed: 521 });
+    G.text(ctx, label || 'SPIKE METER', cx, cy + 34, { size: 24, fam: BODY, weight: 800, color: '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 });
+  }
+
+  const KINDS = [['curve', sCurve], ['guess', sGuess], ['cubes', sCubes], ['tier', sTier], ['grid', sGrid], ['fight', sFight], ['quiz', sQuiz], ['reveal', sReveal], ['plate', sPlate], ['rank', sRank],
     ['steps', (c, s, t, u) => sList(c, s, t, u, true)], ['items', (c, s, t, u) => sList(c, s, t, u, false)],
     ['swap', sSwap], ['stat', sStat], ['character', sPresenter], ['presenter', sPresenter], ['emoji', sEmoji]];
 
@@ -414,6 +605,7 @@
       if (kind) kind[1](ctx, sc, t, u);
       else { const y = headline(ctx, sc.headline, 700, u); subline(ctx, sc.sub, y + 20, u); }
       ctx.restore();
+      if (sc.dee === 'corner' && !sc.character) presenter(ctx, sc, t, u, { x: 135, feetY: 1350, s: 0.52, gesture: sc.gesture || 'point' });
       ask(ctx, sc, t, u);
       // flash on slams / stamps
       for (const e of TL.events) if ((e.k === 'slam' || e.k === 'stamp' || e.k === 'crown') && t >= e.t && t < e.t + 0.16) {

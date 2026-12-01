@@ -1,0 +1,7 @@
+{"style":"showdown","voice":"af_heart","speed":1.12,"bg_icons":["🍊","🧃","🥤"],
+"scenes":[
+{"say":"Orange juice or a whole orange. Which spikes blood sugar more? Pick A or B.","headline":"WHICH SPIKES MORE?","fight":{"left":["🍊","ORANGE"],"right":["🧃","JUICE"],"guess":true},"dee":"corner"},
+{"say":"Round one, sugar. A cup of juice has about twenty one grams.","headline":"ROUND 1/3 · SUGAR","fight":{"left":["🍊","ORANGE"],"right":["🧃","JUICE"],"bars":[["SUGAR",12,21,"g","low"]]}},
+{"say":"Round three, the spike. Juice hits fast. The orange rises slowly.","headline":"ROUND 3/3 · THE SPIKE","curve":{"left":["🍊","WHOLE ORANGE",0.4],"right":["🧃","ORANGE JUICE",0.95]}},
+{"say":"The whole orange wins. Spike or nah? Team orange or team juice?","headline":"ORANGE WINS","fight":{"left":["🍊","ORANGE"],"right":["🧃","JUICE"],"winner":"left"},"ask":{"text":"TEAM ORANGE OR JUICE?","emoji":["🍊","🧃"]}}
+]}

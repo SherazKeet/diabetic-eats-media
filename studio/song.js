@@ -43,6 +43,12 @@ const SFX = {
   pop: (t) => fx.addMono(I.pop(1900), t, 0.32),
   drop: (t) => { fx.addMono(I.thud(140, 0.08), t, 0.5); fx.addMono(I.pop(1400), t, 0.18); },
   whoosh: (t) => fx.addMono(I.noiseSweep(0.3, 800, 6000, { q: 1.2 }), t - 0.15, 0.2),
+  drum: (t) => { for (let k = 0; k < 10; k++) fx.addMono(I.woodTick(1.0 + k * 0.04), t + k * 0.05, 0.18 + k * 0.03); },
+  ding: (t) => { fx.addMono(I.ting(m('E6')), t, 0.4); fx.addMono(I.ting(m('B5')), t + 0.08, 0.3); },
+  cube: (t) => fx.addMono(I.woodTick(1.9), t, 0.28),
+  thud: (t) => { fx.addMono(I.thud(90, 0.18), t, 0.7); fx.addMono(I.pop(900), t, 0.2); },
+  draw: (t) => fx.addMono(I.noiseSweep(2.2, 300, 2400, { q: 2.5, pink: true }), t, 0.12),
+  whoomp: (t) => { fx.addMono(I.subBoom(0.6, 120, 60), t, 0.35); fx.addMono(I.ting(m('A5')), t + 0.05, 0.25); },
 };
 for (const e of TL.events) if (SFX[e.k] && e.t < DURATION - 0.2) SFX[e.k](e.t);
 fx.mixInto(verb, 0.15);

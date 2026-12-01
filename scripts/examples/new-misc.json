@@ -1,0 +1,6 @@
+{"style":"fixer","voice":"af_heart","speed":1.12,"bg_icons":["🍪","🥜"],
+"scenes":[
+{"say":"Can nuts first shrink a cookie spike?","headline":"NUTS FIRST, THEN COOKIE","curve":{"left":["🍪","COOKIE ALONE",0.9],"right":["🥜","NUTS FIRST",0.6],"score":false}},
+{"say":"Screenshot these three swaps.","grid":[["🧃","🍊","-12g sugar"],["🥯","🍳","-40g carbs"],["🍟","🥗","+5g fiber"]]},
+{"say":"Fix the plate and the meter drops.","headline":"FIX MY PLATE","plate":{"items":[["🍝","½ pasta"],["🥦","Veg"],["🍗","Chicken"]],"gauge":0.3,"gauge_from":0.9}}
+]}

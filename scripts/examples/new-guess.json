@@ -1,0 +1,6 @@
+{"style":"guess","voice":"af_heart","speed":1.12,"bg_icons":["🥯","❓"],
+"scenes":[
+{"say":"Guess the carbs in one bagel. A, B or C?","guess":{"item":"🥯","label":"GUESS THE CARBS","note":"1 medium plain bagel","options":["15g","30g","50g"],"answer":2},"dee":"corner"},
+{"say":"It's about fifty grams!","headline":"ABOUT 50G CARBS","guess":{"item":"🥯","label":"GUESS THE CARBS","note":"1 medium plain bagel","options":["15g","30g","50g"],"answer":2,"reveal":true}},
+{"say":"That's like twelve sugar cubes.","headline":"IN SUGAR CUBES","cubes":{"n":12,"item":"🥯","label":"≈ 12 CUBES"}}
+]}
