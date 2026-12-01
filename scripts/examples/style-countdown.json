@@ -1,8 +1,7 @@
 {
  "style": "countdown",
  "voice": "af_heart",
- "speed": 1.15,
- "mascot": "🥦",
+ "speed": 1.12,
  "bg_icons": [
   "🥧",
   "🍂",
@@ -15,8 +14,7 @@
    "emoji": [
     "🥧",
     "🍎"
-   ],
-   "faces": true
+   ]
   },
   {
    "say": "Number three. Pecan pie, the sweetest slice.",
