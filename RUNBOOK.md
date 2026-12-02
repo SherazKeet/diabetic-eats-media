@@ -41,7 +41,7 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 | 2026-11-21 → 11-30 | (DONE — see `posted.md`: honey vs sugar, Thanksgiving side swaps, eating order, popcorn vs chips, walk after dinner, pie ranking, is fruit bad, breakfast plate, food labels, sugar-free cookies) | (old styles) |
 | **December (post Dec 1–20 only)** | *suggested — the duplicate check still applies* | |
 | 2026-12-01 | Rolled oats vs corn flakes — which spikes more? | showdown |
-| 2026-12-02 | Guess the carbs in one bagel | guess |
+| 2026-12-02 | Guess the carbs in medium vs small fast-food fries (bagel dropped: bagel carbs already covered 11-28) | guess |
 | 2026-12-03 | 3 Christmas-party swaps | swap |
 | 2026-12-04 | Can a handful of nuts shrink a Christmas-cookie spike? | fixer |
 | 2026-12-05 | Christmas cookies tier list | tier |

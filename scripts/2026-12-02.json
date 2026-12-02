@@ -1,0 +1,11 @@
+{"style":"guess","voice":"af_heart","speed":1.12,"bg_icons":["🍟","❓","🥗","🍔"],
+"title":"Guess the Carbs #1: Fast-Food Fries",
+"scenes":[
+{"say":"Guess the carbs in a medium order of fries. A, B or C? Lock it in.","headline":"ROUND 1/2","guess":{"item":"🍟","label":"GUESS THE CARBS","note":"1 medium fast-food fries","options":["15g","30g","50g"],"answer":2},"dee":"corner"},
+{"say":"It's about fifty grams of carbs. And almost zero sugar.","headline":"ABOUT 50G CARBS","guess":{"item":"🍟","label":"GUESS THE CARBS","note":"1 medium fast-food fries","options":["15g","30g","50g"],"answer":2,"reveal":true}},
+{"say":"That's carbs equal to about twelve sugar cubes. Potato starch still turns into glucose.","headline":"IN SUGAR CUBES","cubes":{"n":12,"item":"🍟","label":"≈ 12 CUBES"}},
+{"say":"Round two. What about a small order? A, B or C?","headline":"ROUND 2/2","guess":{"item":"🍟","label":"GUESS THE CARBS","note":"1 small fast-food fries","options":["10g","30g","45g"],"answer":1},"dee":"corner"},
+{"say":"About thirty grams. Going small saves around twenty grams of carbs.","headline":"ABOUT 30G CARBS","guess":{"item":"🍟","label":"GUESS THE CARBS","note":"1 small fast-food fries","options":["10g","30g","45g"],"answer":1,"reveal":true}},
+{"say":"Easy swap. Order the small, and add a side salad to fill you up.","headline":"SIZE DOWN","swap":[["🍟","Medium fries"],["🥗","Small fries + salad"]],"badge":"-20g carbs"},
+{"say":"You don't have to ban fries. Size matters. Spike or nah? How many did you get right?","headline":"SPIKE OR NAH?","character":"🍟","gesture":"clap","ask":{"text":"HOW MANY RIGHT?","emoji":["1️⃣","2️⃣"]},"footer":"Educational only. Not medical advice."}
+]}

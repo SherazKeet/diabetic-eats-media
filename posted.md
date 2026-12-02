@@ -5,13 +5,13 @@
 | 2026-11-21 | Is honey healthier than sugar? | (old) | 436864056 | PENDING for 23:00 PKT (verified) | 270 | 1 | 5 |
 | 2026-11-22 | 4 Thanksgiving side swaps (cauliflower mash, roasted sweet potatoes, roasted green beans, whole grain roll) | (old) | 437541599 (was 437528489; moved) | PENDING for 18:30 PKT (verified) | 222 | 0 | 4 |
 | 2026-11-23 | Eat in this order: veggies & protein first, carbs last (Weill Cornell / Diabetes Care 2015 study) | (old) | 438655204 | PENDING for 18:30 PKT (verified) | 251 | 0 | 4 |
-| 2026-11-24 | Game-day snacks: popcorn vs potato chips (3 cups air-popped vs 1 oz; popcorn wins 3–1, chips win carbs) | fight | 440147268 | PENDING for 18:30 PKT (verified) | 455 | 5 | 6 |
+| 2026-11-24 | Game-day snacks: popcorn vs potato chips (3 cups air-popped vs 1 oz; popcorn wins 3–1, chips win carbs) | fight | 440147268 | PENDING for 18:30 PKT (verified) | 456 | 5 | 6 |
 | 2026-11-25 | The 10-minute walk after dinner (Otago/Diabetologia 2016: 41 adults w/ T2D, post-meal walks 12% lower, 22% after dinner; 2–5 min light walking helps) | talk | 441608168 | PENDING for 18:30 PKT (verified) | 199 | 0 | 3 |
 | 2026-11-26 | Thanksgiving pies ranked by sugar: #3 pecan, #2 pumpkin, #1 apple (USDA per 100g carbs pecan ~52g vs pumpkin ~35g; apple ≈ pumpkin carbs, less sugar) | countdown | 442992100 | PENDING for 18:30 PKT (verified) | 240 | 0 | 5 |
 | 2026-11-27 | Is fruit bad for diabetes? Myth or fact (ADA: fruit can fit, count carbs; 1 cup raspberries ~15g carbs/8g fiber; round 2: dried fruit, 2 tbsp raisins ~15g carbs) | quiz | 444255356 | PENDING for 18:30 PKT (verified) | 244 | 1 | 4 |
 | 2026-11-28 | Breakfast mistake: plain bagel alone (~56g carbs, ~2g fiber, USDA medium bagel) → 5-min protein plate (2 eggs, ½ avocado, tomato, 1 whole grain toast; ~19g protein, ~9g fiber); alt: plain Greek yogurt + berries + nuts | kitchen | 445361038 | PENDING for 18:30 PKT (verified) | 264 | 0 | 4 |
 | 2026-11-29 | Read a nutrition label in 30 seconds: serving size → total carbs (not just sugars) → fiber & added sugars; FDA %DV 5% low / 20% high; DVs fiber 28g, added sugars 50g | talk | 446320596 | PENDING for 18:30 PKT (verified) | 227 | 0 | 4 |
-| 2026-11-30 | "Sugar-free" doesn't mean carb-free: myth or fact (popular SF choc chip cookie label: 3 cookies 0g sugar, 20g carbs; ADA Food Hub: sugar alcohols are carbs, can raise BG less than sugar, gas/bloating in large amounts) | quiz | 447584670 | PENDING for 18:30 PKT (verified) | 103* | 0 | 2* |
-| 2026-12-01 | Spike Showdown #1: oatmeal vs corn flakes | showdown | 448982774 | PENDING for 18:30 PKT (verified) | | | |
+| 2026-11-30 | "Sugar-free" doesn't mean carb-free: myth or fact (popular SF choc chip cookie label: 3 cookies 0g sugar, 20g carbs; ADA Food Hub: sugar alcohols are carbs, can raise BG less than sugar, gas/bloating in large amounts) | quiz | 447584670 | PENDING for 18:30 PKT (verified) | 194 | 0 | 2 |
+| 2026-12-01 | Spike Showdown #1: oatmeal vs corn flakes | showdown | 448982774 | PENDING for 18:30 PKT (verified) | 190 | 1 | 4 |
 
-Metrics as of 2026-12-01 08:45 PKT (Metricool). *2026-11-30 was only ~14 h old — still collecting.
+Metrics as of 2026-12-02 16:45 PKT (Metricool, last 60 days of reels).
