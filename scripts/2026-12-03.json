@@ -1,0 +1,9 @@
+{"style": "swap", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🥨", "🎄", "🥒", "🧀", "🫑"], "title": "Swap Series #1: Christmas Party Snacks", "scenes":[
+{"say": "Three Christmas party swaps. How many carbs do they save? A, B or C?", "headline": "PARTY SWAPS", "guess": {"item": "🥨", "label": "GUESS THE CARBS SAVED", "note": "3 party-snack swaps", "options": ["10g", "25g", "40g"], "answer": 2}, "dee": "corner"},
+{"say": "Swap one. Five butter crackers, about ten grams of carbs. Cucumber rounds, about two.", "headline": "SWAP 1/3", "swap": [["🫓", "5 butter crackers"], ["🥒", "Cucumber rounds"]], "badge": "-8g carbs"},
+{"say": "Swap two. An ounce of tortilla chips, about nineteen. Pepper strips, about six.", "headline": "SWAP 2/3", "swap": [["🌽", "1 oz tortilla chips"], ["🫑", "Red pepper strips"]], "badge": "-13g carbs"},
+{"say": "Swap three. An ounce of pretzels, about twenty-three. Cheddar cubes, almost zero.", "headline": "SWAP 3/3", "swap": [["🥨", "1 oz pretzels"], ["🧀", "1 oz cheddar cubes"]], "badge": "-22g carbs"},
+{"say": "Less refined carbs, more protein and fiber: usually a gentler rise.", "headline": "THE SPIKE", "curve": {"left": ["🥨", "USUAL SNACKS", 0.85], "right": ["🧀", "SWAP PLATE", 0.35], "score": false}},
+{"say": "Screenshot this for your next party.", "headline": "SCREENSHOT THIS", "grid": [["🫓", "🥒", "-8g carbs"], ["🌽", "🫑", "-13g carbs"], ["🥨", "🧀", "-22g carbs"]]},
+{"say": "It's C. About forty grams of carbs saved.", "headline": "ABOUT 40G SAVED", "guess": {"item": "🥨", "label": "GUESS THE CARBS SAVED", "note": "3 party-snack swaps", "options": ["10g", "25g", "40g"], "answer": 2, "reveal": true}},
+{"say": "Spike or nah? Which swap would you try?", "headline": "SPIKE OR NAH?", "character": "🧀", "with": "🥒", "gesture": "cheer", "mood": "happy", "ask": {"text": "WHICH SWAP?", "emoji": ["🥒", "🫑", "🧀"]}, "footer": "Educational only. Not medical advice."}]}
