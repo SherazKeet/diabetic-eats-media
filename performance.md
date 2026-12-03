@@ -28,6 +28,9 @@ Old text-slide reels (Oct 26 – Nov 20): mostly 150–245 views, 1–2 s avg wa
 - **Dec 2:** Spike Showdown #1 (oatmeal vs corn flakes, Dec 1) = 190 views, 1 like, 4 s avg watch after ~27 h — back in the ~200 band, NOT a repeat of popcorn vs chips (456 / 6 s). Sugar-free cookies (Nov 30) settled at 194 / 2 s. Takeaway so far: the format alone isn't what made popcorn vs chips win; the *topic* did — an indulgent, game-day/fast-food snack people actually crave, vs "healthy breakfast" topics (bagel plate 264, oats 190). One data point each, keep testing.
 - Changed for Dec 2 because of this: picked a craveable fast-food item (fries) instead of another breakfast food, two quick guess rounds with visible progress, 32.8 s.
 
+- **Dec 3:** Spike Showdown #1 (oatmeal vs corn flakes) jumped from 190 to **986 views** on day 2 (best reel ever, 2.2× popcorn vs chips) but still only 1 like and 3 s avg watch, so Facebook pushed it to a wider audience late rather than viewers watching longer. Fries guess (Dec 2) = 226 / 0 / 3 s at ~22 h (still collecting). Revised takeaway: the showdown format (A vs B + curve) is now 2 for 2 on breaking the ~250 ceiling; let reels collect 48 h before judging. Watch time (3–4 s) is still the bottleneck, so the opening 3 s matter most.
+- Changed for Dec 3 because of this: framed the swap reel as a game (frame 1 = "guess the carbs saved" A/B/C with a timer, answer revealed last), added the showdown-style illustrative curve, cut narration from 42.7 s to 35.6 s, kept topics craveable (party snacks, not habits).
+
 ## What we changed for December
 - More Food Fights (about every other day), and "A vs B" framing inside other styles where it fits.
 - Live scoreboard in fights (0-0 → 3-1) to keep people watching for the result.

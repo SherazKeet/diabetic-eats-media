@@ -12,7 +12,8 @@
 | 2026-11-28 | Breakfast mistake: plain bagel alone (~56g carbs, ~2g fiber, USDA medium bagel) → 5-min protein plate (2 eggs, ½ avocado, tomato, 1 whole grain toast; ~19g protein, ~9g fiber); alt: plain Greek yogurt + berries + nuts | kitchen | 445361038 | PENDING for 18:30 PKT (verified) | 264 | 0 | 4 |
 | 2026-11-29 | Read a nutrition label in 30 seconds: serving size → total carbs (not just sugars) → fiber & added sugars; FDA %DV 5% low / 20% high; DVs fiber 28g, added sugars 50g | talk | 446320596 | PENDING for 18:30 PKT (verified) | 227 | 0 | 4 |
 | 2026-11-30 | "Sugar-free" doesn't mean carb-free: myth or fact (popular SF choc chip cookie label: 3 cookies 0g sugar, 20g carbs; ADA Food Hub: sugar alcohols are carbs, can raise BG less than sugar, gas/bloating in large amounts) | quiz | 447584670 | PENDING for 18:30 PKT (verified) | 194 | 0 | 2 |
-| 2026-12-01 | Spike Showdown #1: oatmeal vs corn flakes | showdown | 448982774 | PENDING for 18:30 PKT (verified) | 190 | 1 | 4 |
-| 2026-12-02 | Guess the Carbs #1: medium vs small fast-food fries (USDA fast-food medium ~50g carbs, ~1g sugar; small ~30g; size down saves ~20g) | guess | 450855656 | PENDING for 18:30 PKT (verified) | | | |
+| 2026-12-01 | Spike Showdown #1: oatmeal vs corn flakes | showdown | 448982774 | PENDING for 18:30 PKT (verified) | 986 | 1 | 3 |
+| 2026-12-02 | Guess the Carbs #1: medium vs small fast-food fries (USDA fast-food medium ~50g carbs, ~1g sugar; small ~30g; size down saves ~20g) | guess | 450855656 | PENDING for 18:30 PKT (verified) | (226 at ~22 h) | (0) | (3) |
+| 2026-12-03 | Swap Series #1: Christmas party snacks (5 butter crackers ~10g carbs → 1 cup cucumber ~2g; 1 oz tortilla chips ~19g → 1 cup red pepper strips ~6g; 1 oz pretzels ~23g → 1 oz cheddar ~0.4g; ≈40g saved; USDA via UH nutrition facts + Ritz label) | swap | 452428466 | PENDING for 18:30 PKT (verified) | | | |
 
-Metrics as of 2026-12-02 16:45 PKT (Metricool, last 60 days of reels).
+Metrics as of 2026-12-03 16:40 PKT (Metricool, last 60 days of reels).

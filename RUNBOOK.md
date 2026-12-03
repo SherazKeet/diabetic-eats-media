@@ -42,7 +42,7 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 | **December (post Dec 1–20 only)** | *suggested — the duplicate check still applies* | |
 | 2026-12-01 | Rolled oats vs corn flakes — which spikes more? | showdown |
 | 2026-12-02 | Guess the carbs in medium vs small fast-food fries (bagel dropped: bagel carbs already covered 11-28) | guess |
-| 2026-12-03 | 3 Christmas-party swaps | swap |
+| 2026-12-03 | 3 Christmas-party swaps (DONE: crackers → cucumber, tortilla chips → pepper strips, pretzels → cheddar; no drinks/cookies/nuts to avoid overlap with 12-04, 12-05, 12-14) | swap |
 | 2026-12-04 | Can a handful of nuts shrink a Christmas-cookie spike? | fixer |
 | 2026-12-05 | Christmas cookies tier list | tier |
 | 2026-12-06 | Sweet potato vs white potato | showdown |
