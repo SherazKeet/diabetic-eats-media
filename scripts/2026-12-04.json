@@ -1,0 +1,9 @@
+{"style": "fixer", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🍪", "🥜", "🎄", "🥛"], "title": "Spike Fixer #1: Can Nuts Fix a Christmas Cookie Spike?", "scenes":[
+{"say": "Can almonds shrink a Christmas cookie spike? Yes or no? Lock it in.", "headline": "CAN NUTS FIX THIS?", "guess": {"item": "🍪", "label": "CAN NUTS FIX THIS?", "note": "2 sugar cookies + ~15 almonds first", "options": ["YES", "NO"], "answer": 0}, "dee": "corner"},
+{"say": "Two sugar cookies, about twenty grams of carbs. Carbs equal to five sugar cubes.", "headline": "2 COOKIES ≈ 20G CARBS", "cubes": {"n": 5, "item": "🍪", "label": "≈ 5 CUBES"}},
+{"say": "Cookies alone spike fast. Almonds first? Usually a smaller rise.", "headline": "THE SPIKE TEST", "curve": {"left": ["🍪", "COOKIES ALONE", 0.9], "right": ["🥜", "ALMONDS FIRST", 0.7], "score": false}},
+{"say": "One study: fifteen almonds before meals, about ten percent lower rise.", "headline": "ONE STUDY FOUND", "stat": [["ALMONDS", "15"], ["LOWER RISE", "10%"]]},
+{"say": "Protein, fat and fiber in almonds slow digestion.", "headline": "WHY IT WORKS", "items": [["💪", "Protein"], ["🫒", "Healthy fats"], ["🌾", "Fiber"]]},
+{"say": "It shrinks the spike, it doesn't erase it. Stick to one or two cookies.", "headline": "SHRINK, NOT ERASE", "character": "🍪", "with": "🥜", "gesture": "pointUp"},
+{"say": "So, yes, a little. Almonds first take the edge off.", "headline": "YES, A LITTLE", "guess": {"item": "🍪", "label": "CAN NUTS FIX THIS?", "note": "2 sugar cookies + ~15 almonds first", "options": ["YES", "NO"], "answer": 0, "reveal": true}},
+{"say": "Spike or nah? What treat should I fix next?", "headline": "SPIKE OR NAH?", "emoji": ["🍩", "🥧", "🍰"], "ask": {"text": "WHAT SHOULD I FIX NEXT?", "emoji": ["🍩", "🥧", "🍰"]}, "footer": "Educational only. Not medical advice."}]}
