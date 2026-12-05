@@ -1,0 +1,9 @@
+{"style": "tier", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🎄", "🍗", "🥕", "🥔"], "title": "Tier List #1: Christmas Dinner Ranked for Blood Sugar", "scenes":[
+{"say": "Christmas dinner, ranked for blood sugar. Which one lands in F tier?", "headline": "WHICH ONE IS F TIER?", "guess": {"item": "🍗", "label": "WHICH ONE IS F TIER?", "note": "Christmas dinner, ranked", "options": ["MASH", "STUFFING", "CRANBERRY"], "answer": 2}, "dee": "corner"},
+{"say": "Roast turkey: zero carbs, lots of protein. S tier.", "headline": "TURKEY: S TIER", "tier": {"title": "CHRISTMAS DINNER", "add": ["🍗", "ROAST TURKEY", "S"]}},
+{"say": "Roasted carrots, about six grams of carbs per half cup. A tier.", "headline": "CARROTS: A TIER", "tier": {"add": ["🥕", "ROASTED CARROTS", "A"]}},
+{"say": "Glazed ham is nearly carb free. A tier.", "headline": "HAM: A TIER", "tier": {"add": ["🍖", "GLAZED HAM", "A"]}},
+{"say": "Mashed potatoes, thirty-five grams of fast carbs per cup. C tier.", "headline": "MASH: C TIER", "tier": {"add": ["🥔", "MASHED POTATOES", "C"]}},
+{"say": "Stuffing, twenty-two grams per half cup. C too.", "headline": "STUFFING: C TIER", "tier": {"add": ["🍞", "STUFFING", "C"]}},
+{"say": "And F tier? Cranberry sauce! A quarter cup of the canned kind: thirty grams of carbs, mostly added sugar.", "headline": "CRANBERRY: F TIER", "tier": {"add": ["🍒", "CRANBERRY SAUCE", "F"]}},
+{"say": "Spike or nah? Spike! Take a spoonful. Where would you put stuffing?", "headline": "SPIKE OR NAH?", "character": "🍗", "with": "🥕", "gesture": "shrug", "ask": {"text": "WHERE WOULD YOU PUT STUFFING?", "emoji": ["🍞", "🥔"]}, "footer": "Educational only. Not medical advice."}]}

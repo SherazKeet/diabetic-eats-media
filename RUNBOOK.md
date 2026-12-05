@@ -44,7 +44,7 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 | 2026-12-02 | Guess the carbs in medium vs small fast-food fries (bagel dropped: bagel carbs already covered 11-28) | guess |
 | 2026-12-03 | 3 Christmas-party swaps (DONE: crackers → cucumber, tortilla chips → pepper strips, pretzels → cheddar; no drinks/cookies/nuts to avoid overlap with 12-04, 12-05, 12-14) | swap |
 | 2026-12-04 | Can a handful of nuts shrink a Christmas-cookie spike? | fixer |
-| 2026-12-05 | Christmas cookies tier list | tier |
+| 2026-12-05 | Christmas dinner tier list (DONE; swapped in from 12-17 because cookies the day after the 12-04 cookie fixer overlapped) | tier |
 | 2026-12-06 | Sweet potato vs white potato | showdown |
 | 2026-12-07 | Guess the carbs in a cup of cooked spaghetti | guess |
 | 2026-12-08 | Plain Greek yogurt vs flavored yogurt | showdown |
@@ -56,7 +56,7 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 | 2026-12-14 | 3 holiday-drink swaps (eggnog, hot cocoa, cider) | swap |
 | 2026-12-15 | Candy cane vs dark chocolate | showdown |
 | 2026-12-16 | Can eggs fix a donut spike? | fixer |
-| 2026-12-17 | Christmas dinner tier list | tier |
+| 2026-12-17 | Christmas cookies tier list (moved from 12-05; don't repeat the sugar-cookie carb count from 12-04) | tier |
 | 2026-12-18 | Guess the carbs in a slice of pizza | guess |
 | 2026-12-19 | Corn tortilla vs flour tortilla | showdown |
 | 2026-12-20 | 3 New Year's Eve party swaps (last post of the month) | swap |

@@ -487,7 +487,8 @@
       card(ctx, -cw / 2, -ch / 2, cw, ch, { seed: 360 + k, fill: right && rv > 0 ? '#E9FBEA' : '#FFFFFF', stroke: right && rv > 0 ? '#2FA84F' : INK, lw: right && rv > 0 ? 8 : 4 });
       G.ellipse(ctx, -cw / 2 + 36, -ch / 2 + 36, 26, 26, { fill: LOOK.accent, stroke: INK, lw: 3, seed: 370 + k });
       G.text(ctx, 'ABCD'[k], -cw / 2 + 36, -ch / 2 + 38, { size: 30, fam: HEAD, weight: 400, color: INK, align: 'center', baseline: 'middle', boil: 0 });
-      G.text(ctx, String(o), 0, 12, { size: n > 3 ? 54 : 66, fam: HEAD, weight: 400, color: INK, align: 'center', baseline: 'middle', boil: 0 });
+      let osz = n > 3 ? 54 : 66; ctx.font = `400 ${osz}px ${HEAD}`; const ow = ctx.measureText(String(o)).width; if (ow > cw - 36) osz = Math.floor(osz * (cw - 36) / ow);
+      G.text(ctx, String(o), 0, 12, { size: osz, fam: HEAD, weight: 400, color: INK, align: 'center', baseline: 'middle', boil: 0 });
       ctx.restore();
       if (wrong) emoji(ctx, '❌', x + cw - 30, y0 + 20, 56 * clamp((u - 0.6) / 0.2), { shadow: false });
       if (right && rv > 0) emoji(ctx, '✅', x + cw - 26, y0 + 18, 70 * rv, { shadow: false });
