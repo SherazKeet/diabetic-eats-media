@@ -45,7 +45,7 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 | 2026-12-03 | 3 Christmas-party swaps (DONE: crackers → cucumber, tortilla chips → pepper strips, pretzels → cheddar; no drinks/cookies/nuts to avoid overlap with 12-04, 12-05, 12-14) | swap |
 | 2026-12-04 | Can a handful of nuts shrink a Christmas-cookie spike? | fixer |
 | 2026-12-05 | Christmas dinner tier list (DONE; swapped in from 12-17 because cookies the day after the 12-04 cookie fixer overlapped) | tier |
-| 2026-12-06 | Sweet potato vs white potato | showdown |
+| 2026-12-06 | Sweet potato vs white potato (DONE; per 100g boiled + cooking-method twist) | showdown |
 | 2026-12-07 | Guess the carbs in a cup of cooked spaghetti | guess |
 | 2026-12-08 | Plain Greek yogurt vs flavored yogurt | showdown |
 | 2026-12-09 | 3 coffee-shop swaps | swap |
