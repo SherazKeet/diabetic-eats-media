@@ -1,0 +1,9 @@
+{"style": "showdown", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🍠", "🥔", "🍽️", "🔥"], "title": "Spike Showdown #2: Sweet Potato vs White Potato", "scenes":[
+{"say": "Sweet potato or white potato, boiled. Which spikes blood sugar more? Pick A or B.", "headline": "WHICH SPIKES MORE?", "fight": {"left": ["🍠", "SWEET POTATO"], "right": ["🥔", "WHITE POTATO"], "guess": true}, "dee": "corner"},
+{"say": "Round one, sugar, per hundred grams. Sweet potato, about six grams. White, under one.", "headline": "ROUND 1/3 · SUGAR", "fight": {"left": ["🍠", "SWEET POTATO"], "right": ["🥔", "WHITE POTATO"], "bars": [["SUGAR", 5.7, 0.9, "g", "low"]]}},
+{"say": "Round two, fiber. Sweet potato, two and a half grams. White, under two.", "headline": "ROUND 2/3 · FIBER", "fight": {"left": ["🍠", "SWEET POTATO"], "right": ["🥔", "WHITE POTATO"], "bars": [["FIBER", 2.5, 1.8, "g", "high"]]}},
+{"say": "One all. Now the big one. Boiled sweet potato usually rises slower.", "headline": "ROUND 3/3 · THE SPIKE", "curve": {"left": ["🍠", "SWEET POTATO", 0.6], "right": ["🥔", "WHITE POTATO", 0.85]}},
+{"say": "Sweet potato wins, two to one!", "headline": "SWEET POTATO WINS", "fight": {"left": ["🍠", "SWEET POTATO"], "right": ["🥔", "WHITE POTATO"], "winner": "left"}},
+{"say": "Plot twist. Baked or roasted, sweet potato can spike about as high.", "headline": "COOKING MATTERS", "character": "🍠", "gesture": "pointUp"},
+{"say": "Spike or nah? Keep it fist sized. Team sweet or team white?", "headline": "SPIKE OR NAH?", "swap": [["🥔", "Big baked potato"], ["🍠", "Boiled sweet potato"]], "ask": {"text": "TEAM SWEET OR WHITE?", "emoji": ["🍠", "🥔"]}, "footer": "Educational only. Not medical advice."}
+]}
