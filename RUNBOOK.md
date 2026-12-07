@@ -46,7 +46,7 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 | 2026-12-04 | Can a handful of nuts shrink a Christmas-cookie spike? | fixer |
 | 2026-12-05 | Christmas dinner tier list (DONE; swapped in from 12-17 because cookies the day after the 12-04 cookie fixer overlapped) | tier |
 | 2026-12-06 | Sweet potato vs white potato (DONE; per 100g boiled + cooking-method twist) | showdown |
-| 2026-12-07 | Guess the carbs in a cup of cooked spaghetti | guess |
+| 2026-12-07 | Guess the carbs in a cup of cooked spaghetti (DONE; + round 2 pasta vs white bread, same carbs) | guess |
 | 2026-12-08 | Plain Greek yogurt vs flavored yogurt | showdown |
 | 2026-12-09 | 3 coffee-shop swaps | swap |
 | 2026-12-10 | Can vinegar before bread shrink the spike? | fixer |
