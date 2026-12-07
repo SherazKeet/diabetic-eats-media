@@ -1,0 +1,129 @@
+{
+"style": "guess",
+"voice": "af_heart",
+"speed": 1.12,
+"bg_icons": [
+"🍝",
+"🍞",
+"❓",
+"🥗"
+],
+"title": "Guess the Carbs #2: A Cup of Spaghetti",
+"scenes": [
+{
+"say": "Guess the carbs in one cup of cooked spaghetti. A, B or C?",
+"headline": "ROUND 1/2",
+"guess": {
+"item": "🍝",
+"label": "GUESS THE CARBS",
+"note": "1 cup cooked spaghetti, plain",
+"options": [
+"20g",
+"43g",
+"70g"
+],
+"answer": 1
+},
+"dee": "corner"
+},
+{
+"say": "About forty-three grams. Before any sauce.",
+"headline": "ABOUT 43G CARBS",
+"guess": {
+"item": "🍝",
+"label": "GUESS THE CARBS",
+"note": "1 cup cooked spaghetti, plain",
+"options": [
+"20g",
+"43g",
+"70g"
+],
+"answer": 1,
+"reveal": true
+}
+},
+{
+"say": "Carbs equal to about eleven sugar cubes.",
+"headline": "IN SUGAR CUBES",
+"cubes": {
+"n": 11,
+"item": "🍝",
+"label": "≈ 11 CUBES"
+}
+},
+{
+"say": "Round two. Same carbs: pasta or white bread. Which spikes more?",
+"headline": "ROUND 2/2",
+"guess": {
+"item": "🍞",
+"label": "WHICH SPIKES MORE?",
+"note": "same carbs, plain",
+"options": [
+"PASTA",
+"BREAD"
+],
+"answer": 1
+}
+},
+{
+"say": "Watch the curves. Same carbs, very different climb.",
+"headline": "THE SPIKE TEST",
+"curve": {
+"left": [
+"🍞",
+"WHITE BREAD",
+0.9
+],
+"right": [
+"🍝",
+"SPAGHETTI",
+0.6
+],
+"score": false
+}
+},
+{
+"say": "White bread! Its glycemic index is about seventy-five. Spaghetti, about fifty.",
+"headline": "BREAD SPIKES MORE",
+"guess": {
+"item": "🍞",
+"label": "WHICH SPIKES MORE?",
+"note": "same carbs, plain",
+"options": [
+"PASTA",
+"BREAD"
+],
+"answer": 1,
+"reveal": true
+}
+},
+{
+"say": "Make it gentler: al dente, one cup, plus veggies and protein.",
+"headline": "BUILD A BETTER BOWL",
+"swap": [
+[
+"🍝",
+"Big bowl, soft pasta"
+],
+[
+"🥗",
+"1 cup al dente + veggies"
+]
+]
+},
+{
+"say": "Pasta's fine, portion matters. Spike or nah? How many did you get right?",
+"headline": "SPIKE OR NAH?",
+"character": "🍝",
+"gesture": "shrug",
+"ask": {
+"text": "HOW MANY RIGHT?",
+"emoji": [
+"1️⃣",
+"2️⃣"
+]
+},
+"footer": "Educational only. Not medical advice."
+}
+]
+}
