@@ -1,0 +1,9 @@
+{"style": "showdown", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🥣", "🍓", "🫐", "🥄"], "title": "Spike Showdown #3: Plain Greek Yogurt vs Flavored Yogurt", "scenes":[
+{"say": "Plain Greek yogurt or strawberry yogurt, same size cup. Which spikes more? Pick A or B.", "headline": "WHICH SPIKES MORE?", "fight": {"left": ["🥣", "PLAIN GREEK"], "right": ["🍓", "STRAWBERRY"], "guess": true}, "dee": "corner"},
+{"say": "Round one, added sugar, per five ounce cup. Plain, zero. Strawberry, nine grams.", "headline": "ROUND 1/3 · ADDED SUGAR", "fight": {"left": ["🥣", "PLAIN GREEK"], "right": ["🍓", "STRAWBERRY"], "bars": [["ADDED SUGAR", 0, 9, "g", "low"]]}},
+{"say": "Round two, protein. Plain, fourteen grams. Strawberry, eleven.", "headline": "ROUND 2/3 · PROTEIN", "fight": {"left": ["🥣", "PLAIN GREEK"], "right": ["🍓", "STRAWBERRY"], "bars": [["PROTEIN", 14, 11, "g", "high"]]}},
+{"say": "Now the big one. Fifteen grams of carbs versus six. Strawberry rises higher.", "headline": "ROUND 3/3 · THE SPIKE", "curve": {"left": ["🥣", "PLAIN GREEK", 0.25], "right": ["🍓", "STRAWBERRY", 0.55]}},
+{"say": "Plain Greek wins, three to nothing!", "headline": "PLAIN GREEK WINS", "fight": {"left": ["🥣", "PLAIN GREEK"], "right": ["🍓", "STRAWBERRY"], "winner": "left"}},
+{"say": "Wait, plain still says five grams of sugar? That's natural milk sugar, not added.", "headline": "MILK SUGAR ≠ ADDED", "character": "🥣", "gesture": "think"},
+{"say": "Spike or nah? Want it sweet? Add your own berries. Team plain or team strawberry?", "headline": "SPIKE OR NAH?", "swap": [["🍓", "Strawberry cup"], ["🫐", "Plain + berries"]], "ask": {"text": "TEAM PLAIN OR STRAWBERRY?", "emoji": ["🥣", "🍓"]}, "footer": "Educational only. Not medical advice."}
+]}
