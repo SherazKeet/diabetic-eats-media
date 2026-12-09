@@ -1,0 +1,135 @@
+{
+"style": "swap",
+"voice": "af_heart",
+"speed": 1.12,
+"bg_icons": [
+"🥤",
+"☕",
+"🧁",
+"🥚",
+"🧊"
+],
+"title": "Swap Series #2: Coffee-Shop Swaps",
+"scenes": [
+{
+"say": "Guess the sugar in a medium caramel frappé. A, B or C?",
+"headline": "GUESS THE SUGAR",
+"guess": {
+"item": "🥤",
+"label": "GUESS THE SUGAR",
+"note": "16 oz caramel frappé + whip",
+"options": [
+"20g",
+"35g",
+"55g"
+],
+"answer": 2
+},
+"dee": "corner"
+},
+{
+"say": "Swap one. Peppermint mocha, fifty-four grams of sugar. Plain latte, seventeen.",
+"headline": "SWAP 1/3",
+"swap": [
+[
+"☕",
+"16 oz peppermint mocha"
+],
+[
+"🥛",
+"16 oz plain latte"
+]
+],
+"badge": "-37g sugar"
+},
+{
+"say": "Swap two. Blueberry muffin, fifty-two grams of carbs. Egg bites, eleven.",
+"headline": "SWAP 2/3",
+"swap": [
+[
+"🧁",
+"Blueberry muffin"
+],
+[
+"🥚",
+"2 egg white bites"
+]
+],
+"badge": "-41g carbs"
+},
+{
+"say": "Swap three: that frappé, or cold brew with a splash of milk.",
+"headline": "SWAP 3/3",
+"swap": [
+[
+"🥤",
+"16 oz caramel frappé"
+],
+[
+"🧊",
+"Cold brew + splash of milk"
+]
+],
+"badge": "about 2g sugar"
+},
+{
+"say": "Sugar you drink hits fast. Plain coffee, almost no carbs.",
+"headline": "THE SPIKE",
+"curve": {
+"left": [
+"🥤",
+"CARAMEL FRAPPÉ",
+0.9
+],
+"right": [
+"🧊",
+"COLD BREW",
+0.15
+],
+"score": false
+}
+},
+{
+"say": "The frappé? It's C. About fifty-five grams of sugar.",
+"headline": "ABOUT 55G SUGAR",
+"guess": {
+"item": "🥤",
+"label": "GUESS THE SUGAR",
+"note": "16 oz caramel frappé + whip",
+"options": [
+"20g",
+"35g",
+"55g"
+],
+"answer": 2,
+"reveal": true
+}
+},
+{
+"say": "About fourteen sugar cubes. In one cup.",
+"headline": "IN SUGAR CUBES",
+"cubes": {
+"n": 14,
+"item": "🥤",
+"label": "ABOUT 14 CUBES"
+}
+},
+{
+"say": "Spike or nah? Make it a treat. Which swap would you try?",
+"headline": "SPIKE OR NAH?",
+"character": "🧊",
+"with": "🥚",
+"gesture": "point",
+"mood": "happy",
+"ask": {
+"text": "WHICH SWAP?",
+"emoji": [
+"🥛",
+"🥚",
+"🧊"
+]
+},
+"footer": "Educational only. Not medical advice."
+}
+]
+}
