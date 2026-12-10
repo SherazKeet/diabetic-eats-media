@@ -1,0 +1,9 @@
+{"style": "fixer", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🍞", "🥗", "🫙", "🥖"], "title": "Spike Fixer #2: Can Vinegar Fix a Bread Spike?", "scenes":[
+{"say": "Can vinegar shrink a bread spike? Yes or no? Lock it in.", "headline": "CAN VINEGAR FIX THIS?", "guess": {"item": "🍞", "label": "CAN VINEGAR FIX THIS?", "note": "2 slices white bread + vinegar first", "options": ["YES", "NO"], "answer": 0}, "dee": "corner"},
+{"say": "Two slices of white bread: twenty-six grams of carbs. About six sugar cubes.", "headline": "2 SLICES ≈ 26G CARBS", "cubes": {"n": 6, "item": "🍞", "label": "≈ 6 CUBES"}},
+{"say": "Bread alone spikes fast. Vinegar first? A gentler rise.", "headline": "THE SPIKE TEST", "curve": {"left": ["🍞", "BREAD ALONE", 0.9], "right": ["🥗", "VINEGAR FIRST", 0.68], "score": false}},
+{"say": "One small study in type two: two tablespoons first, about a quarter smaller rise.", "headline": "ONE SMALL STUDY", "stat": [["TBSP VINEGAR", "2"], ["SMALLER RISE", "25%"]]},
+{"say": "The acid slows your stomach, so sugar trickles in slower.", "headline": "WHY IT WORKS", "items": [["🐢", "Slower stomach emptying"], ["📉", "Gentler first hour"], ["😌", "You feel fuller"]]},
+{"say": "Never drink it straight. Try a vinegar dressing on a salad first.", "headline": "SALAD, NOT SHOTS", "character": "🥗", "with": "🍞", "gesture": "pointUp"},
+{"say": "So, yes, a little. It shrinks the spike, it doesn't erase it.", "headline": "YES, A LITTLE", "guess": {"item": "🍞", "label": "CAN VINEGAR FIX THIS?", "note": "2 slices white bread + vinegar first", "options": ["YES", "NO"], "answer": 0, "reveal": true}},
+{"say": "Spike or nah? Would you try salad first?", "headline": "SPIKE OR NAH?", "emoji": ["🥗", "🍞", "🫙"], "ask": {"text": "WOULD YOU TRY IT?", "emoji": ["👍", "👎"]}, "footer": "Educational only. Not medical advice."}]}
