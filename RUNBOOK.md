@@ -49,7 +49,7 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 | 2026-12-07 | Guess the carbs in a cup of cooked spaghetti (DONE; + round 2 pasta vs white bread, same carbs) | guess |
 | 2026-12-08 | Plain Greek yogurt vs flavored yogurt (DONE; same-brand 5.3 oz cups, plain vs strawberry-on-the-bottom) | showdown |
 | 2026-12-09 | 3 coffee-shop swaps (DONE; frappé sugar guess opener: mocha → latte, muffin → egg bites, frappé → cold brew; no hot cocoa to keep 12-14 clean) | swap |
-| 2026-12-10 | Can vinegar before bread shrink the spike? | fixer |
+| 2026-12-10 | Can vinegar before bread shrink the spike? (DONE; 2 slices white bread, salad-with-vinaigrette-first twist) | fixer |
 | 2026-12-11 | Snacks tier list (nuts, cheese, popcorn, chips, candy, granola bar) | tier |
 | 2026-12-12 | Sourdough vs white bread | showdown |
 | 2026-12-13 | Guess the carbs in a medium banana | guess |
