@@ -1,0 +1,9 @@
+{"style": "showdown", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🍬", "🍫", "🎄", "⭐"], "title": "Spike Showdown #4: Candy Cane vs Dark Chocolate", "scenes":[
+{"say": "Candy cane or dark chocolate. Which spikes blood sugar more? Pick A or B.", "headline": "WHICH SPIKES MORE?", "fight": {"left": ["🍬", "CANDY CANE"], "right": ["🍫", "DARK CHOC"], "guess": true}, "dee": "corner"},
+{"say": "Half an ounce each. Round one, sugar. Candy cane, fourteen grams. Chocolate, about three.", "headline": "ROUND 1/3 · SUGAR", "fight": {"left": ["🍬", "CANDY CANE"], "right": ["🍫", "DARK CHOC"], "bars": [["SUGAR", 14, 3, "g", "low"]]}},
+{"say": "Round two, calories. Plot twist! Candy cane wins, sixty to about eighty five.", "headline": "ROUND 2/3 · CALORIES", "fight": {"left": ["🍬", "CANDY CANE"], "right": ["🍫", "DARK CHOC"], "bars": [["CALORIES", 60, 84, "", "low"]]}},
+{"say": "One all. The big one. Pure sugar hits fast. Fat and fiber slow chocolate down.", "headline": "ROUND 3/3 · THE SPIKE", "curve": {"left": ["🍬", "CANDY CANE", 0.85], "right": ["🍫", "DARK CHOC", 0.4], "score": true}},
+{"say": "Dark chocolate wins, two to one!", "headline": "DARK CHOC WINS", "fight": {"left": ["🍬", "CANDY CANE"], "right": ["🍫", "DARK CHOC"], "winner": "right"}},
+{"say": "Go seventy percent or darker. Milk chocolate has about twice the sugar.", "headline": "GO 70% OR DARKER", "character": "🍫", "gesture": "pointUp"},
+{"say": "Spike or nah? Two squares, not the bar. Team candy cane or chocolate?", "headline": "SPIKE OR NAH?", "swap": [["🍬", "Candy cane"], ["🍫", "2 squares 70% dark"]], "ask": {"text": "TEAM CANE OR CHOCOLATE?", "emoji": ["🍬", "🍫"]}, "footer": "Educational only. Not medical advice."}
+]}
