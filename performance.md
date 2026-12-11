@@ -23,6 +23,8 @@ Old text-slide reels (Oct 26 – Nov 20): mostly 150–245 views, 1–2 s avg wa
 - **Comments ≈ 0** (the only comment on each reel is our own first comment). Caption questions buried under the text don't drive replies — a simple pick-a-side question works better.
 - Followers 33 → 39 during November (+6).
 - Small sample: one reel per style for most styles, so treat style rankings as directional and keep testing.
+- **Dec 11 review (30 reels, Nov 10 – Dec 10, approved by Sheraz):** food A-vs-B face-offs got the most views (oats vs corn flakes ~1,010; popcorn vs chips 456 with the longest watch, 6 s). The weakest were "guess the number" openers (spaghetti 26, frappé 55 on day 1) and the old health-check/news reels (drink quiz 12, oral health 34, kidney tests 155). Avg watch fell to 1–3 s in December, so both foods and the question must be on screen and readable in the first second. Keep using these findings; posting time stays 18:30 PKT.
+- Posting time: Facebook gives no country breakdown for the page (42 followers), and reels posted at other times in November (Nov 10–21) landed in the same ~190–270 band, so time hasn't shown a clear effect — the topic matters more.
 
 ## December check-ins
 - **Dec 2:** Spike Showdown #1 (oatmeal vs corn flakes, Dec 1) = 190 views, 1 like, 4 s avg watch after ~27 h — back in the ~200 band, NOT a repeat of popcorn vs chips (456 / 6 s). Sugar-free cookies (Nov 30) settled at 194 / 2 s. Takeaway so far: the format alone isn't what made popcorn vs chips win; the *topic* did — an indulgent, game-day/fast-food snack people actually crave, vs "healthy breakfast" topics (bagel plate 264, oats 190). One data point each, keep testing.

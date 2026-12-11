@@ -54,7 +54,7 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 | 2026-12-12 | Can eggs fix a donut spike? (moved from 12-16 so showdowns don't run two days in a row; fixer = #2 style) | fixer |
 | 2026-12-13 | Guess the carbs in a medium banana | guess |
 | 2026-12-14 | 3 holiday-drink swaps (eggnog, hot cocoa, cider) | swap |
-| 2026-12-15 | Snacks tier list (moved from 12-11; leave out popcorn, chips and almonds — candidates: cheese, hummus + veggies, granola bar, rice cakes, gummies, trail mix — verify each) | tier |
+| 2026-12-15 | Snacks tier list (moved from 12-11; leave out popcorn, chips and almonds — candidates: cheese, hummus + veggies, granola bar, rice cakes, gummies, trail mix — verify each; also leave out chocolate and candy canes, covered 12-11) | tier |
 | 2026-12-16 | Sourdough vs white bread (moved from 12-12, away from the 12-10 vinegar/bread reel) | showdown |
 | 2026-12-17 | Christmas cookies tier list (moved from 12-05; don't repeat the sugar-cookie carb count from 12-04) | tier |
 | 2026-12-18 | Guess the carbs in a slice of pizza | guess |
