@@ -51,7 +51,7 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 | 2026-12-09 | 3 coffee-shop swaps (DONE; frappé sugar guess opener: mocha → latte, muffin → egg bites, frappé → cold brew; no hot cocoa to keep 12-14 clean) | swap |
 | 2026-12-10 | Can vinegar before bread shrink the spike? (DONE; 2 slices white bread, salad-with-vinaigrette-first twist) | fixer |
 | 2026-12-11 | Candy cane vs dark chocolate (DONE; moved from 12-15 — snacks tier list overlapped popcorn vs chips 11-24 and almonds 12-04, and the halfway check favors showdown/fixer; same ½ oz each, calories twist round) | showdown |
-| 2026-12-12 | Can eggs fix a donut spike? (moved from 12-16 so showdowns don't run two days in a row; fixer = #2 style) | fixer |
+| 2026-12-12 | Can eggs fix a donut spike? (DONE; 1 medium glazed donut, egg + cheese preload study, eggs-first order twist) | fixer |
 | 2026-12-13 | Guess the carbs in a medium banana | guess |
 | 2026-12-14 | 3 holiday-drink swaps (eggnog, hot cocoa, cider) | swap |
 | 2026-12-15 | Snacks tier list (moved from 12-11; leave out popcorn, chips and almonds — candidates: cheese, hummus + veggies, granola bar, rice cakes, gummies, trail mix — verify each; also leave out chocolate and candy canes, covered 12-11) | tier |
