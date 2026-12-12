@@ -1,0 +1,9 @@
+{"style": "fixer", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🍩", "🍳", "☕", "🧀"], "title": "Spike Fixer #3: Can Eggs Fix a Donut Spike?", "scenes":[
+{"say": "Can eggs shrink a donut spike? Yes or no? Lock it in.", "headline": "CAN EGGS FIX THIS?", "guess": {"item": "🍩", "label": "CAN EGGS FIX THIS?", "note": "1 medium glazed donut + 2 eggs first", "options": ["YES", "NO"], "answer": 0}, "dee": "corner"},
+{"say": "One glazed donut: thirty-one grams of carbs, equal to about eight sugar cubes.", "headline": "1 DONUT ≈ 31G CARBS", "cubes": {"n": 8, "item": "🍩", "label": "≈ 8 CUBES"}},
+{"say": "Donut alone climbs fast. Eggs first? A smaller, slower hill.", "headline": "THE SPIKE TEST", "curve": {"left": ["🍩", "DONUT ALONE", 0.9], "right": ["🍳", "EGGS FIRST", 0.72], "score": false}},
+{"say": "One small study: egg and cheese thirty minutes before sugar, about a fifth less rise.", "headline": "ONE SMALL STUDY", "stat": [["MIN BEFORE", "30"], ["LESS RISE", "1/5"]]},
+{"say": "Order matters. Eggs first, donut last. Not the other way around.", "headline": "EGGS FIRST, DONUT LAST", "character": "🍳", "with": "🍩", "gesture": "point"},
+{"say": "Protein and fat slow your stomach, so the sugar trickles in.", "headline": "WHY IT WORKS", "items": [["🐢", "Slower stomach emptying"], ["🍳", "12g protein in 2 eggs"], ["😌", "Fuller, so one is enough"]]},
+{"say": "So, yes, a little. It shrinks the spike, it doesn't erase it.", "headline": "YES, A LITTLE", "guess": {"item": "🍩", "label": "CAN EGGS FIX THIS?", "note": "1 medium glazed donut + 2 eggs first", "options": ["YES", "NO"], "answer": 0, "reveal": true}},
+{"say": "Spike or nah? Would you eat eggs before your donut?", "headline": "SPIKE OR NAH?", "emoji": ["🍳", "🍩", "☕"], "ask": {"text": "TEAM EGGS FIRST?", "emoji": ["🍳", "🍩"]}, "footer": "Educational only. Not medical advice."}]}
