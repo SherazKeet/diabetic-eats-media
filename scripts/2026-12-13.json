@@ -1,0 +1,127 @@
+{
+"style": "guess",
+"voice": "af_heart",
+"speed": 1.12,
+"bg_icons": [
+"🍌",
+"🍎",
+"🥜",
+"❓"
+],
+"title": "Guess the Carbs #3: Green or Spotty Banana?",
+"scenes": [
+{
+"say": "Green-tipped or spotty banana. Which spikes more? Lock it in.",
+"headline": "ROUND 1/2",
+"guess": {
+"item": "🍌",
+"label": "WHICH SPIKES MORE?",
+"note": "same size banana, two ripeness levels",
+"options": [
+"GREEN-TIPPED",
+"SPOTTY"
+],
+"answer": 1
+},
+"dee": "corner"
+},
+{
+"say": "As bananas ripen, slow starch turns to sugar.",
+"headline": "THE SPIKE TEST",
+"curve": {
+"left": [
+"🍌",
+"SPOTTY",
+0.85
+],
+"right": [
+"🍌",
+"GREEN-TIPPED",
+0.5
+],
+"score": false
+}
+},
+{
+"say": "Spotty! One small study: glycemic index seventy-four versus forty-three.",
+"headline": "SPOTTY SPIKES MORE",
+"guess": {
+"item": "🍌",
+"label": "WHICH SPIKES MORE?",
+"note": "same size banana, two ripeness levels",
+"options": [
+"GREEN-TIPPED",
+"SPOTTY"
+],
+"answer": 1,
+"reveal": true
+}
+},
+{
+"say": "Round two. Same weight: banana or apple?",
+"headline": "ROUND 2/2",
+"guess": {
+"item": "🍎",
+"label": "WHICH SPIKES MORE?",
+"note": "same 120g serving",
+"options": [
+"BANANA",
+"APPLE"
+],
+"answer": 0
+}
+},
+{
+"say": "Banana. Glycemic load about thirteen. Apple, about six.",
+"headline": "BANANA SPIKES MORE",
+"guess": {
+"item": "🍎",
+"label": "WHICH SPIKES MORE?",
+"note": "same 120g serving",
+"options": [
+"BANANA",
+"APPLE"
+],
+"answer": 0,
+"reveal": true
+}
+},
+{
+"say": "One medium banana: twenty-seven grams of carbs, like seven sugar cubes.",
+"headline": "27G CARBS",
+"cubes": {
+"n": 7,
+"item": "🍌",
+"label": "≈ 7 CUBES"
+}
+},
+{
+"say": "Smarter pick: a firmer half, with peanut butter.",
+"headline": "BANANA, UPGRADED",
+"swap": [
+[
+"🍌",
+"Big spotty banana"
+],
+[
+"🥜",
+"Firm half + peanut butter"
+]
+]
+},
+{
+"say": "Bananas still fit. Spike or nah? Team green or spotty?",
+"headline": "SPIKE OR NAH?",
+"character": "🍌",
+"gesture": "point",
+"ask": {
+"text": "TEAM GREEN OR SPOTTY?",
+"emoji": [
+"🟢",
+"🍌"
+]
+},
+"footer": "Educational only. Not medical advice."
+}
+]
+}
