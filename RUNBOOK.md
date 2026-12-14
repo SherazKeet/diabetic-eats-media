@@ -53,13 +53,13 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 | 2026-12-11 | Candy cane vs dark chocolate (DONE; moved from 12-15 — snacks tier list overlapped popcorn vs chips 11-24 and almonds 12-04, and the halfway check favors showdown/fixer; same ½ oz each, calories twist round) | showdown |
 | 2026-12-12 | Can eggs fix a donut spike? (DONE; 1 medium glazed donut, egg + cheese preload study, eggs-first order twist) | fixer |
 | 2026-12-13 | Green-tipped vs spotty banana — which spikes more? (DONE; reframed from a carb-number guess to A vs B per the Dec 10 check; round 2 banana vs apple, 27g carbs as a fact) | guess |
-| 2026-12-14 | 3 holiday-drink swaps (eggnog, hot cocoa, cider) | swap |
+| 2026-12-14 | 3 holiday-drink swaps (DONE; eggnog vs hot cocoa "which has more sugar?" A/B opener, cocoa packet wins 28g vs ~20g; swaps: eggnog splash in coffee, no-sugar-added cocoa, cider → apple cinnamon tea) | swap |
 | 2026-12-15 | Snacks tier list (moved from 12-11; leave out popcorn, chips and almonds — candidates: cheese, hummus + veggies, granola bar, rice cakes, gummies, trail mix — verify each; also leave out chocolate and candy canes, covered 12-11) | tier |
 | 2026-12-16 | Sourdough vs white bread (moved from 12-12, away from the 12-10 vinegar/bread reel) | showdown |
 | 2026-12-17 | Christmas cookies tier list (moved from 12-05; don't repeat the sugar-cookie carb count from 12-04) | tier |
 | 2026-12-18 | Pizza, framed A vs B (e.g. thin crust vs deep dish — which spikes more?), not a carb-number guess | guess |
 | 2026-12-19 | Corn tortilla vs flour tortilla | showdown |
-| 2026-12-20 | 3 New Year's Eve party swaps (last post of the month) | swap |
+| 2026-12-20 | 3 New Year's Eve party swaps (last post of the month; open on an A-vs-B pick like 12-14, not a number guess; no eggnog/cocoa/cider or 12-03 party snacks) | swap |
 After Dec 20, don't post again until Sheraz decides on the Metricool limit.
 
 ## Daily steps
