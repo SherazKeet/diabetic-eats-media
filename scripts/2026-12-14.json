@@ -1,0 +1,145 @@
+{
+"style": "swap",
+"voice": "af_heart",
+"speed": 1.12,
+"bg_icons": [
+"🥛",
+"🍫",
+"🍎",
+"☕",
+"🎄"
+],
+"title": "Swap Series #3: Holiday Drinks",
+"scenes": [
+{
+"say": "Eggnog or hot cocoa. Which has more sugar? Pick A or B.",
+"headline": "MORE SUGAR?",
+"fight": {
+"left": [
+"🥛",
+"EGGNOG"
+],
+"right": [
+"🍫",
+"HOT COCOA"
+],
+"guess": true
+},
+"dee": "corner"
+},
+{
+"say": "First, three easy swaps. Swap one: eggnog as a splash in coffee, not a full cup.",
+"headline": "SWAP 1/3",
+"swap": [
+[
+"🥛",
+"1 cup eggnog"
+],
+[
+"☕",
+"Coffee + 2 tbsp eggnog"
+]
+],
+"badge": "-17g sugar"
+},
+{
+"say": "Swap two: a regular cocoa packet, or a no-sugar-added one.",
+"headline": "SWAP 2/3",
+"swap": [
+[
+"🍫",
+"Regular cocoa packet"
+],
+[
+"☕",
+"No sugar added packet"
+]
+],
+"badge": "-17g sugar"
+},
+{
+"say": "Swap three: hot apple cider, or apple cinnamon tea.",
+"headline": "SWAP 3/3",
+"swap": [
+[
+"🍎",
+"1 cup apple cider"
+],
+[
+"🫖",
+"Apple cinnamon tea"
+]
+],
+"badge": "about 0g sugar"
+},
+{
+"say": "Now the answer. Eggnog, about twenty grams. Hot cocoa packet, twenty-eight!",
+"headline": "COCOA HAS MORE",
+"fight": {
+"left": [
+"🥛",
+"EGGNOG"
+],
+"right": [
+"🍫",
+"HOT COCOA"
+],
+"bars": [
+[
+"SUGAR",
+20,
+28,
+"g",
+"low"
+]
+]
+}
+},
+{
+"say": "That's about seven sugar cubes in one mug.",
+"headline": "IN SUGAR CUBES",
+"cubes": {
+"n": 7,
+"item": "🍫",
+"label": "ABOUT 7 CUBES"
+}
+},
+{
+"say": "Screenshot this for your next holiday party.",
+"headline": "SCREENSHOT THIS",
+"grid": [
+[
+"🥛",
+"☕",
+"-17g sugar"
+],
+[
+"🍫",
+"☕",
+"-17g sugar"
+],
+[
+"🍎",
+"🫖",
+"-24g sugar"
+]
+]
+},
+{
+"say": "Drinks hit fast. Spike or nah? Team eggnog or cocoa?",
+"headline": "SPIKE OR NAH?",
+"character": "🍫",
+"with": "🥛",
+"gesture": "point",
+"mood": "happy",
+"ask": {
+"text": "TEAM EGGNOG OR COCOA?",
+"emoji": [
+"🥛",
+"🍫"
+]
+},
+"footer": "Educational only. Not medical advice."
+}
+]
+}
