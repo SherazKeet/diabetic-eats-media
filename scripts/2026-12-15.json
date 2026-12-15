@@ -1,0 +1,9 @@
+{"style": "tier", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🫓", "🧀", "🥕", "🥜", "🍬"], "title": "Tier List #2: Snacks Ranked for Blood Sugar", "scenes":[
+{"say": "Rice cakes: healthy snack, or sneaky spike? Pick one!", "headline": "HEALTHY OR SPIKY?", "guess": {"item": "🫓", "label": "HEALTHY OR SPIKY?", "note": "2 plain rice cakes", "options": ["HEALTHY", "SPIKY"], "answer": 1}, "dee": "corner"},
+{"say": "String cheese: zero carbs, seven grams protein. S tier.", "headline": "CHEESE: S TIER", "tier": {"title": "SNACKS", "add": ["🧀", "STRING CHEESE", "S"]}},
+{"say": "Hummus and carrots: about twelve grams, plus fiber. A tier.", "headline": "HUMMUS: A TIER", "tier": {"add": ["🥕", "HUMMUS + CARROTS", "A"]}},
+{"say": "Trail mix: eleven grams per quarter cup. B tier.", "headline": "TRAIL MIX: B TIER", "tier": {"add": ["🥜", "TRAIL MIX", "B"]}},
+{"say": "Two granola bars: twenty-nine grams of carbs. C tier.", "headline": "GRANOLA BAR: C TIER", "tier": {"add": ["🌾", "GRANOLA BAR", "C"]}},
+{"say": "Gummy bears: twenty-three grams, mostly sugar. F tier.", "headline": "GUMMIES: F TIER", "tier": {"add": ["🍬", "GUMMY BEARS", "F"]}},
+{"say": "And rice cakes? Spiky! Glycemic index about eighty-two, above white bread. C tier.", "headline": "RICE CAKES: C TIER", "tier": {"add": ["🫓", "RICE CAKES", "C"]}},
+{"say": "Spike or nah? Spike! Add peanut butter. Where would you put trail mix?", "headline": "SPIKE OR NAH?", "character": "🫓", "with": "🧀", "gesture": "point", "ask": {"text": "WHERE WOULD YOU PUT TRAIL MIX?", "emoji": ["🥜", "🍬"]}, "footer": "Educational only. Not medical advice."}]}
