@@ -1,0 +1,8 @@
+{"style": "showdown", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🥖", "🍞", "🧈", "🥪"], "title": "Spike Showdown #5: Sourdough vs White Bread", "scenes":[
+{"say": "Sourdough or white bread. Which spikes more? Pick A or B.", "headline": "WHICH SPIKES MORE?", "fight": {"left": ["🥖", "SOURDOUGH"], "right": ["🍞", "WHITE"], "guess": true}, "dee": "corner"},
+{"say": "Same ounce each. Round one, carbs. Plot twist! White wins, fourteen to fifteen.", "headline": "ROUND 1/3 · CARBS", "fight": {"left": ["🥖", "SOURDOUGH"], "right": ["🍞", "WHITE"], "bars": [["CARBS", 15, 14, "g", "low"]]}},
+{"say": "Round two, glycemic index. In one study, sourdough fifty nine, yeast bread seventy one.", "headline": "ROUND 2/3 · GI", "fight": {"left": ["🥖", "SOURDOUGH"], "right": ["🍞", "WHITE"], "bars": [["GLYCEMIC INDEX", 59, 71, "", "low"]]}},
+{"say": "One all. The big one. Fermentation acids slow digestion down.", "headline": "ROUND 3/3 · THE SPIKE", "curve": {"left": ["🥖", "SOURDOUGH", 0.6], "right": ["🍞", "WHITE BREAD", 0.85], "score": true}},
+{"say": "Sourdough wins, two to one!", "headline": "SOURDOUGH WINS", "fight": {"left": ["🥖", "SOURDOUGH"], "right": ["🍞", "WHITE"], "winner": "left"}},
+{"say": "Catch! Some store sourdough is just flavored yeast bread. Look for a starter, no added yeast.", "headline": "CHECK THE LABEL", "character": "🥖", "gesture": "think"},
+{"say": "Spike or nah? Gentler, not free. One slice, plus protein. Team sourdough or white?", "headline": "SPIKE OR NAH?", "swap": [["🍞", "White bread"], ["🥖", "Real sourdough"]], "ask": {"text": "TEAM SOURDOUGH OR WHITE?", "emoji": ["🥖", "🍞"]}, "footer": "Educational only. Not medical advice."}]}
