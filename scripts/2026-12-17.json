@@ -1,0 +1,9 @@
+{"style": "tier", "voice": "af_heart", "speed": 1.12, "bg_icons": ["🍪", "🥜", "🧈", "🎄", "🥛"], "title": "Tier List #3: Christmas Cookies Ranked for Blood Sugar", "scenes":[
+{"say": "Oatmeal raisin cookies: healthier, or not really? Pick one!", "headline": "HEALTHIER OR NOT?", "guess": {"item": "🍪", "label": "OATMEAL RAISIN: HEALTHIER?", "note": "per 1 oz, about 1 medium cookie", "options": ["HEALTHIER", "NOT REALLY"], "answer": 1}, "dee": "corner"},
+{"say": "Peanut butter: sixteen grams per ounce, plus a little protein. A tier.", "headline": "PB COOKIE: A TIER", "tier": {"title": "CHRISTMAS COOKIES", "add": ["🥜", "PEANUT BUTTER", "A"]}},
+{"say": "Shortbread: eighteen grams, mostly butter. B tier.", "headline": "SHORTBREAD: B TIER", "tier": {"add": ["🧈", "SHORTBREAD", "B"]}},
+{"say": "Chocolate chip: about eighteen grams too. B tier.", "headline": "CHOC CHIP: B TIER", "tier": {"add": ["🍫", "CHOCOLATE CHIP", "B"]}},
+{"say": "Gingersnaps: twenty-two grams, the most per ounce. C tier.", "headline": "GINGERSNAPS: C TIER", "tier": {"add": ["🫚", "GINGERSNAPS", "C"]}},
+{"say": "A giant bakery cookie? Over seventy grams. F tier.", "headline": "GIANT COOKIE: F TIER", "tier": {"add": ["🍪", "GIANT 4 OZ COOKIE", "F"]}},
+{"say": "Oatmeal raisin? Not healthier. Twenty grams, more than chocolate chip. B tier.", "headline": "OAT RAISIN: B TIER", "tier": {"add": ["🍇", "OATMEAL RAISIN", "B"]}},
+{"say": "Spike or nah? Size beats type, so pick one small cookie. Where do gingersnaps go?", "headline": "SPIKE OR NAH?", "character": "🍪", "with": "🥛", "gesture": "point", "ask": {"text": "WHERE DO GINGERSNAPS GO?", "emoji": ["🫚", "🍪"]}, "footer": "Educational only. Not medical advice."}]}
