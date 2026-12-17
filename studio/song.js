@@ -63,7 +63,7 @@ const stems = { drums, bass, pad, keys, fx, wet, voice: vbus };
 const GAIN = { drums: 0.58, bass: 0.52, pad: 0.34, keys: 0.42, fx: 0.6, wet: 0.45, voice: 1.0 };
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? path.join(__dirname, 'out') : null });
 MIX.highpass(mix, 30);
-MIX.fadeOut(mix, DURATION - 0.8, DURATION);
+MIX.fadeOut(mix, DURATION - (TL.style === 'spike' ? 0.25 : 0.8), DURATION);  // spike reels loop
 MIX.master(mix, 0.8, undefined, { lufs: parseFloat(process.env.LUFS || '-14') });
 MIX.writeWav(path.join(__dirname, 'out', 'music.wav'), mix);
 console.log(`wrote out/music.wav (${DURATION.toFixed(2)}s, ${TL.genre} @ ${TL.bpm} bpm, ${TL.events.length} sfx)`);

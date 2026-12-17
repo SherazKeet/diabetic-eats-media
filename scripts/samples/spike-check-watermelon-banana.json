@@ -1,0 +1,72 @@
+{
+"style": "spike",
+"palette": "night",
+"voice": "af_heart",
+"speed": 1.15,
+"bg_icons": [
+"🍉",
+"🍌",
+"🥝"
+],
+"title": "Spike Check: watermelon vs banana",
+"scenes": [
+{
+"say": "Watermelon has the higher glycemic index. So which raises blood sugar more?",
+"headline": "WATERMELON OR BANANA?",
+"sub": "Per cup. Guess fast!",
+"curve": {
+"left": [
+"🍉",
+"WATERMELON",
+0.5
+],
+"right": [
+"🍌",
+"BANANA",
+0.8
+],
+"score": false,
+"draw": 3.2
+}
+},
+{
+"say": "The banana. A cup of watermelon has eleven grams of carbs. A banana, twenty four.",
+"headline": "CARBS PER CUP",
+"stat": [
+[
+"WATERMELON",
+"11G"
+],
+[
+"BANANA",
+"24G"
+]
+]
+},
+{
+"say": "Glycemic index is how fast. Carbs are how much.",
+"headline": "FAST VS HOW MUCH",
+"emoji": [
+"⚡",
+"⚖️"
+]
+},
+{
+"say": "Both fit, one cup at a time. Send this to your fruit lover.",
+"headline": "BOTH CAN FIT",
+"emoji": [
+"🍉",
+"🥜",
+"🍌"
+],
+"ask": {
+"text": "TEAM WATERMELON OR BANANA?",
+"emoji": [
+"🍉",
+"🍌"
+]
+},
+"footer": "Educational only. Not medical advice."
+}
+]
+}

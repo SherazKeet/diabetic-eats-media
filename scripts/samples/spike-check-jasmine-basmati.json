@@ -1,0 +1,79 @@
+{
+"style": "spike",
+"palette": "cream",
+"voice": "af_heart",
+"speed": 1.15,
+"bg_icons": [
+"🍚",
+"🍛",
+"🥢"
+],
+"title": "Spike Check: jasmine vs basmati rice",
+"scenes": [
+{
+"say": "Jasmine or basmati. Which spikes blood sugar more?",
+"headline": "JASMINE OR BASMATI?",
+"sub": "Which spikes more?",
+"curve": {
+"left": [
+"🍛",
+"BASMATI",
+0.5
+],
+"right": [
+"🍚",
+"JASMINE",
+0.95
+],
+"score": false,
+"draw": 2.6
+}
+},
+{
+"say": "Jasmine, by a lot. Often ninety plus on the glycemic index. Basmati, the fifties.",
+"headline": "GLYCEMIC INDEX",
+"stat": [
+[
+"JASMINE",
+"90+"
+],
+[
+"BASMATI",
+"50s"
+]
+]
+},
+{
+"say": "Same carbs per cup. Basmati just rises slower.",
+"headline": "SAME CARBS",
+"swap": [
+[
+"🍚",
+"Jasmine rice"
+],
+[
+"🍛",
+"Basmati rice"
+]
+],
+"badge": "slower rise"
+},
+{
+"say": "Pick basmati, add protein. Send this to whoever's cooking rice.",
+"headline": "PICK BASMATI",
+"emoji": [
+"🍛",
+"🍗",
+"🥦"
+],
+"ask": {
+"text": "TEAM JASMINE OR BASMATI?",
+"emoji": [
+"🍚",
+"🍛"
+]
+},
+"footer": "Educational only. Not medical advice."
+}
+]
+}

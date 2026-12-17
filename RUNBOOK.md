@@ -35,6 +35,15 @@ Rendered with the **v5 studio pipeline** (`studio/`, animation-studio engine, MI
 
 **Rotation:** never the same style two days in a row. December mix: showdown ×6, guess ×4, swap ×4, fixer ×3, tier ×3. After Dec 10, compare avg watch time and shares/likes per style in `performance.md` and favor the top two for the rest.
 
+## Proposed: Spike Check format (NOT ACTIVE — daily runs keep using "Styles (December)" until Sheraz approves)
+Why (Dec 17 review, see performance.md): our reels are 33–40 s and people leave after 1–3 s. Meta's Reels ranking counts views under 3 s, reel length and completion. Animated A-vs-B reels from small pages get 20–1,200 views on YouTube Shorts; the big blood-sugar pages (millions of views) show real food and a real number.
+- Length 15–18 s, 4 scenes. One everyday food pair, one surprising fact, one tip.
+- Motion from frame 0: the two curves start rising under the question. No countdown, no scoreboard, no Dee.
+- Answer by second 3–4. One number per scene. No fade at the end (it loops).
+- Rotate palettes so reels don't all look alike: `"palette": "cream" | "night" | "mint"`.
+- Script: `"style": "spike"`, scene 1 `curve` with `draw` 2.5–3.2 and a short `sub`. Examples: `scripts/samples/spike-check-*.json`, renders in `reels/samples/`.
+- Facts must be checked against a source (GI tables: LPI Oregon State, Atkinson 2008/2021; carbs: USDA).
+
 ## Plan
 | Date | Topic | Style |
 |---|---|---|

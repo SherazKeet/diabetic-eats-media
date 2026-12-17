@@ -19,9 +19,14 @@
     kitchen:   { bg: ['#FFF7EA', '#FFD9AE'], ink: INK, head: '#4E2C14', accent: '#E07B28', sub: '#7D502D', dark: false, rays: null, gingham: true },
     countdown: { bg: ['#FF8A3D', '#A51C62'], ink: '#FFFFFF', head: '#FFFFFF', accent: GOLD, sub: '#FFECE2', dark: true, rays: 'rgba(255,255,255,0.10)' },
     fixer:     { bg: ['#EEF9F4', '#C9EBDD'], ink: INK, head: '#1F3B33', accent: '#16A085', sub: '#2F5F52', dark: false, rays: null, grid: true },
+    // "spike" = Spike Check (short 12–16 s format, Dec 17 review). Pick a palette per reel with "palette" so the page doesn't look templated.
+    spike:       { bg: ['#FFFFFF', '#FFF1E0'], ink: INK, head: '#1E1A16', accent: '#E8434F', sub: '#5A4636', dark: false, rays: null },
+    spike_night: { bg: ['#1B2140', '#0B0E1F'], ink: '#FFFFFF', head: '#FFFFFF', accent: GOLD, sub: '#C9D2FF', dark: true, rays: 'rgba(255,255,255,0.04)' },
+    spike_mint:  { bg: ['#F2FBF6', '#CDEFDD'], ink: INK, head: '#123A2C', accent: '#1F9D6B', sub: '#2F5F52', dark: false, rays: null, grid: true },
   };
   const ALIAS = { showdown: 'fight', guess: 'quiz', swap: 'talk', tier: 'countdown', plate: 'kitchen' };
-  const LOOK = LOOKS[ALIAS[TL.style] || TL.style] || LOOKS.talk;
+  const SPIKE = TL.style === 'spike';
+  const LOOK = (SPIKE && TL.palette && LOOKS['spike_' + TL.palette]) || LOOKS[ALIAS[TL.style] || TL.style] || LOOKS.talk;
 
   // ---------- the presenter: Dee, a friendly dietitian (matches the narrator's voice) ----------
   const DEE = { skin: '#E0AC8A', hair: '#3B2416', hairStyle: 'long', glasses: 'round', glassesColor: '#5A3B2A',
@@ -427,13 +432,14 @@
     if (peak > 0.7 && x > 0.55) y -= 0.1 * peak * Math.sin(clamp((x - 0.55) / 0.45) * Math.PI);
     return y;
   }
-  const curveDraw = (sc) => Math.min(2.6, (sc.t1 - sc.t0) * 0.55);
+  const curveDraw = (sc) => (sc.curve && sc.curve.draw) ? +sc.curve.draw : Math.min(2.6, (sc.t1 - sc.t0) * 0.55);
   function sCurve(ctx, sc, t, u) {
     const c = sc.curve, board = hasFight;
     if (board) drawScore(ctx, sc, u, 0.35 + curveDraw(sc) + 0.25);
     const hy = board ? 520 : 395;
-    const hEnd = headline(ctx, sc.headline || 'THE SPIKE', hy, u, { size: 84 });
-    const gx = 150, gw = 800, gy = Math.max(board ? 650 : 580, hEnd + 40), gh = Math.min(440, 1250 - 120 - gy);
+    let hEnd = headline(ctx, sc.headline || 'THE SPIKE', hy, u, { size: SPIKE ? 100 : 84 });
+    if (sc.sub) { subline(ctx, sc.sub, hEnd + 30, u); hEnd += 80; }
+    const gx = 150, gw = 800, gy = Math.max(board ? 650 : 580, hEnd + 40), gh = Math.min(SPIKE ? 560 : 440, 1250 - 120 - gy);
     const a = ease.outCubic(clamp(u / 0.3));
     ctx.save(); ctx.globalAlpha *= a;
     G.rrect(ctx, gx - 40, gy - 30, gw + 80, gh + 110, 30, { fill: LOOK.dark ? 'rgba(255,255,255,0.93)' : '#FFFFFF', stroke: INK, lw: 4, seed: 311 });
@@ -589,11 +595,12 @@
 
   Studio.film({
     post: { paper: 0.35, vignette: 0.18, grain: 0.03 },
-    fadeOut: 0.35,
+    fadeOut: SPIKE ? 0 : 0.35,   // spike reels loop: no fade to black
     draw(ctx, t) {
       background(ctx, t);
       const sc = sceneAt(t);
-      const u = (t - sc.t0) + (sc.i === 0 ? 2.0 : 0); // scene 1 = hook: fully drawn from the first frame
+      // scene 1 = hook: fully drawn from the first frame. Spike Check hooks start mid-motion instead (headline up, curves rising).
+      const u = (t - sc.t0) + (sc.i === 0 ? (SPIKE ? 0.6 : 2.0) : 0);
       // camera: slow push-in, quick whip-in on cuts, a shake on slams/stamps
       const ent = sc.i === 0 ? 1 : ease.outCubic(clamp((t - sc.t0) / 0.22));
       let shx = 0, shy = 0;

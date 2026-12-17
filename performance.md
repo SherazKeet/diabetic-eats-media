@@ -78,3 +78,9 @@ Old text-slide reels (Oct 26 – Nov 20): mostly 150–245 views, 1–2 s avg wa
 - On-screen gold "pick a side" prompt on the final scene (`ask`), the first comment is now the pick-a-side question, and the caption starts with it.
 - Target 30–35 s (7–8 scenes).
 - Metrics loop switched back on: each run updates `posted.md` and these learnings.
+
+## Dec 17 review (all 35 reels, Nov 10–Dec 16)
+- Views: most 130–250; best oats vs corn flakes (Dec 1) ~1,013, popcorn vs chips (Nov 24) 456. Near-dead: rice cakes 10, candy cane 15, spaghetti 26.
+- Average watch 1–3 s on 33–40 s reels (about 5–9% watched). Likes 0–1. The first 3 s are a static 3-2-1 guess screen and every December reel uses the same red/blue arena.
+- Other pages (YouTube Shorts, Dec 17): Insulin Resistant 1 (791K subs) films one real food in a real kitchen with a CGM reading, label "X & My Blood Sugar"; about 40 shorts over 1M views (chia pudding 7.2M, steak + avocado 5.6M, dates 4.5M). Real hands cooking diabetes-friendly food: 1M+. Animated/AI "which spikes more" shorts from small pages: 20–1,200 views.
+- Proposal: Spike Check format (RUNBOOK, not active yet) and, bigger, real food footage with real readings if Sheraz can film.

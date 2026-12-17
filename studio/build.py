@@ -20,9 +20,9 @@ import render as R  # reuse phoneme → mouth-shape mapping (VIS / mouth_track)
 FPS = 30
 TTS = os.environ.get("TTS_DIR", "/home/claude/tts")
 STYLE_BPM = {"talk": 104, "fight": 140, "quiz": 92, "kitchen": 84, "countdown": 124,
-             "showdown": 140, "guess": 96, "swap": 104, "fixer": 100, "tier": 124, "plate": 84}
+             "showdown": 140, "guess": 96, "swap": 104, "fixer": 100, "tier": 124, "plate": 84, "spike": 116}
 STYLE_GENRE = {"talk": "afrobeats", "fight": "chiptune", "quiz": "boombap", "kitchen": "lofi", "countdown": "edm",
-               "showdown": "chiptune", "guess": "boombap", "swap": "afrobeats", "fixer": "orchestral", "tier": "edm", "plate": "lofi"}
+               "showdown": "chiptune", "guess": "boombap", "swap": "afrobeats", "fixer": "orchestral", "tier": "edm", "plate": "lofi", "spike": "afrobeats"}
 LEAD, TAIL = 0.12, 0.38          # silence before / after each scene's line
 PUNCT = set(".,!?;:—…\"'()-“”")
 
@@ -58,7 +58,7 @@ def scene_events(sc, t0, dur):
             ev.append(("point", t0 + 0.55 + (len(f["bars"][:2]) - 1)*0.6 + 1.0))
         else: ev.append(("slam", t0 + 0.45))
     if "curve" in sc:
-        draw = min(2.6, dur*0.55)
+        draw = float(sc["curve"]["draw"]) if sc["curve"].get("draw") else min(2.6, dur*0.55)
         ev += [("draw", t0 + 0.35), ("whoomp", t0 + 0.35 + draw + 0.05)]
         if sc["curve"].get("score", True): ev.append(("point", t0 + 0.35 + draw + 0.25))
     if "guess" in sc:
@@ -128,7 +128,8 @@ def main(script_path):
         if isinstance(sd.get("cubes"), dict) and sd["cubes"].get("label"): sd["cubes"]["label"] = _clean(sd["cubes"]["label"])
         scenes.append(sd)
         if i > 0: events.append({"k": "cut", "t": round(t, 3)})
-        events += scene_events(s, t, dur)
+        hook_shift = 0.6 if (style == "spike" and i == 0) else 0.0   # film.js starts the spike hook 0.6 s into its animation
+        events += [dict(e, t=round(max(0.0, e["t"] - hook_shift), 3)) for e in scene_events(s, t, dur)]
         t += dur
     for a_ in range(len(subtitles) - 1): subtitles[a_]["end"] = min(subtitles[a_]["end"], subtitles[a_+1]["t"])
     duration = round(t + 0.4, 3)
@@ -137,7 +138,8 @@ def main(script_path):
     tl = {"style": style, "genre": STYLE_GENRE.get(style, "lofi"), "bpm": STYLE_BPM.get(style, 100),
           "duration": duration, "scenes": scenes, "events": sorted(events, key=lambda e: e["t"]),
           "subtitles": subtitles, "mouth": {"fps": FPS, "open": mouth_open, "wide": mouth_wide},
-          "bg_icons": sc.get("bg_icons", ["🥦", "🍎", "🥑", "🥕"]), "presenter": sc.get("presenter", True)}
+          "bg_icons": sc.get("bg_icons", ["🥦", "🍎", "🥑", "🥕"]), "presenter": sc.get("presenter", True),
+          "palette": sc.get("palette")}
     js = open(os.path.join(HERE, "score.template.js")).read().replace("/*TIMELINE*/null", json.dumps(tl, ensure_ascii=False))
     open(os.path.join(HERE, "score.js"), "w").write(js)
     print(f"built {style} reel: {len(scenes)} scenes, {duration:.1f}s, {len(events)} events, timings={'yes' if k.has_timings else 'NO'}")
