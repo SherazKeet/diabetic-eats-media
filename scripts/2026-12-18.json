@@ -1,0 +1,131 @@
+{
+ "style": "guess",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🍕",
+  "🧀",
+  "🥗",
+  "❓"
+ ],
+ "title": "Guess the Carbs #4: Thin or Thick Crust Pizza?",
+ "scenes": [
+  {
+   "say": "Thin or thick crust pizza. Which spikes more? Lock it in.",
+   "headline": "ROUND 1/2",
+   "guess": {
+    "item": "🍕",
+    "label": "WHICH SPIKES MORE?",
+    "note": "1 slice, 14-inch cheese pizza",
+    "options": [
+     "THIN CRUST",
+     "THICK CRUST"
+    ],
+    "answer": 1
+   },
+   "dee": "corner"
+  },
+  {
+   "say": "More crust means more white flour, and more carbs.",
+   "headline": "THE SPIKE TEST",
+   "curve": {
+    "left": [
+     "🍕",
+     "THICK CRUST",
+     0.85
+    ],
+    "right": [
+     "🍕",
+     "THIN CRUST",
+     0.5
+    ],
+    "score": false
+   }
+  },
+  {
+   "say": "Thick crust! About thirty-eight grams a slice, versus twenty.",
+   "headline": "THICK SPIKES MORE",
+   "guess": {
+    "item": "🍕",
+    "label": "WHICH SPIKES MORE?",
+    "note": "1 slice, 14-inch cheese pizza",
+    "options": [
+     "THIN CRUST",
+     "THICK CRUST"
+    ],
+    "answer": 1,
+    "reveal": true
+   }
+  },
+  {
+   "say": "Round two. Two thin slices, or one thick slice?",
+   "headline": "ROUND 2/2",
+   "guess": {
+    "item": "🍕",
+    "label": "MORE CARBS?",
+    "note": "14-inch cheese pizza",
+    "options": [
+     "2 THIN",
+     "1 THICK",
+     "SAME"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "say": "Trick question! About the same carbs. Stop at one.",
+   "headline": "ABOUT THE SAME",
+   "guess": {
+    "item": "🍕",
+    "label": "MORE CARBS?",
+    "note": "14-inch cheese pizza",
+    "options": [
+     "2 THIN",
+     "1 THICK",
+     "SAME"
+    ],
+    "answer": 2,
+    "reveal": true
+   }
+  },
+  {
+   "say": "Twist: cheese fat slows digestion, so the rise can come hours later.",
+   "headline": "THE PIZZA EFFECT",
+   "sub": "fat can delay the rise",
+   "emoji": [
+    "🍕",
+    "🧀",
+    "⏰"
+   ]
+  },
+  {
+   "say": "Smarter: one thin slice and a big salad. Fifty fewer grams.",
+   "headline": "PIZZA, UPGRADED",
+   "swap": [
+    [
+     "🍕",
+     "2 thick slices"
+    ],
+    [
+     "🥗",
+     "1 thin slice + salad"
+    ]
+   ],
+   "badge": "≈ -50g carbs"
+  },
+  {
+   "say": "Pizza still fits. Spike or nah? Team thin or thick?",
+   "headline": "SPIKE OR NAH?",
+   "character": "🍕",
+   "gesture": "point",
+   "ask": {
+    "text": "TEAM THIN OR THICK?",
+    "emoji": [
+     "🍕",
+     "🥖"
+    ]
+   },
+   "footer": "Educational only. Not medical advice."
+  }
+ ]
+}
