@@ -67,7 +67,7 @@ Why (Dec 17 review, see performance.md): our reels are 33–40 s and people leav
 | 2026-12-16 | Sourdough vs white bread (DONE; same 1 oz, white wins carbs 14 vs 15g twist, GI 59 vs 71 French-bread trial, "sourfaux" label catch) | showdown |
 | 2026-12-17 | Christmas cookies tier list (DONE; "oatmeal raisin: healthier or not really?" opener, ranked by USDA carbs per 1 oz: A peanut butter ~16g, B shortbread ~18g, B chocolate chip ~18.5g, C gingersnaps ~22g, F giant 4 oz bakery cookie ~74g, B oatmeal raisin ~19.5g reveal; no sugar cookies to avoid 12-04) | tier |
 | 2026-12-18 | Thin vs thick crust pizza (DONE; 1 slice 14-inch cheese, ~20g vs ~38g carbs — USDA fast-food chain via CarbManager/MyFoodData, diaTribe; round 2 "2 thin ≈ 1 thick" trick question; "pizza effect" fat-delay twist) | guess |
-| 2026-12-19 | Corn tortilla vs flour tortilla | showdown |
+| 2026-12-19 | Corn tortilla vs flour tortilla (DONE; "which is better?" framing, same 6-inch: corn 11g carbs / 2g fiber vs flour 15g / 1g — Texas A&M; GI corn 52 vs wheat tortilla 30 — Harvard/Foster-Powell 2002 table, so flour takes the spike round, corn wins 2–1; burrito-size flour ≈ 48–50g carbs catch) | showdown |
 | 2026-12-20 | 3 New Year's Eve party swaps (last post of the month; open on an A-vs-B pick like 12-14, not a number guess; no eggnog/cocoa/cider or 12-03 party snacks) | swap |
 After Dec 20, don't post again until Sheraz decides on the Metricool limit.
 
