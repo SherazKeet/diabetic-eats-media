@@ -1,0 +1,73 @@
+{
+ "style": "spike",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.2,
+ "bg_icons": [
+  "🥣",
+  "🫐",
+  "🥄"
+ ],
+ "title": "2-Minute Recipe: chia pudding",
+ "scenes": [
+  {
+   "say": "A two minute dessert with fourteen grams of fiber? Chia pudding.",
+   "headline": "14G FIBER DESSERT",
+   "sub": "Two minutes tonight, ready by morning",
+   "emoji": [
+    "🥣"
+   ]
+  },
+  {
+   "say": "One ounce of chia, three quarter cup unsweetened almond milk, vanilla. Chill overnight.",
+   "headline": "2-MINUTE RECIPE",
+   "steps": [
+    [
+     "🌱",
+     "1 oz chia seeds"
+    ],
+    [
+     "🥛",
+     "3/4 cup almond milk"
+    ],
+    [
+     "🍦",
+     "Splash of vanilla"
+    ],
+    [
+     "🌙",
+     "Stir, chill overnight"
+    ]
+   ]
+  },
+  {
+   "say": "Add half a cup of raspberries: about twenty grams of carbs, fourteen of them fiber.",
+   "headline": "WITH 1/2 CUP RASPBERRIES",
+   "stat": [
+    [
+     "CARBS",
+     "20G"
+    ],
+    [
+     "FIBER",
+     "14G"
+    ]
+   ]
+  },
+  {
+   "say": "Chocolate version next? Tell me below.",
+   "headline": "SAVE FOR TONIGHT",
+   "emoji": [
+    "🍫",
+    "🫐"
+   ],
+   "ask": {
+    "text": "CHOCOLATE NEXT?",
+    "emoji": [
+     "🍫",
+     "🥣"
+    ]
+   }
+  }
+ ]
+}

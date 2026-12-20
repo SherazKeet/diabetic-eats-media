@@ -1,0 +1,77 @@
+{
+ "style": "spike",
+ "palette": "night",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.2,
+ "bg_icons": [
+  "🪑",
+  "🦵",
+  "🚶"
+ ],
+ "title": "Move After Meals: seated calf raises",
+ "scenes": [
+  {
+   "say": "Sit still after a sugary drink, or do this? The chair trick halved the rise.",
+   "headline": "SIT STILL OR DO THIS?",
+   "sub": "After a sugary drink",
+   "curve": {
+    "left": [
+     "🛋️",
+     "JUST SITTING",
+     0.9
+    ],
+    "right": [
+     "🦵",
+     "CALF RAISES",
+     0.45
+    ],
+    "score": false,
+    "draw": 2.6
+   }
+  },
+  {
+   "say": "Feet flat. Lift your heels, toes down. Lower. Repeat.",
+   "headline": "THE SOLEUS PUSHUP",
+   "steps": [
+    [
+     "🪑",
+     "Sit, feet flat"
+    ],
+    [
+     "🦶",
+     "Lift heels, toes down"
+    ],
+    [
+     "🔁",
+     "Lower and repeat"
+    ]
+   ]
+  },
+  {
+   "say": "In a small lab study, three hours of this cut the glucose rise by about half.",
+   "headline": "SMALL LAB STUDY",
+   "stat": [
+    [
+     "GLUCOSE RISE",
+     "-52%"
+    ]
+   ]
+  },
+  {
+   "say": "No time? Two minute walks every twenty minutes beat sitting too.",
+   "headline": "OR: 2-MIN WALKS",
+   "emoji": [
+    "🚶",
+    "⏱️"
+   ],
+   "ask": {
+    "text": "TRY IT TONIGHT?",
+    "emoji": [
+     "🦵",
+     "🚶"
+    ]
+   }
+  }
+ ]
+}
