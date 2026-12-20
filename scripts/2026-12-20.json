@@ -1,0 +1,150 @@
+{
+ "style": "swap",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🎉",
+  "🍤",
+  "🌭",
+  "🥂",
+  "🎆"
+ ],
+ "title": "Swap Series #4: New Year's Eve Party",
+ "scenes": [
+  {
+   "say": "Pigs in a blanket or shrimp cocktail. Which has more carbs? Pick A or B.",
+   "headline": "MORE CARBS?",
+   "fight": {
+    "left": [
+     "🌭",
+     "PIGS IN A BLANKET"
+    ],
+    "right": [
+     "🍤",
+     "SHRIMP COCKTAIL"
+    ],
+    "guess": true
+   },
+   "dee": "corner"
+  },
+  {
+   "say": "Three party swaps first. One: cola, or sparkling water with lime.",
+   "headline": "SWAP 1/3",
+   "swap": [
+    [
+     "🥤",
+     "12 oz cola"
+    ],
+    [
+     "🍋",
+     "Sparkling water + lime"
+    ]
+   ],
+   "badge": "-39g sugar"
+  },
+  {
+   "say": "Two: sliders on sweet rolls, or in lettuce.",
+   "headline": "SWAP 2/3",
+   "swap": [
+    [
+     "🍔",
+     "2 sweet roll sliders"
+    ],
+    [
+     "🥬",
+     "Lettuce-wrap sliders"
+    ]
+   ],
+   "badge": "-28g carbs"
+  },
+  {
+   "say": "Three: pita chips, or broccoli for the dip.",
+   "headline": "SWAP 3/3",
+   "swap": [
+    [
+     "🫓",
+     "1 oz pita chips + dip"
+    ],
+    [
+     "🥦",
+     "1 cup broccoli + dip"
+    ]
+   ],
+   "badge": "-13g carbs"
+  },
+  {
+   "say": "The answer! Six pigs in a blanket, about twenty-five grams. Six shrimp, about nine.",
+   "headline": "PIGS HAVE MORE",
+   "fight": {
+    "left": [
+     "🌭",
+     "PIGS IN A BLANKET"
+    ],
+    "right": [
+     "🍤",
+     "SHRIMP COCKTAIL"
+    ],
+    "bars": [
+     [
+      "CARBS",
+      25,
+      9,
+      "g",
+      "low"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Plot twist! Shrimp has almost zero carbs. It's in the sauce.",
+   "headline": "THE SAUCE IS SUGAR",
+   "stat": [
+    [
+     "SHRIMP",
+     "~0g"
+    ],
+    [
+     "2 TBSP SAUCE",
+     "~9g"
+    ]
+   ]
+  },
+  {
+   "say": "Screenshot this for New Year's.",
+   "headline": "SCREENSHOT THIS",
+   "grid": [
+    [
+     "🥤",
+     "🍋",
+     "-39g sugar"
+    ],
+    [
+     "🍔",
+     "🥬",
+     "-28g carbs"
+    ],
+    [
+     "🫓",
+     "🥦",
+     "-13g carbs"
+    ]
+   ]
+  },
+  {
+   "say": "Spike or nah? Easy on the sauce. Happy New Year! Team pigs or shrimp?",
+   "headline": "SPIKE OR NAH?",
+   "character": "🍤",
+   "with": "🌭",
+   "gesture": "cheer",
+   "mood": "happy",
+   "ask": {
+    "text": "TEAM PIGS OR SHRIMP?",
+    "emoji": [
+     "🌭",
+     "🍤"
+    ]
+   },
+   "footer": "Educational only. Not medical advice."
+  }
+ ]
+}
