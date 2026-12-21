@@ -1,0 +1,85 @@
+{
+ "style": "spike",
+ "palette": "mint",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🍞",
+  "🥄",
+  "🌾"
+ ],
+ "title": "Spike Check: white bread vs table sugar",
+ "scenes": [
+  {
+   "say": "White bread or sugar: which spikes faster? The bread.",
+   "headline": "BREAD OR SUGAR?",
+   "sub": "Which hits blood sugar faster?",
+   "curve": {
+    "left": [
+     "🍞",
+     "WHITE BREAD",
+     0.9
+    ],
+    "right": [
+     "🥄",
+     "TABLE SUGAR",
+     0.72
+    ],
+    "score": false,
+    "draw": 2.6
+   }
+  },
+  {
+   "say": "On the glycemic index, white bread scores seventy five. Sugar, sixty five.",
+   "headline": "GLYCEMIC INDEX",
+   "stat": [
+    [
+     "WHITE BREAD",
+     "75"
+    ],
+    [
+     "TABLE SUGAR",
+     "65"
+    ]
+   ]
+  },
+  {
+   "say": "Per serving, though, one slice of white bread has about fourteen grams of carbs. A teaspoon of sugar has four.",
+   "headline": "PER SERVING",
+   "stat": [
+    [
+     "1 SLICE",
+     "14G"
+    ],
+    [
+     "1 TSP",
+     "4G"
+    ]
+   ]
+  },
+  {
+   "say": "Sugar is half fructose. Bread starch is pure glucose.",
+   "headline": "WHY BREAD WINS",
+   "emoji": [
+    "🍞",
+    "⚡"
+   ]
+  },
+  {
+   "say": "Still no pass for sugar. Go whole grain, add protein. Bread or sugar?",
+   "headline": "WHOLE GRAIN + PROTEIN",
+   "emoji": [
+    "🌾",
+    "🥚"
+   ],
+   "ask": {
+    "text": "TEAM BREAD OR SUGAR?",
+    "emoji": [
+     "🍞",
+     "🥄"
+    ]
+   }
+  }
+ ]
+}

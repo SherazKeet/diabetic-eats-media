@@ -17,12 +17,12 @@ Facebook page **Diabetic Eats**, Metricool brand/blogId **`8110748`**, timezone 
 
 So each month has 7 Spike Checks, 7 Recipes and 6 Moves.
 
-## Why this style (Dec 20 review, details in the "Diabetic Eats: new reel style plan" doc)
+## Why this style (Dec 20 review, details in the "Diabetic Eats: new reel style plan" doc; length changed to 25–30 s by Sheraz on Dec 21)
 December's 33–36 s cartoon showdowns got a median of 209 views, 2–3 s average watch and 5 likes in 19 reels. Short reels that answer fast work better, and recipe and movement topics are among the most-watched in the niche. So every reel:
-1. Is **15–18 seconds**, 4 scenes. Narration `speed` 1.2. If a build comes out over 19 s, shorten the `say` lines and rebuild.
+1. Is **25–30 seconds**, 5 scenes (Sheraz asked for longer reels on Dec 21). Narration `speed` 1.12. If a build comes out under 24 s, add a few words; over 31 s, shorten the `say` lines and rebuild.
 2. Shows the question or hook and a visual from **frame 0**. No countdown, no Dee (`"presenter": false`, no `character` scenes, no `dee` cameos), no disclaimer screen.
 3. Says the answer or the key number **by second 3**.
-4. Has **one** fact, **one** number (with serving size), **one** tip.
+4. Has the main fact and number (with serving size), **one extra fact** in scene 3 or 4 (a per-serving number, why it works, or a catch), and **one** tip.
 5. Ends on a pick-a-side `ask` and loops (spike style has no fade).
 6. Rotates palettes so reels don't look alike: Spike Check `"palette": "mint"` or none (cream), Recipe no palette (cream), Move `"palette": "night"`.
 
@@ -61,8 +61,8 @@ Never say a movement "lowers blood sugar" without the study's size and setting (
 ## Daily steps
 0. **Metrics + duplicate check.** Pull the last 60 days of reels (Metricool `getAnalyticsDataByMetrics`, brandId `8110748`, metrics `FBRE02` date, `FBRE05` caption, `FBRE10` views, `FBRE08` likes, `FBRE13` avg watch). Fill in Views/Likes/Avg watch in `posted.md` for reels older than 48 h. Pick today's style from the table and the next unused topic.
 1. `bash pipeline/setup.sh` (Kokoro TTS).
-2. Write `scripts/YYYY-MM-DD.json` from the matching sample in `scripts/samples/`. Top level: `"style": "spike"`, `"presenter": false`, `"voice": "af_heart"`, `"speed": 1.2`, `"palette"` per style, `"bg_icons"` (3 topic emoji). 4 scenes. Each `say` is one or two short sentences, numbers as words. `steps` items are `[emoji, label]` with labels of 25 characters or fewer. A `stat` value of 4 characters or fewer per card (use one card for something like "-52%"). Last scene has `ask` (`{"text": "...", "emoji": [..]}`).
-   - If the date is the 1st, 2nd or 3rd of January 2027, the ready samples above can be used as they are (copy the JSON and MP4 to today's names).
+2. Write `scripts/YYYY-MM-DD.json` from the matching **long** sample in `scripts/samples/` (`*-long.json`). Top level: `"style": "spike"`, `"presenter": false`, `"voice": "af_heart"`, `"speed": 1.12`, `"palette"` per style, `"bg_icons"` (3 topic emoji). 5 scenes. Each `say` is one or two short sentences, numbers as words. `steps` items are `[emoji, label]` with labels of 25 characters or fewer. A `stat` value of 4 characters or fewer per card (use one card for something like "-52%"). Last scene has `ask` (`{"text": "...", "emoji": [..]}`).
+   - The three long samples (`scripts/samples/*-long.json`, `reels/samples/*-long.mp4`) are ready to use as they are on their first rotation day (copy the JSON and MP4 to today's names) if the topic hasn't been posted yet.
 3. Render:
    - With Chrome: `bash studio/make.sh scripts/YYYY-MM-DD.json reels/diabetic-eats-YYYY-MM-DD.mp4`
    - **No Chrome** (fallback, works in a fresh cloud session):
@@ -72,7 +72,7 @@ Never say a movement "lowers blood sugar" without the study's size and setting (
      ffmpeg -y -framerate 30 -i /tmp/de_frames/f%05d.png -i studio/out/music.wav -c:v libx264 -crf 21 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart reels/diabetic-eats-YYYY-MM-DD.mp4
      ```
      (`nodeframes.js` needs `@napi-rs/canvas`; it tries the local package, then `/opt/node-tools/node_modules`. Use an absolute output folder. Clear `/tmp/de_frames` first.)
-4. Quality check: stills at 0.05 s and in every scene (`ONLY=0.05,3,7,11,15 node studio/nodeframes.js studio /tmp/de_stills`): hook visible at frame 0, nothing cut off or overlapping, duration 15–19 s, audio present, file < 25 MB.
+4. Quality check: stills at 0.05 s and in every scene (`ONLY=0.05,3,7,11,15 node studio/nodeframes.js studio /tmp/de_stills`): hook visible at frame 0, nothing cut off or overlapping, duration 24–31 s, audio present, file < 25 MB.
 5. Commit the script and the MP4 to `main` and push. Confirm `https://raw.githubusercontent.com/SherazKeet/diabetic-eats-media/main/reels/diabetic-eats-YYYY-MM-DD.mp4` returns 200.
 6. **Scheduling: do exactly what the routine's own prompt says.** Unless the prompt says to schedule directly, do not schedule: report the reel link, caption and first comment so Sheraz can approve it. When scheduling is allowed: first Metricool `getScheduledPosts` for that date (skip if a reel is already there), then `createScheduledPost`: blogId `8110748`, `media` = [raw GitHub URL], providers facebook, `facebookData: {"type":"REEL","title":"<style>: <topic>"}`, `autoPublish: true`, `draft: false`, publicationDate 18:30 Asia/Karachi, caption + `firstCommentText`. Verify with `getScheduledPosts` (media on `static.metricool.com`, type REEL, 18:30 Asia/Karachi, PENDING). PENDING = scheduled, not published.
 7. Append a line to `posted.md` (date, topic, style, Metricool post id or "awaiting approval", status) and push.
