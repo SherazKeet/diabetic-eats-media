@@ -57,10 +57,13 @@ fx.mixInto(verb, 0.15);
 const voice = MIX.loadAudio(path.join(__dirname, 'out', 'voice.wav'), { length: DURATION });
 const vbus = bus(); voice.mixInto(vbus, 1.0);
 const wet = reverb(verb, { room: 0.5, damp: 0.5 });
-MIX.duck([drums, bass, pad, keys], vbus, { depth: 0.72, attack: 0.02, release: 0.35 });
+// spike reels: music well under the voice (~15 dB below it while she speaks; it used to sit ~1 dB below and buried her)
+const SPIKE = TL.style === 'spike';
+MIX.duck([drums, bass, pad, keys], vbus, { depth: SPIKE ? 0.84 : 0.72, attack: 0.02, release: 0.35 });
 
 const stems = { drums, bass, pad, keys, fx, wet, voice: vbus };
 const GAIN = { drums: 0.58, bass: 0.52, pad: 0.34, keys: 0.42, fx: 0.6, wet: 0.45, voice: 1.0 };
+if (SPIKE) { for (const k of ['drums', 'bass', 'pad', 'keys']) GAIN[k] *= 0.36; GAIN.fx = 0.42; }
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? path.join(__dirname, 'out') : null });
 MIX.highpass(mix, 30);
 MIX.fadeOut(mix, DURATION - (TL.style === 'spike' ? 0.25 : 0.8), DURATION);  // spike reels loop

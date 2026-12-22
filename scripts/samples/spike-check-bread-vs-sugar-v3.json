@@ -1,0 +1,156 @@
+{
+ "style": "spike",
+ "palette": "mint",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🍞",
+  "🥄",
+  "🌾"
+ ],
+ "title": "Spike Check: white bread vs table sugar",
+ "caption": "White bread or sugar: which spikes blood sugar more? 🍞\n\nGram for gram of carbs, it's the bread. White bread averages 75 on the glycemic index, table sugar 65. One slice also has about 14 g of carbs, a teaspoon of sugar about 4 g. That doesn't make sugar a health food: it still adds up.\n\nDense, grainy bread averages about 53. Regular whole wheat is close to white, around 74.\n\nWhat do you usually put on your toast?\n\nEducational only. Responses vary, check with your care team.\n\n#DiabeticEats #diabetes #type2diabetes #bloodsugar #glycemicindex",
+ "first_comment": "Numbers are averages from the 2008 International Tables of Glycemic Index (Atkinson et al., Diabetes Care). Your own meter is the best guide to how a food treats you.",
+ "scenes": [
+  {
+   "say": "White bread or sugar: which spikes more? The bread.",
+   "headline": "BREAD OR SUGAR?",
+   "sub": "Which spikes blood sugar more?",
+   "cues": [
+    "bread."
+   ],
+   "curve": {
+    "left": [
+     "🍞",
+     "WHITE BREAD",
+     0.9
+    ],
+    "right": [
+     "sugar",
+     "TABLE SUGAR",
+     0.78
+    ],
+    "vs": "food",
+    "score": false,
+    "draw": 2.6,
+    "answer": "THE BREAD!"
+   }
+  },
+  {
+   "say": "On the glycemic index, white bread scores seventy five. Sugar, sixty five.",
+   "headline": "GLYCEMIC INDEX",
+   "cues": [
+    "white",
+    "sugar"
+   ],
+   "bars": [
+    [
+     "🍞",
+     "WHITE BREAD",
+     75
+    ],
+    [
+     "sugar",
+     "TABLE SUGAR",
+     65
+    ]
+   ]
+  },
+  {
+   "say": "Why? Bread starch turns into pure glucose. Sugar is only half glucose.",
+   "headline": "WHY BREAD SPIKES MORE",
+   "cues": [
+    "bread",
+    "sugar"
+   ],
+   "dots": {
+    "cols": [
+     [
+      "🍞",
+      "BREAD",
+      10,
+      10
+     ],
+     [
+      "sugar",
+      "SUGAR",
+      10,
+      5
+     ]
+    ],
+    "names": [
+     "FRUCTOSE",
+     "GLUCOSE"
+    ],
+    "colors": [
+     "#F2C14E",
+     "#E8604C"
+    ]
+   }
+  },
+  {
+   "say": "But portions matter. One slice has about fourteen grams of carbs. A teaspoon of sugar has four.",
+   "headline": "CARBS PER SERVING",
+   "sub": "Added sugar still adds up",
+   "cues": [
+    "slice",
+    "teaspoon"
+   ],
+   "bars": [
+    [
+     "🍞",
+     "1 SLICE",
+     14,
+     "G"
+    ],
+    [
+     "sugar",
+     "1 TEASPOON",
+     4,
+     "G"
+    ]
+   ]
+  },
+  {
+   "say": "Easy swap: dense, grainy bread. It averages about fifty three. Then add an egg.",
+   "headline": "THE EASY SWAP",
+   "cues": [
+    "easy",
+    "fifty"
+   ],
+   "bars": [
+    [
+     "🍞",
+     "WHITE BREAD",
+     75,
+     "",
+     "bad"
+    ],
+    [
+     "🌾",
+     "GRAINY BREAD",
+     53,
+     "",
+     "good"
+    ]
+   ],
+   "sub": "Glycemic index"
+  },
+  {
+   "say": "So which would you cut first: the bread, or the sugar?",
+   "headline": "WHICH WOULD YOU CUT FIRST?",
+   "emoji": [
+    "🍞",
+    "sugar"
+   ],
+   "ask": {
+    "text": "BREAD OR SUGAR?",
+    "emoji": [
+     "🍞",
+     "sugar"
+    ]
+   }
+  }
+ ]
+}

@@ -9,6 +9,7 @@
   const CX = W / 2;
   const HEAD = 'Bungee', HAND = 'Caveat', BODY = 'Inter';
   const INK = '#2B2118';
+  const AMBER = '#E08A00';
   const GOLD = '#FFD23F', GOOD = '#5DBB63', BAD = '#E8604C';
 
   // ---------- look per style ----------
@@ -44,12 +45,15 @@
   const hex = (h, a = 1) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
   function emoji(ctx, ch, x, y, size, { rot = 0, alpha = 1, shadow = true } = {}) {
     if (!ch || size < 2) return;
+    if (ch === 'raspberry' || ch === 'sugar') { ctx.save(); ctx.globalAlpha *= alpha; (ch === 'sugar' ? sugar : raspberries)(ctx, x, y, size); ctx.restore(); return; }   // foods with no emoji of their own
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha *= alpha;
     ctx.font = `${Math.round(size)}px "Noto Color Emoji"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (shadow) { ctx.shadowColor = 'rgba(0,0,0,0.28)'; ctx.shadowBlur = size * 0.08; ctx.shadowOffsetY = size * 0.06; }
     ctx.fillText(ch, 0, size * 0.04);
     ctx.restore();
   }
+  // time (s into the scene) when item k is spoken: build.py turns the scene's "cues" words into sc.cue
+  const cue = (sc, k, def) => (sc.cue && sc.cue[k] != null ? sc.cue[k] : def);
   const pop = (u, d = 0.35) => (u <= 0 ? 0 : ease.outBack(clamp(u / d), 2.2));
   const fade = (u, d = 0.3) => clamp(u / d);
   function headline(ctx, text, y, u, { size = 104, color = LOOK.head, accent = LOOK.accent, maxW = SAFE.w * 0.94, stroke } = {}) {
@@ -122,10 +126,10 @@
     }
     // floating topic icons
     const icons = TL.bg_icons || [];
-    for (let i = 0; i < 9 && icons.length; i++) {
+    for (let i = 0; i < (SPIKE ? 6 : 9) && icons.length; i++) {
       const sp = 26 + U.hash(i, 1) * 30, x = 60 + U.hash(i, 2) * (W - 120) + Math.sin(t * 0.8 + i) * 24;
       const y = ((U.hash(i, 3) * (H + 200) - sp * t) % (H + 200) + H + 200) % (H + 200) - 100;
-      emoji(ctx, icons[i % icons.length], x, y, 70 + U.hash(i, 4) * 40, { alpha: LOOK.dark ? 0.16 : 0.2, rot: Math.sin(t + i) * 0.2, shadow: false });
+      emoji(ctx, icons[i % icons.length], x, y, 70 + U.hash(i, 4) * 40, { alpha: SPIKE ? (LOOK.dark ? 0.12 : 0.13) : LOOK.dark ? 0.16 : 0.2, rot: Math.sin(t + i) * 0.2, shadow: false });
     }
   }
 
@@ -167,7 +171,7 @@
     let y = headline(ctx, sc.headline, 395, u, { size: 96 });
     y += 40;
     items.forEach(([ic, label], k) => {
-      const st = 0.25 + k * span / Math.max(1, n), a = ease.outCubic(clamp((u - st) / 0.35));
+      const st = cue(sc, k, 0.25 + k * span / Math.max(1, n)), a = ease.outCubic(clamp((u - st) / 0.35));
       if (a <= 0) return;
       const yy = y + k * 165, xo = (1 - a) * 160;
       card(ctx, 80 + xo, yy, W - 220, 135, { alpha: a, seed: 10 + k, fill: LOOK.dark ? '#FFFDF7' : '#FFFFFF' });
@@ -208,13 +212,13 @@
     const st = sc.stat, n = st.length, cw = (SAFE.w - 40 * (n - 1)) / n;
     const y = headline(ctx, sc.headline, 395, u, { size: 96 }) + 60;
     st.forEach(([lab, val], k) => {
-      const a = pop(u - 0.2 - k * 0.3, 0.45); if (a <= 0) return;
+      const st0 = cue(sc, k, 0.2 + k * 0.3), a = pop(u - st0, 0.45); if (a <= 0) return;
       const x = SAFE.x + k * (cw + 40);
       ctx.save(); ctx.translate(x + cw / 2, y + 230); ctx.scale(a, a);
       card(ctx, -cw / 2, -230, cw, 460, { seed: 40 + k, fill: '#FFFDF7' });
       G.text(ctx, lab, 0, -150, { size: 50, fam: BODY, weight: 800, color: k === 0 ? (LOOK.dark ? '#C9302C' : LOOK.accent) : '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 });
       const m = /^(\d+)(.*)$/.exec(String(val));
-      const shown = m ? Math.round(parseInt(m[1], 10) * ease.outCubic(clamp((u - 0.25 - k * 0.3) / 1.0))) + m[2] : val;
+      const shown = m ? Math.round(parseInt(m[1], 10) * ease.outCubic(clamp((u - st0 - 0.05) / 1.0))) + m[2] : val;
       G.text(ctx, shown, 0, 40, { size: 150, fam: HEAD, weight: 400, color: INK, align: 'center', baseline: 'middle', boil: 0.4 });
       ctx.restore();
     });
@@ -447,34 +451,312 @@
     G.line(ctx, [[gx, gy + gh], [gx + gw, gy + gh]], { color: INK, lw: 5, seed: 313 });
     ctx.save(); ctx.setLineDash([12, 12]); ctx.strokeStyle = 'rgba(43,33,24,0.35)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(gx, gy + gh * 0.85); ctx.lineTo(gx + gw, gy + gh * 0.85); ctx.stroke(); ctx.restore();
-    [['0', 0], ['1 HR', 0.5], ['2 HR', 1]].forEach(([l, f]) => G.text(ctx, l, gx + gw * f, gy + gh + 38, { size: 30, fam: BODY, weight: 800, color: '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 }));
+    [['0', 0], ['1 HR', 0.5], ['2 HR', 1]].forEach(([l, f]) => G.text(ctx, l, gx + gw * f - (f === 1 ? 26 : 0), gy + gh + 38, { size: 32, fam: BODY, weight: 800, color: '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 }));
     ctx.save(); ctx.translate(gx - 26, gy + gh / 2); ctx.rotate(-Math.PI / 2);
     G.text(ctx, 'BLOOD SUGAR', 0, 0, { size: 28, fam: BODY, weight: 800, color: '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 }); ctx.restore();
-    G.text(ctx, c.note || 'ILLUSTRATIVE · TYPICAL RESPONSE', gx + gw, gy - 6, { size: 24, fam: BODY, weight: 600, color: '#8A7A6E', align: 'right', baseline: 'bottom', boil: 0 });
+    G.text(ctx, c.note || 'ILLUSTRATIVE', gx + gw - 6, gy + 6, { size: 26, fam: BODY, weight: 700, color: '#6B5B4E', align: 'right', baseline: 'middle', boil: 0 });
     ctx.restore();
     const p = clamp((u - 0.35) / curveDraw(sc));
     const sides = [c.left, c.right], peaks = sides.map((s_) => +s_[2]);
     sides.forEach(([e, lab, pk], k) => {
       const hi = peaks[k] >= Math.max(...peaks) && peaks[0] !== peaks[1];
-      const col = peaks[0] === peaks[1] ? (k ? '#3F7BF0' : '#E8434F') : hi ? BAD : GOOD;
+      const col = peaks[0] === peaks[1] ? (k ? '#3F7BF0' : '#E8434F') : hi ? BAD : (c.colors && c.colors[1]) || (c.vs === 'food' ? AMBER : GOOD);
       const N = 64, pts = [];
       for (let i = 0; i <= N * p; i++) { const x = i / N; pts.push([gx + gw * x, gy + gh * 0.85 - curveY(x, +pk) * gh * 0.8]); }
       if (pts.length > 1) G.line(ctx, pts, { color: col, lw: 12, seed: 320 + k, boil: 0.4 });
-      if (pts.length) { const tip = pts[pts.length - 1]; emoji(ctx, e, tip[0], tip[1] - 46, 74, { shadow: false }); }
+      if (pts.length) { const tip = pts[pts.length - 1]; const spread = SPIKE ? 58 : 0; emoji(ctx, e, Math.min(gx + gw - 20 - (SPIKE ? (hi ? 60 : 110) : 0), tip[0] + (hi ? -spread * 0.6 : spread * 0.6)), tip[1] + (hi || !SPIKE ? -50 : 46), SPIKE ? (hi ? 84 : 72) : 74, { shadow: false }); }
       const lx = CX + (k ? 1 : -1) * 225, ly = gy + gh + 120;
-      pillTxt(ctx, lab, lx, ly, { bg: col, fg: '#FFFFFF', size: 34, padX: 22, scale: pop(u - 0.2 - k * 0.15, 0.35), seed: 330 + k });
+      pillTxt(ctx, lab, lx, ly, { bg: col, fg: '#FFFFFF', size: SPIKE ? 40 : 34, padX: 24, scale: pop(u - 0.2 - k * 0.15, 0.35), seed: 330 + k });
     });
     if (p >= 1 && peaks[0] !== peaks[1]) {
       const k = peaks[0] > peaks[1] ? 0 : 1, xp = 0.34 - 0.1 * peaks[k];
       const yTop = gy + gh * 0.85 - curveY(xp, peaks[k]) * gh * 0.8, yLow = gy + gh * 0.85 - curveY(xp, peaks[1 - k]) * gh * 0.8;
-      const s_ = pop(u - 0.35 - curveDraw(sc), 0.3);
+      const s_ = c.answer ? 0 : pop(u - 0.35 - curveDraw(sc), 0.3);
       if (s_ > 0) {
         const ax = gx + gw * xp + 70;
         G.line(ctx, [[ax, yLow - 6], [ax, yTop + 14]], { color: INK, lw: 6, seed: 340 });
         G.line(ctx, [[ax - 16, yTop + 34], [ax, yTop + 10], [ax + 16, yTop + 34]], { color: INK, lw: 6, seed: 341 });
-        pillTxt(ctx, 'BIGGER SPIKE', ax + 150, (yTop + yLow) / 2, { bg: BAD, fg: '#FFFFFF', size: 30, padX: 18, scale: s_, seed: 342 });
+        pillTxt(ctx, c.tag || 'BIGGER SPIKE', ax + (SPIKE ? 200 : 150), SPIKE ? yTop + 20 : (yTop + yLow) / 2, { bg: BAD, fg: '#FFFFFF', size: SPIKE ? 38 : 30, padX: 20, scale: s_, seed: 342 });
       }
     }
+  }
+
+  // big stamped answer, on the word that gives it away (curve.answer + the scene's first cue)
+  function answer(ctx, sc, t) {
+    const txt = sc.curve && sc.curve.answer; if (!txt) return;
+    const d = t - sc.t0 - cue(sc, 0, 2.4); if (d <= 0) return;
+    const k = 1 + 1.2 * (1 - ease.outCubic(clamp(d / 0.16)));
+    ctx.save(); ctx.translate(CX + 130, 865); ctx.rotate(-0.06); ctx.scale(k, k); ctx.globalAlpha *= clamp(d / 0.06);
+    pillTxt(ctx, txt, 0, 0, { bg: BAD, fg: '#FFFFFF', size: 74, fam: HEAD, weight: 400, padX: 40, seed: 345 });
+    ctx.restore();
+  }
+
+  // ---------- Dec 22 scene kinds: things that move and show the number, instead of static cards ----------
+  // bars: [[emoji, "LABEL", value, "unit"?, "#color" | "good" | "warn" | "bad"?], ...]  2-3 columns drawn to scale from zero
+  function sBars(ctx, sc, t, u) {
+    const bs = sc.bars.slice(0, 3), n = bs.length, mx = Math.max(...bs.map((b) => +b[2])) || 1;
+    let y = headline(ctx, sc.headline, 395, u, { size: 96 });
+    if (sc.sub) { subline(ctx, sc.sub, y + 6, u); y += 60; }
+    const base = 1165, top = y + 150, maxH = base - top, cw = n === 2 ? 300 : 230, step = n === 2 ? 440 : 310;
+    G.line(ctx, [[90, base], [W - 90, base]], { color: LOOK.dark ? '#FFFFFF' : INK, lw: 6, seed: 600 });
+    bs.forEach(([e, lab, v, unit, col, txt], k) => {
+      const x = CX + (k - (n - 1) / 2) * step, st = cue(sc, k, 0.2 + k * 0.45);
+      const g = ease.outCubic(clamp((u - st) / 0.7)), la = fade(u - Math.min(st, 0.1 + k * 0.12), 0.25);
+      const c_ = { good: GOOD, warn: AMBER, bad: BAD }[col] || col || (k === 0 ? BAD : AMBER);
+      const h = Math.max(10, maxH * (+v / mx) * g);
+      if (g > 0) {
+        G.rrect(ctx, x - cw / 2, base - h, cw, h, Math.min(24, h / 2), { fill: c_, stroke: INK, lw: 5, seed: 610 + k });
+        const b = 1 + 0.18 * Math.max(0, 1 - Math.abs(u - st - 0.7) / 0.18);
+        ctx.save(); ctx.translate(x, base - Math.max(h, 150) - 78); ctx.scale(b, b);
+        G.text(ctx, txt !== undefined ? txt : fmt(Math.round(+v * g)) + (unit || ''), 0, 0, { size: n === 2 ? 138 : 104, fam: HEAD, weight: 400, color: LOOK.head, align: 'center', baseline: 'middle', stroke: LOOK.dark ? 'rgba(0,0,0,0.55)' : 'rgba(255,255,255,0.95)', strokeW: 16, boil: 0.3 });
+        ctx.restore();
+      }
+      ctx.save(); ctx.globalAlpha *= la;
+      emoji(ctx, e, x, base - 78 + Math.sin(t * 2.6 + k) * 6, n === 2 ? 132 : 110);
+      pillTxt(ctx, lab, x, base + 58, { bg: '#FFFFFF', size: n === 2 ? 42 : 34, padX: 22, seed: 620 + k });
+      ctx.restore();
+    });
+  }
+
+  // dots: {"cols": [["🥣", "ONE JAR", 20, 14], ...], "names": ["CARBS", "FIBER"], "colors": ["#..", "#.."], "unit": "G"}
+  // every dot is one gram (or one part); the second number of them turns the second color on the scene's LAST cue
+  function sDots(ctx, sc, t, u) {
+    const d = sc.dots, cols = d.cols.slice(0, 2), names = d.names || ['CARBS', 'FIBER'];
+    const c0 = (d.colors || [])[0] || AMBER, c1 = (d.colors || [])[1] || GOOD, unit = d.unit === undefined ? 'G' : d.unit;
+    let y = headline(ctx, sc.headline, 395, u, { size: 96 });
+    if (sc.sub) { subline(ctx, sc.sub, y + 6, u); y += 60; }
+    y += 20;
+    if (cols.length === 2) {
+      // [emoji, label, n, part]: `part` of the n dots are names[1], the rest names[0]. Drawn in pairs, colored on each side's cue.
+      cols.forEach(([e, lab, tot, part], k) => {
+        const rows = Math.ceil(tot / 2), gap = Math.min(96, (1140 - y - 170) / rows), r = gap * 0.4, x = CX + (k ? 1 : -1) * 240, turn = cue(sc, k, 0.4 + k * 1.2);
+        card(ctx, x - 215, y, 430, rows * gap + 170, { seed: 640 + k, fill: '#FFFDF7' });
+        emoji(ctx, e, x - 128, y + 78, 118); G.text(ctx, lab, x + 58, y + 82, { size: 50, fam: BODY, weight: 800, color: INK, align: 'center', baseline: 'middle', boil: 0 });
+        for (let q = 0; q < tot; q++) {
+          const row = Math.floor(q / 2), px = x + (q % 2 ? 1 : -1) * gap * 0.62, py = y + 160 + row * gap + gap / 2;
+          const on1 = part >= tot || (part * 2 === tot ? q % 2 === 0 : q < part), f = clamp((u - turn - row * 0.09) / 0.2);
+          const b = 1 + 0.3 * Math.sin(Math.PI * f);
+          if (q % 2 === 0) G.line(ctx, [[px, py], [px + gap * 1.24, py]], { color: INK, lw: 6, seed: 645 + q });
+          G.ellipse(ctx, px, py, r * b, r * b, { fill: f <= 0 ? '#DAD5CB' : on1 ? c1 : c0, stroke: INK, lw: 4, seed: 650 + q });
+        }
+      });
+      const s0 = cue(sc, 0, 0.4), s1 = cue(sc, 1, 1.6);
+      pillTxt(ctx, names[1], CX - 240, 1215, { bg: c1, fg: '#FFFFFF', size: 46, scale: pop(u - s0, 0.35), seed: 665 });
+      pillTxt(ctx, names[0], CX + 240, 1215, { bg: c0, fg: INK, size: 46, scale: pop(u - s1, 0.35), seed: 666 });
+      return;
+    }
+    const [, , tot, part] = cols[0], st = cue(sc, 0, 0.2), nc = sc.cue ? sc.cue.length : 0, turn = nc > 1 ? sc.cue[nc - 1] : st + 1.2;
+    const per = Math.min(7, Math.ceil(tot / 3)), rows = Math.ceil(tot / per), gap = Math.min(118, 800 / per, 390 / rows), r = gap * 0.4, boxH = rows * gap + 50;
+    card(ctx, CX - 430, y, 860, boxH, { seed: 640, fill: '#FFFDF7' });
+    for (let q = 0; q < tot; q++) {
+      const row = Math.floor(q / per), inRow = Math.min(per, tot - row * per), px = CX + ((q % per) - (inRow - 1) / 2) * gap, py = y + 25 + row * gap + gap / 2;
+      const a = pop(u - st - q * Math.min(0.05, 0.8 / tot), 0.3); if (a <= 0) continue;
+      const f = clamp((u - turn - q * Math.min(0.045, 0.7 / Math.max(1, part))) / 0.18), on = q < part && f > 0, b = on ? 1 + 0.35 * Math.sin(Math.PI * f) : 1;
+      G.ellipse(ctx, px, py, r * a * b, r * a * b, { fill: on ? c1 : c0, stroke: INK, lw: 4, seed: 650 + q });
+    }
+    const yy = y + boxH + 95;
+    [[tot, names[0], c0, st, -1], [part, names[1], c1, turn, 1]].forEach(([v, nm, c_, s0, sg]) => {
+      const a = pop(u - s0, 0.4); if (a <= 0) return;
+      ctx.save(); ctx.translate(CX + sg * 225, yy); ctx.scale(a, a);
+      G.text(ctx, Math.round(v * ease.outCubic(clamp((u - s0) / 0.8))) + unit, 0, 0, { size: 130, fam: HEAD, weight: 400, color: c_ === GOOD ? '#2E8B3A' : c_, align: 'center', baseline: 'middle', stroke: 'rgba(255,255,255,0.95)', strokeW: 16, boil: 0.3 });
+      pillTxt(ctx, nm, 0, 105, { bg: c_, fg: '#FFFFFF', size: 42, seed: 660 + sg });
+      ctx.restore();
+    });
+  }
+
+  function raspberries(ctx, x, y, size) { for (const [dx, dy] of [[-0.26, 0.1], [0.27, 0.12], [0, -0.18]]) raspberry(ctx, x + dx * size, y + dy * size, size * 0.26); }
+  function sugar(ctx, x, y, size) {   // three sugar cubes
+    const c = size * 0.42;
+    for (const [dx, dy, r] of [[-0.25, 0.2, -0.05], [0.24, 0.22, 0.06], [0, -0.2, 0.1]]) {
+      ctx.save(); ctx.translate(x + dx * size, y + dy * size); ctx.rotate(r); ctx.lineWidth = Math.max(2.5, size * 0.03); ctx.strokeStyle = INK;
+      ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(-c / 2, -c / 2, c, c, c * 0.14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(150,175,210,0.45)'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc((U.hash(i, 5) - 0.5) * c * 0.75, (U.hash(i, 6) - 0.5) * c * 0.75, c * 0.05, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
+  }
+  function raspberry(ctx, x, y, r, seed = 1) {
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = '#A3123A'; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 1.08, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2.5, r * 0.08); ctx.stroke();
+    for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
+      const px = (i + (j & 1 ? 0.5 : 0)) * r * 0.42, py = j * r * 0.4; if (Math.hypot(px, py) > r * 0.82) continue;
+      ctx.fillStyle = '#D92B57'; ctx.beginPath(); ctx.arc(px, py, r * 0.22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.arc(px - r * 0.06, py - r * 0.07, r * 0.06, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  // jar: {"layers": [["1 OZ", "chia seeds", "#hex", 0.2, "seeds"?], ...], "top": "raspberry" | "🫐", "mix": true}
+  // A drawn glass that fills as each ingredient is said. "mix": finished look (one speckled pudding). Good for puddings, oats, yogurt cups, smoothies.
+  function sJar(ctx, sc, t, u) {
+    const j = sc.jar, L = j.layers || [], labels = !j.mix && L.some((l) => l[0] || l[1]);
+    let y = headline(ctx, sc.headline, 395, u, { size: labels ? 96 : 104 });
+    if (sc.sub) { subline(ctx, sc.sub, y + 6, u); y += 60; }
+    const jw = labels ? 360 : 440, bot = sc.ask ? 1150 : 1180, topY = y + (j.top ? 190 : 90), jh = bot - topY, cx = labels ? 270 : CX, x0 = cx - jw / 2, tt = t - sc.t0;
+    const inner = () => { ctx.beginPath(); ctx.roundRect(x0 + 12, topY + 10, jw - 24, jh - 22, [10, 10, 46, 46]); };
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.beginPath(); ctx.ellipse(cx + 14, bot + 6, jw * 0.52, 26, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.75)'; inner(); ctx.fill(); inner(); ctx.clip();
+    let lvl = 0;
+    const seeds = (y1, y2, n, sd, drift) => { for (let i = 0; i < n; i++) { const px = x0 + 24 + U.hash(i, sd) * (jw - 48), py = lerp(y1, y2, U.hash(i, sd + 1)) + (drift ? Math.sin(t * 1.4 + i) * 5 : 0); ctx.fillStyle = i % 3 ? '#3B332E' : '#8A7C70'; ctx.beginPath(); ctx.ellipse(px, py, 6.5, 4.6, U.hash(i, sd + 2) * 3, 0, Math.PI * 2); ctx.fill(); } };
+    const usable = jh - 60;
+    L.forEach(([, , col, h, kind], k) => {
+      const g = j.mix ? 1 : ease.outCubic(clamp((tt - cue(sc, k, 0.3 + k * 0.9)) / 0.8)); if (g <= 0) return;
+      const y2 = bot - 12 - lvl * usable, hh = h * usable * g, y1 = y2 - hh;
+      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x0, y2 + 2); ctx.lineTo(x0, y1);
+      for (let i = 0; i <= 12; i++) ctx.lineTo(x0 + jw * i / 12, y1 + Math.sin(t * 5 + i * 0.9) * 5 * (j.mix ? 0.3 : 1.4 - g)); ctx.lineTo(x0 + jw, y2 + 2); ctx.fill();
+      if (kind === 'seeds') seeds(y1 + 10, y2 - 8, Math.round(h * 420), 700 + k * 5, !!j.mix);
+      lvl += h * g;
+    });
+    ctx.restore();
+    ctx.save(); inner(); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.roundRect(x0 + 34, topY + 60, 20, jh * 0.5, 10); ctx.fill(); ctx.restore();
+    G.rrect(ctx, x0 - 6, topY - 16, jw + 12, 40, 18, { fill: LOOK.dark ? '#E8EEF8' : '#FFFFFF', stroke: INK, lw: 5, seed: 690 });
+    if (j.top) {
+      const spots = [[-0.3, 14, 1], [0.02, 6, 1.05], [0.32, 16, 1], [-0.15, -52, 0.95], [0.18, -56, 0.98], [0.02, -112, 0.9]];
+      spots.forEach(([fx, dy, k_], i) => {
+        const a = j.mix ? (i === 5 && sc.i === 0 ? ease.outBounce(clamp((tt - 0.7) / 0.5)) : 1) : ease.outBounce(clamp((tt - cue(sc, L.length, 99) - i * 0.07) / 0.4)); if (a <= 0) return;   // the hook's last berry drops in
+        const px = cx + fx * jw * 0.9, py = topY - 30 + dy - (1 - a) * 420 + Math.sin(t * 2.4 + i) * 3, r = jw * 0.115 * k_;
+        if (j.top === 'raspberry') raspberry(ctx, px, py, r, i); else emoji(ctx, j.top, px, py, r * 2.3);
+      });
+    }
+    if (labels) L.concat(j.top_label ? [j.top_label] : []).forEach(([q, nm], k, arr) => {
+      if (!q && !nm) return;
+      const a = ease.outCubic(clamp((tt - cue(sc, k, 0.3 + k * 0.9)) / 0.35)); if (a <= 0) return;
+      const rh = Math.min(200, (bot - y - 60) / arr.length), yy = y + 60 + k * rh;
+      ctx.save(); ctx.globalAlpha *= a; ctx.translate((1 - a) * 120, 0);
+      card(ctx, 500, yy, 510, rh - 26, { seed: 695 + k, fill: '#FFFFFF' });
+      G.text(ctx, q, 535, yy + (rh - 26) * 0.34, { size: 62, fam: HEAD, weight: 400, color: LOOK.accent, baseline: 'middle', boil: 0 });
+      const ns = Math.max(32, Math.min(42, Math.floor(42 * 440 / G.measure(ctx, nm, 42, BODY, 800))));
+      G.text(ctx, nm, 535, yy + (rh - 26) * 0.74, { size: ns, fam: BODY, weight: 800, color: INK, baseline: 'middle', boil: 0 });
+      ctx.restore();
+    });
+    if (j.badge2) {   // a second number, on the scene's first cue
+      const [v, l1, l2] = j.badge2, a = pop(tt - cue(sc, 0, 1.2), 0.35);
+      if (a > 0) { ctx.save(); ctx.translate(178, topY + 235 + Math.sin(t * 3) * 5); ctx.rotate(-0.1); ctx.scale(a, a);
+        G.ellipse(ctx, 0, 0, 128, 128, { fill: '#2E8B3A', stroke: INK, lw: 5, seed: 697 });
+        G.text(ctx, v, 0, -34, { size: 84, fam: HEAD, weight: 400, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+        G.text(ctx, l1, 0, 28, { size: 34, fam: BODY, weight: 800, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+        if (l2) G.text(ctx, l2, 0, 66, { size: 34, fam: BODY, weight: 800, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+        ctx.restore(); }
+    }
+    if (j.badge) {
+      const [v, lab] = j.badge, b = 1 + Math.sin(t * 5) * 0.03;
+      ctx.save(); ctx.translate(W - 205, topY + 60); ctx.rotate(0.12); ctx.scale(b, b);
+      G.ellipse(ctx, 0, 0, 138, 138, { fill: LOOK.accent, stroke: INK, lw: 5, seed: 699 });
+      G.text(ctx, v, 0, -18, { size: 92, fam: HEAD, weight: 400, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+      G.text(ctx, lab, 0, 54, { size: 40, fam: BODY, weight: 800, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+      ctx.restore();
+    }
+  }
+
+  // ---------- a small side-view person who does the movement ----------
+  const ik = (A, B, l1, l2, dir) => {
+    const dx = B[0] - A[0], dy = B[1] - A[1], d = clamp(Math.hypot(dx, dy), 1, l1 + l2 - 0.5);
+    const a = Math.atan2(dy, dx), c = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+    return [A[0] + Math.cos(a + dir * c) * l1, A[1] + Math.sin(a + dir * c) * l1];
+  };
+  const wave0 = (p) => 0.5 - 0.5 * Math.cos(p * Math.PI * 2);
+  // poses: sit, calf_raise (seated), stand, heel_raise (standing), squat, march, walk. (x, y) = floor under the hips.
+  function mover(ctx, pose, x, y, s, t, { hl = false, dim = false, shirt = '#2E9D6E', lift = null } = {}) {
+    const TH = 150, SH = 150, FT = 78, seated = pose === 'sit' || pose === 'calf_raise';
+    const rate = { calf_raise: 0.9, heel_raise: 0.7, squat: 0.5, march: 0.8, walk: 0.9 }[pose] || 0, p = t * rate;
+    const wave = (q) => (lift === null ? wave0(q) : lift);
+    let hip = [0, -328], lean = 0.04, feet;                       // feet: [heelX, heelY, tilt] near + far
+    const heelUp = (toeX, a) => ({ heel: [toeX - Math.cos(a) * FT, -10 - Math.sin(a) * FT], toe: [toeX, -10] });
+    if (seated) { hip = [0, -176]; lean = pose === 'sit' ? 0.16 : 0.0; const a = pose === 'calf_raise' ? wave(p) * 0.85 : 0; feet = [heelUp(222, a), heelUp(214, a)]; }
+    else if (pose === 'heel_raise') { const a = wave(p) * 0.7; hip = [0, -328 - Math.sin(a) * FT * 0.9]; feet = [heelUp(58, a), heelUp(48, a)]; }
+    else if (pose === 'squat') { const k = wave(p); hip = [-62 * k, -328 + 144 * k]; lean = 0.04 + 0.5 * k; feet = [heelUp(66, 0), heelUp(54, 0)]; }
+    else if (pose === 'march' || pose === 'walk') {
+      feet = [0, 0.5].map((o) => {
+        const q = ((p + o) % 1 + 1) % 1, sw = q < 0.5;
+        if (pose === 'march') { const l = sw ? Math.sin(q * 2 * Math.PI) : 0; return { heel: [-20 + l * 95, -10 - l * 135], toe: [58 + l * 95, -10 - l * 125] }; }
+        const fx = sw ? lerp(-95, 95, ease.inOutQuad ? ease.inOutQuad(q * 2) : q * 2) : lerp(95, -95, (q - 0.5) * 2), l = sw ? Math.sin(q * 2 * Math.PI) * 42 : 0;
+        return { heel: [fx - 25, -10 - l], toe: [fx + 53, -10 - l * 0.6] };
+      });
+      hip = [0, -314 - Math.abs(Math.sin(p * Math.PI * 2)) * 8]; lean = pose === 'walk' ? 0.1 : 0.03;
+    } else feet = [heelUp(58, 0), heelUp(48, 0)];
+    const skin = '#D9A07C', pants = '#4B6FD6', pants2 = '#3A56AB';
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); if (dim) ctx.globalAlpha *= 0.55;
+    ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(seated ? 60 : 10, 2, seated ? 210 : 120, 16, 0, 0, Math.PI * 2); ctx.fill();
+    if (seated) {
+      const w = '#B8773F';
+      for (const lx of [-78, 74]) G.limb(ctx, [[lx, -130], [lx, -6]], { color: w, lw: 20, seed: 711 + lx });
+      G.limb(ctx, [[-88, -140], [-100, -390]], { color: w, lw: 22, seed: 713 });
+      G.rrect(ctx, -102, -146, 200, 30, 12, { fill: w, stroke: INK, lw: 5, seed: 714 });
+    }
+    const shoulder = [hip[0] + Math.sin(lean) * 180, hip[1] - Math.cos(lean) * 180];
+    const leg = (f, near) => {
+      const ank = [f.heel[0] + 14, f.heel[1] - 22], knee = ik(hip, ank, TH, SH, -1);
+      G.limb(ctx, [hip, knee], { color: near ? pants : pants2, lw: 58, seed: near ? 720 : 725 });
+      G.limb(ctx, [knee, ank], { color: near ? pants : pants2, lw: 46, seed: near ? 721 : 726 });
+      G.limb(ctx, [[f.heel[0] + 6, f.heel[1] - 8], [f.toe[0] - 10, f.toe[1] - 6]], { color: near ? '#FFFFFF' : '#D5D9E6', lw: 30, seed: near ? 722 : 727 });
+      if (near && hl) {   // the soleus glows on the back of the calf
+        const k = 0.45 + 0.55 * wave(p), nx = -(ank[1] - knee[1]) / SH, ny = (ank[0] - knee[0]) / SH;
+        const at = (f_, o) => [lerp(knee[0], ank[0], f_) + nx * o, lerp(knee[1], ank[1], f_) + ny * o];
+        ctx.save(); ctx.shadowColor = '#FF8A3D'; ctx.shadowBlur = 40 * k; ctx.lineCap = 'round'; ctx.lineWidth = 24; ctx.strokeStyle = `rgba(255,${Math.round(150 - 70 * k)},40,${0.6 + 0.4 * k})`;
+        ctx.beginPath(); const a1 = at(0.32, 10), a2 = at(0.52, 26), a3 = at(0.82, 8); ctx.moveTo(...a1); ctx.quadraticCurveTo(a2[0], a2[1], a3[0], a3[1]); ctx.stroke(); ctx.restore();
+      }
+    };
+    const swing = pose === 'walk' || pose === 'march' ? Math.sin(p * Math.PI * 2) : 0;
+    const arm = (d, near) => {
+      const hand = seated ? [hip[0] + 118, hip[1] - 28] : pose === 'squat' ? [shoulder[0] + 60 + 95 * wave(p), shoulder[1] + 130 - 95 * wave(p)] : [shoulder[0] + 18 + d * 70, shoulder[1] + 150 - Math.abs(d) * 22];
+      const el = ik(shoulder, hand, 88, 84, 1);
+      G.limb(ctx, [shoulder, el], { color: near ? shirt : G.tint(shirt, -0.25), lw: 38, seed: near ? 730 : 735 });
+      G.limb(ctx, [el, hand], { color: near ? skin : G.tint(skin, -0.15), lw: 28, seed: near ? 731 : 736 });
+    };
+    arm(-swing, false); leg(feet[1], false);
+    G.limb(ctx, [[hip[0], hip[1] - 14], shoulder], { color: shirt, lw: 92, seed: 740 });
+    leg(feet[0], true);
+    const hx = shoulder[0] + Math.sin(lean) * 95 + 8, hy = shoulder[1] - 98 + (pose === 'sit' ? 10 : 0);
+    G.limb(ctx, [shoulder, [hx - 4, hy + 30]], { color: skin, lw: 32, seed: 741 });
+    G.ellipse(ctx, hx - 10, hy - 8, 62, 62, { fill: '#3B2416', stroke: INK, lw: 5, seed: 742 });
+    G.ellipse(ctx, hx + 8, hy + 6, 50, 52, { fill: skin, stroke: INK, lw: 4, seed: 743 });
+    ctx.fillStyle = '#3B2416'; ctx.beginPath(); ctx.ellipse(hx - 12, hy - 30, 54, 26, -0.25, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hx + 34, hy + 2, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath();
+    if (pose === 'sit') { ctx.moveTo(hx + 26, hy + 30); ctx.lineTo(hx + 44, hy + 28); } else ctx.arc(hx + 30, hy + 20, 13, 0.2, 1.7); ctx.stroke();
+    arm(swing, true);
+    ctx.restore();
+    return { heel: [x + feet[0].heel[0] * s, y + feet[0].heel[1] * s], toe: [x + feet[0].toe[0] * s, y - 10 * s], up: pose === 'calf_raise' || pose === 'heel_raise' ? wave(p) : 0 };
+  }
+  // act: {"pose": "calf_raise", "vs": "sit", "labels": ["JUST SITTING", "CALF RAISES"], "zoom": true, "highlight": true, "label": "SOLEUS"}
+  function sAct(ctx, sc, t, u) {
+    const a = sc.act, tt = t + 0.5;   // frame 0 catches the move at the top, not at rest
+    let y = headline(ctx, sc.headline, 395, u, { size: 100 });
+    if (sc.sub) { subline(ctx, sc.sub, y + 6, u); y += 60; }
+    const floor = 1115;
+    if (a.vs) {
+      [[a.vs, 250, BAD, true], [a.pose, 730, '#2E8B3A', false]].forEach(([ps, x, col, dim], k) => {
+        const seated = ps === 'sit' || ps === 'calf_raise', s = (floor - y - 60) / ([a.vs, a.pose].every((q) => q === 'sit' || q === 'calf_raise') ? 530 : 690);
+        card(ctx, 40 + k * 510, y + 20, 490, floor - y + 30, { seed: 750 + k, fill: k ? '#E9FBEF' : '#ECEBF2' });
+        const m = mover(ctx, ps, x - (seated ? 40 : 0) + k * 10, floor, s, tt, { dim: false, shirt: k ? '#2E9D6E' : '#8C8FA3' });
+        if (k) arrows(ctx, m, s, m.up);
+        pillTxt(ctx, (a.labels || ['SITTING', 'THIS'])[k], 285 + k * 510, floor + 108, { bg: col, fg: '#FFFFFF', size: 42, padX: 24, seed: 755 + k });
+      });
+      return;
+    }
+    card(ctx, 60, y + 20, W - 120, floor - y + 70, { seed: 760, fill: LOOK.dark ? '#EAF0FF' : '#FFFFFF' });
+    ctx.save(); ctx.beginPath(); ctx.roundRect(66, y + 26, W - 132, floor - y + 58, 30); ctx.clip();
+    G.line(ctx, [[60, floor + 2], [W - 60, floor + 2]], { color: '#9AA3BE', lw: 6, seed: 761 });
+    if (a.pose === 'walk') for (let i = 0; i < 6; i++) { const px = ((i * 220 - t * 330) % 1320 + 1320) % 1320 - 100; G.line(ctx, [[px, floor + 34], [px + 90, floor + 34]], { color: '#B9C1D8', lw: 8, seed: 762 }); }
+    const s = a.zoom ? 2.05 : (floor - y - 60) / ((a.pose === 'sit' || a.pose === 'calf_raise') ? 530 : 690), ox = a.zoom ? 230 : (a.pose === 'calf_raise' || a.pose === 'sit') ? CX - 60 : CX;
+    // spoken how-to: cues [lift, lower, repeat] drive the feet, so the picture does what the voice says
+    let lift = null, word = null;
+    if (a.follow && sc.cue && sc.cue.length > 2) {
+      const [c1, c2, c3] = sc.cue, up = ease.inOutQuad ? ease.inOutQuad(clamp((u - c1) / 0.5)) : clamp((u - c1) / 0.5);
+      lift = u < c2 ? up : u < c3 ? 1 - clamp((u - c2) / 0.45) : wave0((u - c3) * 1.1);
+      word = u < c1 ? null : u < c2 ? 'UP' : u < c3 ? 'DOWN' : ((u - c3) * 1.1) % 1 < 0.5 ? 'UP' : 'DOWN';
+    }
+    const m = mover(ctx, a.pose, ox, floor, s, tt, { hl: !!a.highlight, lift });
+    if (word) G.text(ctx, word, 835, y + 130, { size: 84, fam: HEAD, weight: 400, color: word === 'UP' ? '#2E8B3A' : '#C9302C', align: 'center', baseline: 'middle', stroke: '#FFFFFF', strokeW: 14, boil: 0 });
+    arrows(ctx, m, s, m.up);
+    ctx.restore();
+    if (a.highlight && a.label) { const lx = 780, ly = floor - 260; pillTxt(ctx, a.label, lx, ly, { bg: '#FF7A2F', fg: '#FFFFFF', size: 46, fam: HEAD, weight: 400, scale: pop(u - cue(sc, 0, 0.5), 0.35), seed: 770 }); }
+  }
+  function arrows(ctx, m, s, up) {
+    if (up <= 0.02 && !m.up) return;
+    const x = m.heel[0] - 58 * s, y0 = m.toe[1] - 6 * s, h = 70 * s;
+    G.line(ctx, [[x, y0], [x, y0 - h]], { color: '#2E8B3A', lw: 9 * Math.sqrt(s), seed: 780 });
+    G.line(ctx, [[x - 18 * s, y0 - h + 22 * s], [x, y0 - h], [x + 18 * s, y0 - h + 22 * s]], { color: '#2E8B3A', lw: 9 * Math.sqrt(s), seed: 781 });
   }
 
   function sGuess(ctx, sc, t, u) {
@@ -577,15 +859,15 @@
     G.text(ctx, label || 'SPIKE METER', cx, cy + 34, { size: 24, fam: BODY, weight: 800, color: '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 });
   }
 
-  const KINDS = [['curve', sCurve], ['guess', sGuess], ['cubes', sCubes], ['tier', sTier], ['grid', sGrid], ['fight', sFight], ['quiz', sQuiz], ['reveal', sReveal], ['plate', sPlate], ['rank', sRank],
+  const KINDS = [['curve', (c, s, t, u) => { sCurve(c, s, t, u); answer(c, s, t); }], ['bars', sBars], ['dots', sDots], ['jar', sJar], ['act', sAct], ['guess', sGuess], ['cubes', sCubes], ['tier', sTier], ['grid', sGrid], ['fight', sFight], ['quiz', sQuiz], ['reveal', sReveal], ['plate', sPlate], ['rank', sRank],
     ['steps', (c, s, t, u) => sList(c, s, t, u, true)], ['items', (c, s, t, u) => sList(c, s, t, u, false)],
     ['swap', sSwap], ['stat', sStat], ['character', sPresenter], ['presenter', sPresenter], ['emoji', sEmoji]];
 
   function ask(ctx, sc, t, u) {
     if (!sc.ask) return;
     const dur = sc.t1 - sc.t0, a = pop(u - Math.min(1.2, dur * 0.4), 0.4); if (a <= 0) return;
-    const txt = typeof sc.ask === 'string' ? sc.ask : sc.ask.text, ems = (sc.ask.emoji || []).concat(['👇']);
-    const fs = 44, tw = G.measure(ctx, txt, fs, BODY, 800), w = tw + 70 + ems.length * 68, h = 96, y = ((sc.character || sc.presenter) ? 700 : 1225) + Math.sin(t * 4) * 4;
+    const txt = typeof sc.ask === 'string' ? sc.ask : sc.ask.text, ems = (sc.ask.emoji || []).concat(SPIKE ? [] : ['👇']);   // spike: a real question, no "comment below" pointer (Facebook demotes engagement bait)
+    const fs = SPIKE ? 50 : 44, tw = G.measure(ctx, txt, fs, BODY, 800), w = tw + 70 + ems.length * 68, h = SPIKE ? 108 : 96, y = ((sc.character || sc.presenter) ? 700 : SPIKE && (sc.act || sc.jar) ? 1256 : 1225) + Math.sin(t * 4) * 4;
     ctx.save(); ctx.translate(CX, y); ctx.scale(a * Math.min(1, (W - 80) / w), a * Math.min(1, (W - 80) / w));
     G.rrect(ctx, -w / 2, -h / 2, w, h, h / 2, { fill: GOLD, stroke: INK, lw: 5, seed: 151 });
     G.text(ctx, txt, -w / 2 + 34, 3, { size: fs, fam: BODY, weight: 800, color: INK, baseline: 'middle', boil: 0 });
@@ -600,7 +882,7 @@
       background(ctx, t);
       const sc = sceneAt(t);
       // scene 1 = hook: fully drawn from the first frame. Spike Check hooks start mid-motion instead (headline up, curves rising).
-      const u = (t - sc.t0) + (sc.i === 0 ? (SPIKE ? 0.6 : 2.0) : 0);
+      const u = (t - sc.t0) + (sc.i === 0 ? (SPIKE ? (sc.curve ? 1.3 : sc.plate ? 6.0 : 2.0) : 2.0) : 0);
       // camera: slow push-in, quick whip-in on cuts, a shake on slams/stamps
       const ent = sc.i === 0 ? 1 : ease.outCubic(clamp((t - sc.t0) / 0.22));
       let shx = 0, shy = 0;
@@ -628,7 +910,7 @@
       ctx.restore();
       if (sc.footer) G.text(ctx, sc.footer, CX, SAFE.y + SAFE.h + 40, { size: 28, fam: BODY, weight: 400, color: LOOK.dark ? 'rgba(255,255,255,0.7)' : 'rgba(43,33,24,0.65)', align: 'center', baseline: 'middle', boil: 0 });
       // captions: word-timed, boxed for legibility on any background
-      Subs.draw(ctx, t, S.subtitles, { style: 'box', size: 58, y: SAFE.y + SAFE.h - 40, highlight: GOLD, fam: 'Inter' });
+      Subs.draw(ctx, t, S.subtitles, { style: 'box', size: SPIKE ? 68 : 58, y: SAFE.y + SAFE.h - (SPIKE ? 18 : 40), highlight: GOLD, fam: 'Inter' });
     },
   });
 })();

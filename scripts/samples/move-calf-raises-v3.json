@@ -1,0 +1,116 @@
+{
+ "style": "spike",
+ "palette": "night",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🪑",
+  "🦵",
+  "🚶"
+ ],
+ "title": "Move After Meals: seated calf raises",
+ "caption": "Sit still after a sugary drink, or try this? 🦵\n\nIn a small lab study (15 adults), people did seated calf raises, the \"soleus pushup\", for 3 hours after a sugar drink. Their glucose rise was up to 52% smaller. They were coached and kept going the whole time, so expect less from a few minutes.\n\nFeet flat, lift your heels, toes stay down, lower, repeat. Rather walk? 2 minutes every 20 minutes beat sitting too.\n\nWhere could you fit this in: at your desk or in front of the TV?\n\nEducational only. Responses vary, check with your care team. Check with them before new exercise if you have heart, joint or foot problems.\n\n#DiabeticEats #diabetes #type2diabetes #bloodsugar #movement",
+ "first_comment": "Study: Hamilton et al., iScience, 2022. The walking breaks come from a 2022 review of 7 trials (Buffey et al., Sports Medicine).",
+ "scenes": [
+  {
+   "say": "Sit still, or do this? It cut the blood sugar rise by up to half.",
+   "headline": "SIT STILL OR DO THIS?",
+   "act": {
+    "pose": "calf_raise",
+    "vs": "sit",
+    "labels": [
+     "SITTING STILL",
+     "CALF RAISES"
+    ]
+   }
+  },
+  {
+   "say": "Feet flat. Lift your heels, toes stay down. Lower. Repeat.",
+   "headline": "THE SOLEUS PUSHUP",
+   "cues": [
+    "lift",
+    "lower",
+    "repeat"
+   ],
+   "act": {
+    "pose": "calf_raise",
+    "zoom": true,
+    "follow": true
+   }
+  },
+  {
+   "say": "In a small lab study, people did this for three hours after a sugary drink.",
+   "headline": "WHAT HAPPENED",
+   "sub": "After a sugary drink",
+   "curve": {
+    "left": [
+     "🛋️",
+     "SITTING",
+     0.9
+    ],
+    "right": [
+     "🦵",
+     "CALF RAISES",
+     0.43
+    ],
+    "score": false,
+    "draw": 2.4,
+    "tag": "BIGGER SPIKE"
+   }
+  },
+  {
+   "say": "Their glucose rise was up to fifty two percent smaller.",
+   "headline": "UP TO 52% SMALLER RISE",
+   "cues": [
+    "glucose",
+    "fifty"
+   ],
+   "bars": [
+    [
+     "🛋️",
+     "SITTING",
+     100,
+     "",
+     "bad",
+     ""
+    ],
+    [
+     "🦵",
+     "CALF RAISES",
+     48,
+     "",
+     "good",
+     "-52%"
+    ]
+   ]
+  },
+  {
+   "say": "Why? The soleus, a deep calf muscle, burns fuel for hours without tiring.",
+   "headline": "WHY IT WORKS",
+   "cues": [
+    "soleus"
+   ],
+   "act": {
+    "pose": "calf_raise",
+    "zoom": true,
+    "highlight": true,
+    "label": "SOLEUS"
+   }
+  },
+  {
+   "say": "Rather walk? Two minutes every twenty minutes beat sitting too.",
+   "headline": "OR WALK 2 MINUTES",
+   "act": {
+    "pose": "walk"
+   },
+   "ask": {
+    "text": "WHICH WILL YOU TRY?",
+    "emoji": [
+     "🦵",
+     "🚶"
+    ]
+   }
+  }
+ ]
+}

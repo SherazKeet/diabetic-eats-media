@@ -1,0 +1,175 @@
+{
+ "style": "spike",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🥄",
+  "🌱",
+  "🥛"
+ ],
+ "title": "2-Minute Recipe: chia pudding",
+ "caption": "14 g of fiber, no added sugar, 2 minutes of work: chia pudding 🥄\n\n1 oz (28 g) chia seeds\n3/4 cup unsweetened almond milk\nA splash of vanilla\n1/2 cup raspberries on top\n\nStir, wait 5 minutes, stir again, then chill overnight. One jar has about 20 g of carbs, and about 14 g of that is fiber (USDA).\n\nWhat would you top yours with?\n\nEducational only. Responses vary, check with your care team.\n\n#DiabeticEats #diabetes #type2diabetes #bloodsugar #chiapudding",
+ "first_comment": "New to this much fiber? Start with half a jar and drink plenty of water. Always let chia soak before you eat it.",
+ "scenes": [
+  {
+   "say": "Fourteen grams of fiber, no added sugar, two minutes: chia pudding.",
+   "headline": "2-MINUTE DESSERT",
+   "sub": "Make it tonight, eat it tomorrow",
+   "jar": {
+    "mix": true,
+    "top": "raspberry",
+    "badge": [
+     "14G",
+     "FIBER"
+    ],
+    "layers": [
+     [
+      "",
+      "",
+      "#EFE3D0",
+      0.92,
+      "seeds"
+     ]
+    ],
+    "badge2": [
+     "0G",
+     "ADDED",
+     "SUGAR"
+    ]
+   },
+   "cues": [
+    "no"
+   ]
+  },
+  {
+   "say": "One ounce of chia. Three quarters of a cup of unsweetened almond milk. And a splash of vanilla.",
+   "headline": "IN ONE JAR",
+   "cues": [
+    "one",
+    "three",
+    "splash"
+   ],
+   "jar": {
+    "layers": [
+     [
+      "1 OZ",
+      "chia seeds",
+      "#C9B8A3",
+      0.24,
+      "seeds"
+     ],
+     [
+      "3/4 CUP",
+      "unsweetened almond milk",
+      "#EAD9BC",
+      0.5
+     ],
+     [
+      "SPLASH",
+      "of vanilla",
+      "#D9A968",
+      0.08
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Stir. Wait five minutes, stir again, then chill overnight.",
+   "headline": "NO CLUMPS",
+   "cues": [
+    "stir",
+    "wait",
+    "again",
+    "chill"
+   ],
+   "steps": [
+    [
+     "🥄",
+     "Stir"
+    ],
+    [
+     "⏲️",
+     "Wait 5 minutes"
+    ],
+    [
+     "🥄",
+     "Stir again"
+    ],
+    [
+     "🌙",
+     "Chill overnight"
+    ]
+   ]
+  },
+  {
+   "say": "Top it with half a cup of raspberries. That's about twenty grams of carbs, and fourteen are fiber.",
+   "headline": "WITH 1/2 CUP RASPBERRIES",
+   "cues": [
+    "half",
+    "fourteen"
+   ],
+   "dots": {
+    "cols": [
+     [
+      "🥣",
+      "ONE JAR",
+      20,
+      14
+     ]
+    ],
+    "names": [
+     "CARBS",
+     "FIBER"
+    ]
+   }
+  },
+  {
+   "say": "Most of it comes from the chia: almost ten grams in one ounce.",
+   "headline": "WHERE THE FIBER IS",
+   "cues": [
+    "most",
+    "ten"
+   ],
+   "bars": [
+    [
+     "🌱",
+     "1 OZ CHIA",
+     10,
+     "G",
+     "good"
+    ],
+    [
+     "raspberry",
+     "1/2 CUP BERRIES",
+     4,
+     "G",
+     "#D92B57"
+    ]
+   ]
+  },
+  {
+   "say": "Save this for tonight. Should I make a chocolate one next?",
+   "headline": "SAVE IT FOR TONIGHT",
+   "jar": {
+    "mix": true,
+    "top": "🍫",
+    "layers": [
+     [
+      "",
+      "",
+      "#8A5A3C",
+      0.92,
+      "seeds"
+     ]
+    ]
+   },
+   "ask": {
+    "text": "CHOCOLATE NEXT?",
+    "emoji": [
+     "🍫"
+    ]
+   }
+  }
+ ]
+}
