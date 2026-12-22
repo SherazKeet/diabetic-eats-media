@@ -39,7 +39,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 - Captions are one line, up to 5 words, numbers as digits. `build.py` does this; still write numbers as words in `say`.
 
 ### Spike Check (two foods, which spikes faster)
-1. White bread vs table sugar: GI 75 vs 65 (sucrose is half fructose). **Script and render ready:** `scripts/samples/spike-check-bread-vs-sugar-v3.json`, `reels/samples/spike-check-bread-vs-sugar-v3.mp4`.
+1. White bread vs table sugar: GI 75 vs 65 (sucrose is half fructose). **Used Dec 22, 2026.** Pattern to copy: `scripts/samples/spike-check-bread-vs-sugar-v3.json`, `reels/samples/spike-check-bread-vs-sugar-v3.mp4`.
 2. Jasmine vs basmati rice. Script exists: `scripts/samples/spike-check-jasmine-basmati.json` (re-check numbers, rewrite to the v3 pattern).
 3. Whole wheat vs white bread: nearly the same GI (about 74 vs 75). The surprise is the hook.
 4. Watermelon vs strawberries: high GI but few carbs per cup vs low GI (glycemic index vs glycemic load).
