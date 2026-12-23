@@ -26,6 +26,13 @@ December's 33–36 s cartoon showdowns got a median of 209 views, 2–3 s averag
 5. Ends on a real question in the `ask` and loops (spike style has no fade).
 6. Rotates palettes so reels don't look alike: Spike Check `"palette": "mint"` or none (cream), Recipe no palette (cream), Move `"palette": "night"`.
 
+## Ready videos (use as they are, don't render another)
+| Date | Style | Video | Script (has `title`, `caption`, `first_comment`) |
+|---|---|---|---|
+| 2026-12-24 | Move After Meals: 3-minute squat breaks | `reels/samples/move-squat-breaks-v3.mp4` | `scripts/samples/move-squat-breaks-v3.json` |
+
+On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists".
+
 ## Topic lists (use the next unused topic of the day's style)
 Before using a topic, check `posted.md` and the page's last 60 days of captions (Metricool `getAnalyticsDataByMetrics`, metrics `FBRE02`, `FBRE05`) so nothing repeats. Mark used topics in `posted.md`. **Verify every number with a source before rendering** (GI: Atkinson 2008 international tables, PMC2584181, or LPI Oregon State; carbs/fiber: USDA FoodData Central; movement: the study itself). If a number can't be sourced, swap in another topic and say so in the summary. When a list runs out, add new topics that pass the same checks.
 
@@ -48,7 +55,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 7. Freshly cooked vs cooled and reheated rice (resistant starch). Find the study before using it.
 
 ### 2-Minute Recipe (3–4 steps, carbs and fiber per serving)
-1. Chia pudding: 1 oz chia (11.9 g carbs, 9.75 g fiber, USDA FDC 170554), 3/4 cup unsweetened almond milk (~1 g, varies by brand), vanilla, ½ cup raspberries (~7.5 g carbs, 4 g fiber). About 20 g carbs, 14 g fiber. **Script and render ready:** `scripts/samples/recipe-chia-pudding-v3.json`, `reels/samples/recipe-chia-pudding-v3.mp4`.
+1. Chia pudding: 1 oz chia (11.9 g carbs, 9.75 g fiber, USDA FDC 170554), 3/4 cup unsweetened almond milk (~1 g, varies by brand), vanilla, ½ cup raspberries (~7.5 g carbs, 4 g fiber). About 20 g carbs, 14 g fiber. **Used Dec 23, 2026.** Pattern to copy: `scripts/samples/recipe-chia-pudding-v3.json`, `reels/samples/recipe-chia-pudding-v3.mp4`.
 2. Veggie egg muffins (eggs, spinach, peppers, cheese).
 3. Cauliflower fried rice with egg.
 4. Tuna salad lettuce wraps.
@@ -59,7 +66,7 @@ Compute carbs and fiber per serving from USDA for each ingredient and give the s
 
 ### Move After Meals (one movement plus one study number)
 1. Seated calf raises ("soleus pushup"): up to 52% less glucose rise during a 3-hour glucose drink test in a small lab study (Hamilton 2022, iScience, PMC9404652; people were coached and kept going for all 3 hours). **Used Dec 21, 2026** (18 s version). Newest version: `scripts/samples/move-calf-raises-v3.json`, `reels/samples/move-calf-raises-v3.mp4`.
-2. Squat and calf-raise breaks every 30 minutes of sitting (check Dempsey 2016, Diabetes Care).
+2. Squat, calf-raise and knee-raise breaks, 3 minutes every 30 minutes of sitting: glucose iAUC after meals 14.7 vs 24.2 mmol·h/L, about 39% lower; 3-minute light walks 14.8 (Dempsey 2016, Diabetes Care, PubMed 27208318; 24 adults with type 2 diabetes, one lab day each, insulin users excluded). **Reserved for Dec 24, 2026, video ready** (see "Ready videos").
 3. Climbing stairs after a meal (find the study first).
 4. Standing vs sitting after meals: small effect; walking breaks did more (Buffey 2022 review of 7 trials, PMC9325803).
 5. Short walking breaks during a long sit (2 min every 20 min, same review). Not "walk after dinner", which was posted Nov 25.
@@ -78,7 +85,7 @@ Never say a movement "lowers blood sugar" without the study's size and setting (
      - `bars`: 2 or 3 of `[emoji, "LABEL", value, unit, "good" | "warn" | "bad", text]` (last three optional). Drawn to scale from zero.
      - `dots`: `{"cols": [["🥣", "ONE JAR", 20, 14]], "names": ["CARBS", "FIBER"]}`: one dot per gram, 14 of the 20 turn green on the last cue. With two cols it compares what two foods are made of.
      - `jar`: `{"layers": [["1 OZ", "chia seeds", "#C9B8A3", 0.24, "seeds"], ...]}` fills on each cue. For the finished dish: `"mix": true`, `"top"` (`"raspberry"` or an emoji), `"badge": ["14G", "FIBER"]`, `"badge2": ["0G", "ADDED", "SUGAR"]`. For puddings, oats, yogurt, smoothies. Other dishes: `plate` with its items and badges.
-     - `act`: `{"pose": "calf_raise", "vs": "sit", "labels": [..]}` side by side, or one person: `"zoom": true` (lower leg), `"follow": true` with cues `[lift, lower, repeat]`, `"highlight": true` + `"label": "SOLEUS"`. Poses: `sit`, `calf_raise`, `stand`, `heel_raise`, `squat`, `march`, `walk`.
+     - `act`: `{"pose": "calf_raise", "vs": "sit", "labels": [..]}` side by side, or one person: `"zoom": true` (lower leg), `"follow": true` with cues `[lift, lower, repeat]`, `"highlight": true` + `"label": "SOLEUS"`, or `"poses": [["squat", "HALF SQUATS"], ...]` to switch moves, one per cue. Poses: `sit`, `calf_raise`, `stand`, `heel_raise`, `squat`, `march`, `walk`.
      - `steps`: `[emoji, label]`, labels up to 25 characters. `emoji`: the closing scene only.
      - `"raspberry"` and `"sugar"` (cubes) work anywhere an emoji does, since no emoji exists for them. Never show a different food's emoji in place of the real one.
 3. Render:

@@ -52,7 +52,7 @@ _TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "sev
 _TEENS = {"ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19}
 _ONES = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9}
 
-_WEAK = {"a", "an", "the", "of", "about", "up", "to", "for", "and", "or", "in", "is", "was", "are", "has", "with", "its", "their", "every", "half", "one", "two", "three", "four", "five", "from", "on", "almost"}
+_WEAK = {"type", "a", "an", "the", "of", "about", "up", "to", "for", "and", "or", "in", "is", "was", "are", "has", "with", "its", "their", "every", "half", "one", "two", "three", "four", "five", "from", "on", "almost"}
 
 def _split(w):
     core = w.strip(".,!?;:\"'()"); i = w.find(core) if core else len(w)
@@ -63,6 +63,7 @@ def caption_words(words):
     out, i = [], 0
     while i < len(words):
         w = words[i]; pre, core, post = _split(w["w"]); lo = core.lower(); n = None; j = i
+        if lo in ("one", "two") and out and out[-1]["w"].lower() == "type": n = _ONES[lo]   # "type 2 diabetes"
         if lo in _TEENS: n = _TEENS[lo]
         elif lo in _TENS:
             n = _TENS[lo]
@@ -98,7 +99,7 @@ def caption_chunks(words, most=5, chars=22):
             for cut in combinations(range(1, len(p)), k - 1):
                 ix = (0, *cut, len(p)); parts = [p[a:b] for a, b in zip(ix, ix[1:])]
                 if max(map(len, parts)) > most or (k < len(p) - 1 and max(map(width, parts)) > chars): continue
-                cost = sum((len(q) - len(p)/k)**2 for q in parts) + sum(5 for q in parts[:-1] if q[-1]["w"].lower() in _WEAK or q[-1]["w"][0].isdigit())
+                cost = sum((len(q) - len(p)/k)**2 for q in parts) + sum(9 if q[-1]["w"].lower() == "type" else 5 for q in parts[:-1] if q[-1]["w"].lower() in _WEAK or q[-1]["w"][0].isdigit())
                 if best is None or cost < best[0]: best = (cost, parts)
         out += best[1] if best else [p]
     return out
@@ -140,6 +141,8 @@ def scene_events(sc, t0, dur):
         for k in range(len(sc["jar"].get("layers", []))): ev.append(("drop", t0 + at(k, 0.3 + k*0.9) + 0.1))
         if sc["jar"].get("top") and len(cue) > len(sc["jar"].get("layers", [])): ev += [("pop", t0 + cue[len(sc["jar"]["layers"])] + 0.25 + k*0.07) for k in range(4)]
     if "jar" in sc and sc["jar"].get("badge2"): ev.append(("ding", t0 + at(0, 1.2)))
+    if "act" in sc and sc["act"].get("poses"):
+        for k in range(len(cue)): ev.append(("pop", t0 + cue[k]))
     if "act" in sc and sc["act"].get("follow"):
         for k in range(len(cue)): ev.append(("tick", t0 + cue[k]))
     if "guess" in sc:

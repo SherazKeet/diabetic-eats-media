@@ -1,0 +1,130 @@
+{
+ "style": "spike",
+ "palette": "night",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🪑",
+  "⏱️",
+  "🚶"
+ ],
+ "title": "Move After Meals: 3-minute squat breaks",
+ "caption": "Stuck sitting after a meal? Try this for 3 minutes 🪑\n\nIn a 2016 study, 24 adults with type 2 diabetes broke up a long day of sitting with 3 minutes of easy moves every 30 minutes: half squats, calf raises, knee raises and glute squeezes, 20 seconds at a time. Their blood sugar rise after meals was about 39% smaller than when they just sat. Easy 3-minute walks did about the same.\n\nIt was one day in a lab, so your results may differ. People using insulin weren't in the study.\n\nWhen do you sit the longest: at work, in the car or in front of the TV?\n\nEducational only. Responses vary, check with your care team. Check with them before new exercise if you have heart, joint or foot problems.\n\n#DiabeticEats #diabetes #type2diabetes #bloodsugar #movement",
+ "first_comment": "Study: Dempsey et al., Diabetes Care, 2016. Tip: set a repeating 30-minute timer, and keep a hand on a sturdy chair or counter for the squats and calf raises.",
+ "scenes": [
+  {
+   "say": "Stuck sitting? This, every half hour, cut the blood sugar rise by about thirty nine percent.",
+   "headline": "STUCK SITTING? DO THIS",
+   "sub": "39% smaller rise in one study",
+   "act": {
+    "pose": "squat",
+    "vs": "sit",
+    "labels": [
+     "JUST SITTING",
+     "THIS"
+    ]
+   }
+  },
+  {
+   "say": "Stand up. Half squats. Calf raises. Knee raises. Twenty seconds each.",
+   "headline": "3 EASY MOVES",
+   "cues": [
+    "half",
+    "calf",
+    "knee"
+   ],
+   "act": {
+    "pose": "stand",
+    "poses": [
+     [
+      "squat",
+      "HALF SQUATS"
+     ],
+     [
+      "heel_raise",
+      "CALF RAISES"
+     ],
+     [
+      "march",
+      "KNEE RAISES"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "In every thirty minutes, you move for just three.",
+   "headline": "3 MINUTES IN EVERY 30",
+   "cues": [
+    "thirty",
+    "three"
+   ],
+   "dots": {
+    "cols": [
+     [
+      "⏱️",
+      "30 MINUTES",
+      30,
+      3
+     ]
+    ],
+    "names": [
+     "MINUTES",
+     "MOVING"
+    ],
+    "colors": [
+     "#7F8BB3",
+     "#5DBB63"
+    ],
+    "unit": ""
+   }
+  },
+  {
+   "say": "Twenty four adults with type two diabetes tried it. Their glucose rise was thirty nine percent smaller.",
+   "headline": "39% SMALLER GLUCOSE RISE",
+   "cues": [
+    "adults",
+    "thirty"
+   ],
+   "bars": [
+    [
+     "🪑",
+     "JUST SITTING",
+     100,
+     "",
+     "bad",
+     ""
+    ],
+    [
+     "⏱️",
+     "WITH BREAKS",
+     61,
+     "",
+     "good",
+     "-39%"
+    ]
+   ]
+  },
+  {
+   "say": "Not a squat person? Three minutes of easy walking worked just as well.",
+   "headline": "OR JUST WALK",
+   "act": {
+    "pose": "walk"
+   }
+  },
+  {
+   "say": "Hold a chair if you need to. So when do you sit the longest?",
+   "headline": "HOLD A CHAIR IF YOU NEED IT",
+   "act": {
+    "pose": "heel_raise"
+   },
+   "ask": {
+    "text": "WHEN DO YOU SIT MOST?",
+    "emoji": [
+     "💻",
+     "📺"
+    ]
+   }
+  }
+ ]
+}

@@ -546,7 +546,7 @@
       return;
     }
     const [, , tot, part] = cols[0], st = cue(sc, 0, 0.2), nc = sc.cue ? sc.cue.length : 0, turn = nc > 1 ? sc.cue[nc - 1] : st + 1.2;
-    const per = Math.min(7, Math.ceil(tot / 3)), rows = Math.ceil(tot / per), gap = Math.min(118, 800 / per, 390 / rows), r = gap * 0.4, boxH = rows * gap + 50;
+    const per = tot >= 30 ? 10 : Math.min(7, Math.ceil(tot / 3)), rows = Math.ceil(tot / per), gap = Math.min(118, 800 / per, 390 / rows), r = gap * 0.4, boxH = rows * gap + 50;
     card(ctx, CX - 430, y, 860, boxH, { seed: 640, fill: '#FFFDF7' });
     for (let q = 0; q < tot; q++) {
       const row = Math.floor(q / per), inRow = Math.min(per, tot - row * per), px = CX + ((q % per) - (inRow - 1) / 2) * gap, py = y + 25 + row * gap + gap / 2;
@@ -738,7 +738,7 @@
     ctx.save(); ctx.beginPath(); ctx.roundRect(66, y + 26, W - 132, floor - y + 58, 30); ctx.clip();
     G.line(ctx, [[60, floor + 2], [W - 60, floor + 2]], { color: '#9AA3BE', lw: 6, seed: 761 });
     if (a.pose === 'walk') for (let i = 0; i < 6; i++) { const px = ((i * 220 - t * 330) % 1320 + 1320) % 1320 - 100; G.line(ctx, [[px, floor + 34], [px + 90, floor + 34]], { color: '#B9C1D8', lw: 8, seed: 762 }); }
-    const s = a.zoom ? 2.05 : (floor - y - 60) / ((a.pose === 'sit' || a.pose === 'calf_raise') ? 530 : 690), ox = a.zoom ? 230 : (a.pose === 'calf_raise' || a.pose === 'sit') ? CX - 60 : CX;
+    const s = a.zoom ? 2.05 : (floor - y - (a.poses ? 165 : 60)) / ((a.pose === 'sit' || a.pose === 'calf_raise') ? 530 : 690), ox = a.zoom ? 230 : (a.pose === 'calf_raise' || a.pose === 'sit') ? CX - 60 : CX;
     // spoken how-to: cues [lift, lower, repeat] drive the feet, so the picture does what the voice says
     let lift = null, word = null;
     if (a.follow && sc.cue && sc.cue.length > 2) {
@@ -746,7 +746,14 @@
       lift = u < c2 ? up : u < c3 ? 1 - clamp((u - c2) / 0.45) : wave0((u - c3) * 1.1);
       word = u < c1 ? null : u < c2 ? 'UP' : u < c3 ? 'DOWN' : ((u - c3) * 1.1) % 1 < 0.5 ? 'UP' : 'DOWN';
     }
-    const m = mover(ctx, a.pose, ox, floor, s, tt, { hl: !!a.highlight, lift });
+    // "poses": [["squat", "HALF SQUATS"], ...]: the person switches move on each cue, with its name on screen
+    let pose = a.pose;
+    if (a.poses) {
+      let k = -1; a.poses.forEach((q, j) => { if (u >= cue(sc, j, 0.3 + j * 1.2)) k = j; });
+      pose = k < 0 ? 'stand' : a.poses[k][0];
+      if (k >= 0) pillTxt(ctx, a.poses[k][1], CX, y + 95, { bg: GOLD, size: 54, fam: HEAD, weight: 400, scale: pop(u - cue(sc, k, 0.3 + k * 1.2), 0.28), seed: 775 + k });
+    }
+    const m = mover(ctx, pose, ox, floor, s, tt, { hl: !!a.highlight, lift });
     if (word) G.text(ctx, word, 835, y + 130, { size: 84, fam: HEAD, weight: 400, color: word === 'UP' ? '#2E8B3A' : '#C9302C', align: 'center', baseline: 'middle', stroke: '#FFFFFF', strokeW: 14, boil: 0 });
     arrows(ctx, m, s, m.up);
     ctx.restore();
