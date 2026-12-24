@@ -29,7 +29,7 @@ December's 33–36 s cartoon showdowns got a median of 209 views, 2–3 s averag
 ## Ready videos (use as they are, don't render another)
 | Date | Style | Video | Script (has `title`, `caption`, `first_comment`) |
 |---|---|---|---|
-| 2026-12-24 | Move After Meals: 3-minute squat breaks | `reels/samples/move-squat-breaks-v3.mp4` | `scripts/samples/move-squat-breaks-v3.json` |
+| 2026-12-25 | Spike Check: jasmine vs basmati rice | `reels/samples/spike-check-jasmine-basmati-v3.mp4` | `scripts/samples/spike-check-jasmine-basmati-v3.json` |
 
 On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists".
 
@@ -47,7 +47,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 
 ### Spike Check (two foods, which spikes faster)
 1. White bread vs table sugar: GI 75 vs 65 (sucrose is half fructose). **Used Dec 22, 2026.** Pattern to copy: `scripts/samples/spike-check-bread-vs-sugar-v3.json`, `reels/samples/spike-check-bread-vs-sugar-v3.mp4`.
-2. Jasmine vs basmati rice. Script exists: `scripts/samples/spike-check-jasmine-basmati.json` (re-check numbers, rewrite to the v3 pattern).
+2. Jasmine vs basmati rice: GI 91 vs 59 when the same 75 healthy men ate both (Tan 2015, Br J Nutr 113:1228); amylose 11–18% vs 20–25%; 1/3 cup cooked = 15 g carbs either way (CDC). **Reserved for Dec 25, 2026, video ready** (see "Ready videos").
 3. Whole wheat vs white bread: nearly the same GI (about 74 vs 75). The surprise is the hook.
 4. Watermelon vs strawberries: high GI but few carbs per cup vs low GI (glycemic index vs glycemic load).
 5. Brown vs white rice: about 68 vs 73. Smaller gap than people think, so portion matters.
@@ -66,7 +66,7 @@ Compute carbs and fiber per serving from USDA for each ingredient and give the s
 
 ### Move After Meals (one movement plus one study number)
 1. Seated calf raises ("soleus pushup"): up to 52% less glucose rise during a 3-hour glucose drink test in a small lab study (Hamilton 2022, iScience, PMC9404652; people were coached and kept going for all 3 hours). **Used Dec 21, 2026** (18 s version). Newest version: `scripts/samples/move-calf-raises-v3.json`, `reels/samples/move-calf-raises-v3.mp4`.
-2. Squat, calf-raise and knee-raise breaks, 3 minutes every 30 minutes of sitting: glucose iAUC after meals 14.7 vs 24.2 mmol·h/L, about 39% lower; 3-minute light walks 14.8 (Dempsey 2016, Diabetes Care, PubMed 27208318; 24 adults with type 2 diabetes, one lab day each, insulin users excluded). **Reserved for Dec 24, 2026, video ready** (see "Ready videos").
+2. Squat, calf-raise and knee-raise breaks, 3 minutes every 30 minutes of sitting: glucose iAUC after meals 14.7 vs 24.2 mmol·h/L, about 39% lower; 3-minute light walks 14.8 (Dempsey 2016, Diabetes Care, PubMed 27208318; 24 adults with type 2 diabetes, one lab day each, insulin users excluded). **Used Dec 24, 2026.** Pattern to copy: `scripts/samples/move-squat-breaks-v3.json`.
 3. Climbing stairs after a meal (find the study first).
 4. Standing vs sitting after meals: small effect; walking breaks did more (Buffey 2022 review of 7 trials, PMC9325803).
 5. Short walking breaks during a long sit (2 min every 20 min, same review). Not "walk after dinner", which was posted Nov 25.
@@ -87,16 +87,17 @@ Never say a movement "lowers blood sugar" without the study's size and setting (
      - `jar`: `{"layers": [["1 OZ", "chia seeds", "#C9B8A3", 0.24, "seeds"], ...]}` fills on each cue. For the finished dish: `"mix": true`, `"top"` (`"raspberry"` or an emoji), `"badge": ["14G", "FIBER"]`, `"badge2": ["0G", "ADDED", "SUGAR"]`. For puddings, oats, yogurt, smoothies. Other dishes: `plate` with its items and badges.
      - `act`: `{"pose": "calf_raise", "vs": "sit", "labels": [..]}` side by side, or one person: `"zoom": true` (lower leg), `"follow": true` with cues `[lift, lower, repeat]`, `"highlight": true` + `"label": "SOLEUS"`, or `"poses": [["squat", "HALF SQUATS"], ...]` to switch moves, one per cue. Poses: `sit`, `calf_raise`, `stand`, `heel_raise`, `squat`, `march`, `walk`.
      - `steps`: `[emoji, label]`, labels up to 25 characters. `emoji`: the closing scene only.
-     - `"raspberry"` and `"sugar"` (cubes) work anywhere an emoji does, since no emoji exists for them. Never show a different food's emoji in place of the real one.
+     - `wedge`: `{"parts": [["basmati", "RICE", 0.25], ["🥦", "VEGGIES", 0.5], ["🍗", "PROTEIN", 0.25]]}`: a plate divided to scale, one part per cue.
+     - `"raspberry"`, `"sugar"` (cubes), `"jasmine"` and `"basmati"` (rice bowls) work anywhere an emoji does, since no emoji exists for them. Never show a different food's emoji in place of the real one.
 3. Render:
    - With Chrome: `bash studio/make.sh scripts/YYYY-MM-DD.json reels/diabetic-eats-YYYY-MM-DD.mp4`
    - **No Chrome** (fallback, works in a fresh cloud session):
      ```
      cd studio && python3 build.py ../scripts/YYYY-MM-DD.json && node song.js && cd ..
      node studio/nodeframes.js studio /tmp/de_frames 30
-     ffmpeg -y -framerate 30 -i /tmp/de_frames/f%05d.png -i studio/out/music.wav -c:v libx264 -crf 21 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart reels/diabetic-eats-YYYY-MM-DD.mp4
+     ffmpeg -y -framerate 30 -i /tmp/de_frames/f%05d.png -i studio/out/music.wav -c:v libx264 -crf 21 -preset veryfast -pix_fmt yuv420p -af "alimiter=limit=0.75:level=false:attack=3:release=60" -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart reels/diabetic-eats-YYYY-MM-DD.mp4
      ```
-     `nodeframes.js` uses every CPU core: a 28 s reel takes about 4 to 5 minutes on 4 cores. Run it in the background and wait. `FROM=4.5 TO=10.7` (seconds) redraws only that part after a small fix.
+     `nodeframes.js` uses every CPU core: a 28 s reel takes about 4 to 5 minutes on 4 cores. Run it in the background and wait for "render complete" before the ffmpeg step, or the end gets cut off. `FROM=4.5 TO=10.7` (seconds) redraws only that part after a small fix.
      (`nodeframes.js` needs `@napi-rs/canvas`; it tries the local package, then `/opt/node-tools/node_modules`. Use an absolute output folder. Clear `/tmp/de_frames` first.)
 4. Quality check: stills at 0.05 s and in every scene (`ONLY=0,2,6,11,16,21,26 node studio/nodeframes.js studio /tmp/de_stills`), before the full render: hook visible at frame 0, nothing cut off or overlapping, no empty chart, right food shown, duration 24–31 s, audio present, file < 25 MB.
 5. Commit the script and the MP4 to `main` and push. Confirm `https://raw.githubusercontent.com/SherazKeet/diabetic-eats-media/main/reels/diabetic-eats-YYYY-MM-DD.mp4` returns 200.

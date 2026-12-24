@@ -10,7 +10,7 @@ const PART = process.env.PART === undefined ? null : +process.env.PART;
 if (WORKERS > 1 && PART === null) {
   const { spawn } = require('child_process'); let left = WORKERS, bad = 0;
   for (let i = 0; i < WORKERS; i++) spawn(process.execPath, process.argv.slice(1), { stdio: 'inherit', env: { ...process.env, PART: String(i), WORKERS: String(WORKERS) } })
-    .on('exit', (c) => { if (c) bad = 1; if (--left === 0) process.exit(bad); });
+    .on('exit', (c) => { if (c) bad = 1; if (--left === 0) { console.log(bad ? 'render FAILED: some frames are missing' : 'render complete: all workers finished'); process.exit(bad); } });
 } else {
 process.chdir(STUDIO);
 const main = NC.createCanvas(1920, 1080);
@@ -44,6 +44,6 @@ for (const f of ['engine/util.js','engine/music.js','score.js','engine/video/gfx
     fs.writeFileSync(path.join(OUT, only ? `still_${t.toFixed(2)}.png` : `f${String(k).padStart(5,'0')}.png`), main.toBuffer('image/png'));
     k++;
   }
-  if (!PART) console.log('frames', k, 'size', main.width, main.height, 'dur', DUR);
+  if (!PART) console.log(PART === 0 ? 'worker 1 finished, others may still be drawing; frames' : 'frames', k, 'size', main.width, main.height, 'dur', DUR);
 })().catch(e => { console.error(e.stack || e); process.exit(1); });
 }

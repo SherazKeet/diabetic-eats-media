@@ -1,0 +1,157 @@
+{
+ "style": "spike",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🍚",
+  "🥢",
+  "🌾"
+ ],
+ "title": "Spike Check: jasmine vs basmati rice",
+ "caption": "Jasmine or basmati rice: which one spikes blood sugar more? 🍚\n\nJasmine, by a lot. In a 2015 study, 75 healthy men ate both. Jasmine scored 91 on the glycemic index and basmati 59. Other tests of basmati land between about 52 and 69, so brands and cooking matter.\n\nThe carbs are the same, though: about 15 g in 1/3 cup of cooked rice, either kind. Keep rice to a quarter of your plate, with veggies on half and protein on the rest.\n\nWhich rice do you usually cook at home?\n\nEducational only. Responses vary, check with your care team.\n\n#DiabeticEats #diabetes #type2diabetes #bloodsugar #rice",
+ "first_comment": "Study: Tan et al., British Journal of Nutrition, 2015. Tip: measure 1/3 cup of cooked rice once, so you know what it looks like in your own bowl. Most of us scoop more than that.",
+ "scenes": [
+  {
+   "say": "Jasmine or basmati: which rice spikes more? The jasmine.",
+   "headline": "JASMINE OR BASMATI?",
+   "sub": "Which rice spikes you more?",
+   "cues": [
+    "jasmine."
+   ],
+   "curve": {
+    "left": [
+     "jasmine",
+     "JASMINE",
+     0.9
+    ],
+    "right": [
+     "basmati",
+     "BASMATI",
+     0.6
+    ],
+    "score": false,
+    "draw": 2.6,
+    "answer": "JASMINE!"
+   }
+  },
+  {
+   "say": "In one study, jasmine scored ninety one on the glycemic index. Basmati, fifty nine.",
+   "headline": "GLYCEMIC INDEX",
+   "sub": "The same 75 people ate both",
+   "cues": [
+    "jasmine",
+    "basmati"
+   ],
+   "bars": [
+    [
+     "jasmine",
+     "JASMINE",
+     91,
+     "",
+     "bad"
+    ],
+    [
+     "basmati",
+     "BASMATI",
+     59,
+     "",
+     "good"
+    ]
+   ]
+  },
+  {
+   "say": "Why? Jasmine is low in amylose, a slow starch. Basmati has more.",
+   "headline": "AMYLOSE: THE SLOW STARCH",
+   "cues": [
+    "jasmine",
+    "basmati"
+   ],
+   "bars": [
+    [
+     "jasmine",
+     "JASMINE",
+     14.5,
+     "",
+     "warn",
+     "11-18%"
+    ],
+    [
+     "basmati",
+     "BASMATI",
+     22.5,
+     "",
+     "good",
+     "20-25%"
+    ]
+   ]
+  },
+  {
+   "say": "But the carbs are the same: about fifteen grams in a third of a cup, cooked.",
+   "headline": "SAME CARBS",
+   "sub": "1/3 cup cooked",
+   "cues": [
+    "carbs",
+    "same"
+   ],
+   "bars": [
+    [
+     "jasmine",
+     "JASMINE",
+     15,
+     "G",
+     "warn"
+    ],
+    [
+     "basmati",
+     "BASMATI",
+     15,
+     "G",
+     "warn"
+    ]
+   ]
+  },
+  {
+   "say": "So keep rice to a quarter of your plate. Veggies get half, and protein the rest.",
+   "headline": "BUILD THE PLATE",
+   "cues": [
+    "rice",
+    "veggies",
+    "protein"
+   ],
+   "wedge": {
+    "parts": [
+     [
+      "basmati",
+      "RICE",
+      0.25
+     ],
+     [
+      "🥦",
+      "VEGGIES",
+      0.5
+     ],
+     [
+      "🍗",
+      "PROTEIN",
+      0.25
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So what's in your kitchen right now: jasmine or basmati?",
+   "headline": "WHAT DO YOU COOK?",
+   "emoji": [
+    "jasmine",
+    "basmati"
+   ],
+   "ask": {
+    "text": "JASMINE OR BASMATI?",
+    "emoji": [
+     "🍚"
+    ]
+   }
+  }
+ ]
+}

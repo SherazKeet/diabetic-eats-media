@@ -45,6 +45,7 @@
   const hex = (h, a = 1) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
   function emoji(ctx, ch, x, y, size, { rot = 0, alpha = 1, shadow = true } = {}) {
     if (!ch || size < 2) return;
+    if (ch === 'jasmine' || ch === 'basmati') { ctx.save(); ctx.globalAlpha *= alpha; riceBowl(ctx, x, y, size, ch === 'basmati'); ctx.restore(); return; }
     if (ch === 'raspberry' || ch === 'sugar') { ctx.save(); ctx.globalAlpha *= alpha; (ch === 'sugar' ? sugar : raspberries)(ctx, x, y, size); ctx.restore(); return; }   // foods with no emoji of their own
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha *= alpha;
     ctx.font = `${Math.round(size)}px "Noto Color Emoji"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -367,7 +368,7 @@
     items.forEach(([e, lab], k) => {
       const ang = -Math.PI / 2 + k * Math.PI * 2 / Math.max(1, n);
       const px = cx + rad * Math.cos(ang), py = cy + rad * Math.sin(ang);
-      const st = 0.3 + k * span / Math.max(1, n); last = st + 0.5;
+      const st = cue(sc, k, 0.3 + k * span / Math.max(1, n)); last = st + 0.5;
       const d = (u - st) / 0.42; if (d <= 0) return;
       const yo = -720 * (1 - ease.outBounce(clamp(d)));
       emoji(ctx, e, px, py + yo, size);
@@ -508,7 +509,7 @@
         G.rrect(ctx, x - cw / 2, base - h, cw, h, Math.min(24, h / 2), { fill: c_, stroke: INK, lw: 5, seed: 610 + k });
         const b = 1 + 0.18 * Math.max(0, 1 - Math.abs(u - st - 0.7) / 0.18);
         ctx.save(); ctx.translate(x, base - Math.max(h, 150) - 78); ctx.scale(b, b);
-        G.text(ctx, txt !== undefined ? txt : fmt(Math.round(+v * g)) + (unit || ''), 0, 0, { size: n === 2 ? 138 : 104, fam: HEAD, weight: 400, color: LOOK.head, align: 'center', baseline: 'middle', stroke: LOOK.dark ? 'rgba(0,0,0,0.55)' : 'rgba(255,255,255,0.95)', strokeW: 16, boil: 0.3 });
+        G.text(ctx, txt !== undefined ? txt : fmt(Math.round(+v * g)) + (unit || ''), 0, 0, { size: Math.min(n === 2 ? 138 : 104, txt ? (n === 2 ? 560 : 420) / txt.length : 999), fam: HEAD, weight: 400, color: LOOK.head, align: 'center', baseline: 'middle', stroke: LOOK.dark ? 'rgba(0,0,0,0.55)' : 'rgba(255,255,255,0.95)', strokeW: 16, boil: 0.3 });
         ctx.restore();
       }
       ctx.save(); ctx.globalAlpha *= la;
@@ -564,7 +565,50 @@
     });
   }
 
+  // wedge: {"parts": [["basmati", "RICE", 0.25, "#color"?], ...]}: a plate divided to scale, each part fills in on its cue
+  function sWedge(ctx, sc, t, u) {
+    const ps = sc.wedge.parts, y = headline(ctx, sc.headline, 395, u, { size: 96 });
+    if (sc.sub) subline(ctx, sc.sub, y + 6, u);
+    const R = 312, cx = CX, cy = Math.max(870, y + R + 40), COL = ['#F4D58D', '#A9DDB1', '#F6B8A6', '#BFD3F5'], pa = pop(u - 0.02, 0.35);
+    if (pa <= 0) return;
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(pa, pa);
+    ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.beginPath(); ctx.ellipse(12, 22, R + 34, R + 34, 0, 0, Math.PI * 2); ctx.fill();
+    G.ellipse(ctx, 0, 0, R + 34, R + 34, { fill: '#FFFFFF', stroke: INK, lw: 6, seed: 800 });
+    let a0 = -Math.PI / 2;
+    const mids = ps.map(([e, lab, f, col], k) => {
+      const a1 = a0 + f * Math.PI * 2, g = ease.outCubic(clamp((u - cue(sc, k, 0.3 + k * 0.8)) / 0.45)), mid = (a0 + a1) / 2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, a0, a1); ctx.closePath(); ctx.fillStyle = '#F1EEE7'; ctx.fill();
+      if (g > 0) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, a0, a0 + (a1 - a0) * g); ctx.closePath(); ctx.fillStyle = col || COL[k % 4]; ctx.fill(); }
+      ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, a0, a1); ctx.closePath(); ctx.stroke();
+      a0 = a1; return mid;
+    });
+    ps.forEach(([e, lab, f], k) => {
+      const s_ = pop(u - cue(sc, k, 0.3 + k * 0.8) - 0.12, 0.35); if (s_ <= 0) return;
+      const d = R * (f >= 0.45 ? 0.5 : 0.6), x = Math.cos(mids[k]) * d, yy = Math.sin(mids[k]) * d;
+      emoji(ctx, e, x, yy - 38 + Math.sin(t * 2.4 + k) * 5, (f >= 0.45 ? 190 : 138) * s_);
+      pillTxt(ctx, lab, x, yy + (f >= 0.45 ? 88 : 62), { bg: '#FFFFFF', size: f >= 0.45 ? 38 : 32, padX: 18, scale: s_, seed: 810 + k });
+    });
+    ctx.restore();
+  }
+
   function raspberries(ctx, x, y, size) { for (const [dx, dy] of [[-0.26, 0.1], [0.27, 0.12], [0, -0.18]]) raspberry(ctx, x + dx * size, y + dy * size, size * 0.26); }
+  // a bowl of rice: jasmine = short plump grains (red bowl), basmati = long slim grains (green bowl)
+  function riceBowl(ctx, x, y, size, long) {
+    const R = size * 0.54;
+    ctx.save(); ctx.translate(x, y); ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2.5, size * 0.03);
+    ctx.fillStyle = '#FFFDF5'; ctx.beginPath(); ctx.ellipse(0, 0, R * 0.92, R * 0.78, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, R * 0.9, R * 0.76, 0, Math.PI, 0); ctx.closePath(); ctx.clip();
+    const n = long ? 34 : 38, gl = long ? R * 0.2 : R * 0.115, gw = long ? R * 0.042 : R * 0.07;
+    for (let i = 0; i < n; i++) {
+      const a = Math.PI + U.hash(i, 21) * Math.PI, d = Math.sqrt(U.hash(i, 22)) * 0.92;
+      ctx.save(); ctx.translate(Math.cos(a) * R * 0.88 * d, Math.sin(a) * R * 0.74 * d); ctx.rotate(U.hash(i, 23) * Math.PI);
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#B9A98C'; ctx.lineWidth = Math.max(1.4, size * 0.012); ctx.beginPath(); ctx.ellipse(0, 0, gl, gw, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+    ctx.restore();
+    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2.5, size * 0.03); ctx.fillStyle = long ? '#3FA66B' : '#D9534A';
+    ctx.beginPath(); ctx.moveTo(-R, 0); ctx.lineTo(R, 0); ctx.bezierCurveTo(R * 0.95, R * 0.62, R * 0.5, R * 0.84, 0, R * 0.84); ctx.bezierCurveTo(-R * 0.5, R * 0.84, -R * 0.95, R * 0.62, -R, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
   function sugar(ctx, x, y, size) {   // three sugar cubes
     const c = size * 0.42;
     for (const [dx, dy, r] of [[-0.25, 0.2, -0.05], [0.24, 0.22, 0.06], [0, -0.2, 0.1]]) {
@@ -866,7 +910,7 @@
     G.text(ctx, label || 'SPIKE METER', cx, cy + 34, { size: 24, fam: BODY, weight: 800, color: '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 });
   }
 
-  const KINDS = [['curve', (c, s, t, u) => { sCurve(c, s, t, u); answer(c, s, t); }], ['bars', sBars], ['dots', sDots], ['jar', sJar], ['act', sAct], ['guess', sGuess], ['cubes', sCubes], ['tier', sTier], ['grid', sGrid], ['fight', sFight], ['quiz', sQuiz], ['reveal', sReveal], ['plate', sPlate], ['rank', sRank],
+  const KINDS = [['curve', (c, s, t, u) => { sCurve(c, s, t, u); answer(c, s, t); }], ['bars', sBars], ['dots', sDots], ['wedge', sWedge], ['jar', sJar], ['act', sAct], ['guess', sGuess], ['cubes', sCubes], ['tier', sTier], ['grid', sGrid], ['fight', sFight], ['quiz', sQuiz], ['reveal', sReveal], ['plate', sPlate], ['rank', sRank],
     ['steps', (c, s, t, u) => sList(c, s, t, u, true)], ['items', (c, s, t, u) => sList(c, s, t, u, false)],
     ['swap', sSwap], ['stat', sStat], ['character', sPresenter], ['presenter', sPresenter], ['emoji', sEmoji]];
 

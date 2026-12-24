@@ -135,6 +135,8 @@ def scene_events(sc, t0, dur):
     at = lambda k, d: cue[k] if k < len(cue) else d
     if "bars" in sc:
         for k in range(len(sc["bars"][:3])): ev += [("pop", t0 + at(k, 0.2 + k*0.45)), ("bar", t0 + at(k, 0.2 + k*0.45) + 0.7)]
+    if "wedge" in sc:
+        for k in range(len(sc["wedge"]["parts"])): ev.append(("drop", t0 + at(k, 0.3 + k*0.8) + 0.15))
     if "dots" in sc:
         ev += [("pop", t0 + at(0, 0.2)), ("ding", t0 + (cue[-1] if len(cue) > 1 else at(0, 0.2) + 1.2))]
     if "jar" in sc and not sc["jar"].get("mix"):
@@ -165,7 +167,7 @@ def scene_events(sc, t0, dur):
         if int(sc["rank"]["n"]) == 1: ev += [("crown", t0 + 0.95), ("confetti", t0 + 1.0)]
     if "plate" in sc:
         n = len(sc["plate"].get("items", [])); span = max(0.8, (dur - 0.8)*0.7)
-        for k in range(n): ev.append(("drop", t0 + 0.3 + k*span/max(1, n) + 0.42))
+        for k in range(n): ev.append(("drop", t0 + (sc.get("cue") or [])[k] + 0.42 if k < len(sc.get("cue") or []) else t0 + 0.3 + k*span/max(1, n) + 0.42))
         if sc["plate"].get("badges"): ev.append(("pop", t0 + 0.3 + span + 0.5))
     for key in ("items", "steps"):
         if key in sc:
