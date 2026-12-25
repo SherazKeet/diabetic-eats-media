@@ -1,0 +1,158 @@
+{
+ "style": "spike",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🥚",
+  "🌿",
+  "🧀"
+ ],
+ "title": "2-Minute Recipe: veggie egg muffins",
+ "caption": "About 3 g of carbs and 18 g of protein in 2 veggie egg muffins 🥚\n\nMakes 6:\n6 large eggs, beaten\n1 cup chopped raw spinach\n1/2 cup chopped red bell pepper\n1/2 cup shredded cheddar\nSalt and pepper\n\nGrease a 6-cup muffin tin, split everything between the cups and bake at 350°F (175°C) for 20 to 25 minutes, until the middle is set (160°F or 71°C inside). They keep 3 to 4 days in the fridge.\n\nFor comparison, a medium plain bagel has about 56 g of carbs. These are low in fiber, so berries or a slice of dense, grainy bread go well on the side.\n\nWhat would you put in yours?\n\nEducational only. Responses vary, check with your care team.\n\n#DiabeticEats #diabetes #type2diabetes #bloodsugar #eggmuffins",
+ "first_comment": "Numbers are worked out from USDA data for 2 of the 6 muffins. Tip: squeeze the water out if you use frozen spinach, or the muffins turn out soggy.",
+ "scenes": [
+  {
+   "say": "Three grams of carbs, eighteen grams of protein, one tin: veggie egg muffins.",
+   "headline": "VEGGIE EGG MUFFINS",
+   "sub": "Numbers are for 2 muffins",
+   "cues": [
+    "eighteen"
+   ],
+   "hero": {
+    "item": "eggmuffin",
+    "n": 2,
+    "badge": [
+     "3G",
+     "CARBS"
+    ],
+    "badge2": [
+     "18G",
+     "PROTEIN"
+    ]
+   }
+  },
+  {
+   "say": "One cup of spinach, half a cup of bell pepper, half a cup of cheese. Pour in six beaten eggs.",
+   "headline": "FILL THE TIN",
+   "cues": [
+    "one",
+    "half",
+    "half",
+    "six"
+   ],
+   "tin": {
+    "add": [
+     [
+      "1 CUP",
+      "spinach",
+      "green"
+     ],
+     [
+      "1/2 CUP",
+      "bell pepper",
+      "red"
+     ],
+     [
+      "1/2 CUP",
+      "cheddar",
+      "cheese"
+     ],
+     [
+      "6",
+      "beaten eggs",
+      "egg"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Bake at three fifty for twenty to twenty five minutes, until the middle is set.",
+   "headline": "BAKE UNTIL SET",
+   "cues": [
+    "three",
+    "twenty",
+    "middle"
+   ],
+   "tin": {
+    "bake": [
+     [
+      "350°F",
+      "oven"
+     ],
+     [
+      "20-25",
+      "minutes"
+     ],
+     [
+      "160°F",
+      "in the middle"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Two muffins have about three grams of carbs and eighteen grams of protein.",
+   "headline": "PER 2 MUFFINS",
+   "cues": [
+    "three",
+    "eighteen"
+   ],
+   "bars": [
+    [
+     "🌾",
+     "CARBS",
+     3,
+     "G",
+     "good"
+    ],
+    [
+     "🥚",
+     "PROTEIN",
+     18,
+     "G",
+     "#3F7BF0"
+    ]
+   ]
+  },
+  {
+   "say": "A plain bagel? About fifty six grams of carbs.",
+   "headline": "CARBS COMPARED",
+   "cues": [
+    "bagel",
+    "carbs"
+   ],
+   "bars": [
+    [
+     "🥯",
+     "1 BAGEL",
+     56,
+     "G",
+     "bad"
+    ],
+    [
+     "eggmuffin",
+     "2 MUFFINS",
+     3,
+     "G",
+     "good"
+    ]
+   ]
+  },
+  {
+   "say": "Six muffins make three breakfasts. What would you put in yours?",
+   "headline": "3 BREAKFASTS, 1 TIN",
+   "hero": {
+    "item": "eggmuffin",
+    "n": 2
+   },
+   "ask": {
+    "text": "WHAT WOULD YOU ADD?",
+    "emoji": [
+     "🥦",
+     "🧅"
+    ]
+   }
+  }
+ ]
+}

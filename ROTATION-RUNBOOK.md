@@ -12,7 +12,7 @@ Facebook page **Diabetic Eats**, Metricool brand/blogId **`8110748`**, timezone 
 | Day of month | Style | Script key |
 |---|---|---|
 | 1, 4, 7, 10, 13, 16, 19 (Dec: 22, 25, 28, 31) | Spike Check | `"style": "spike"`, `curve` hook, then `bars` / `dots` |
-| 2, 5, 8, 11, 14, 17, 20 (Dec: 23, 26, 29) | 2-Minute Recipe | `"style": "spike"`, `jar` or `plate` hook showing the finished dish, then `jar` / `steps`, `dots` |
+| 2, 5, 8, 11, 14, 17, 20 (Dec: 23, 26, 29) | 2-Minute Recipe | `"style": "spike"`, `jar`, `hero` or `plate` hook showing the finished dish, then `jar` / `tin` / `steps`, `dots` / `bars` |
 | 3, 6, 9, 12, 15, 18 (Dec: 24, 27, 30) | Move After Meals | `"style": "spike"`, `act` hook (a person doing the move), then `act` zoom, `curve`, `bars` |
 
 So each month has 7 Spike Checks, 7 Recipes and 6 Moves.
@@ -29,7 +29,7 @@ December's 33–36 s cartoon showdowns got a median of 209 views, 2–3 s averag
 ## Ready videos (use as they are, don't render another)
 | Date | Style | Video | Script (has `title`, `caption`, `first_comment`) |
 |---|---|---|---|
-| 2026-12-25 | Spike Check: jasmine vs basmati rice | `reels/samples/spike-check-jasmine-basmati-v3.mp4` | `scripts/samples/spike-check-jasmine-basmati-v3.json` |
+| 2026-12-26 | 2-Minute Recipe: veggie egg muffins | `reels/samples/recipe-egg-muffins-v3.mp4` | `scripts/samples/recipe-egg-muffins-v3.json` |
 
 On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists".
 
@@ -47,7 +47,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 
 ### Spike Check (two foods, which spikes faster)
 1. White bread vs table sugar: GI 75 vs 65 (sucrose is half fructose). **Used Dec 22, 2026.** Pattern to copy: `scripts/samples/spike-check-bread-vs-sugar-v3.json`, `reels/samples/spike-check-bread-vs-sugar-v3.mp4`.
-2. Jasmine vs basmati rice: GI 91 vs 59 when the same 75 healthy men ate both (Tan 2015, Br J Nutr 113:1228); amylose 11–18% vs 20–25%; 1/3 cup cooked = 15 g carbs either way (CDC). **Reserved for Dec 25, 2026, video ready** (see "Ready videos").
+2. Jasmine vs basmati rice: GI 91 vs 59 when the same 75 healthy men ate both (Tan 2015, Br J Nutr 113:1228); amylose 11–18% vs 20–25%; 1/3 cup cooked = 15 g carbs either way (CDC). **Used Dec 25, 2026.** Pattern to copy: `scripts/samples/spike-check-jasmine-basmati-v3.json`.
 3. Whole wheat vs white bread: nearly the same GI (about 74 vs 75). The surprise is the hook.
 4. Watermelon vs strawberries: high GI but few carbs per cup vs low GI (glycemic index vs glycemic load).
 5. Brown vs white rice: about 68 vs 73. Smaller gap than people think, so portion matters.
@@ -56,7 +56,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 
 ### 2-Minute Recipe (3–4 steps, carbs and fiber per serving)
 1. Chia pudding: 1 oz chia (11.9 g carbs, 9.75 g fiber, USDA FDC 170554), 3/4 cup unsweetened almond milk (~1 g, varies by brand), vanilla, ½ cup raspberries (~7.5 g carbs, 4 g fiber). About 20 g carbs, 14 g fiber. **Used Dec 23, 2026.** Pattern to copy: `scripts/samples/recipe-chia-pudding-v3.json`, `reels/samples/recipe-chia-pudding-v3.mp4`.
-2. Veggie egg muffins (eggs, spinach, peppers, cheese).
+2. Veggie egg muffins: 6 large eggs, 1 cup raw spinach, 1/2 cup chopped red pepper, 1/2 cup shredded cheddar, makes 6 (USDA: whole tin 9.2 g carbs, 2.2 g fiber, 52.9 g protein). 2 muffins: about 3 g carbs, under 1 g fiber, 18 g protein; a medium plain bagel has 56 g carbs. 350°F, 20 to 25 min, to 160°F inside. **Reserved for Dec 26, 2026, video ready** (see "Ready videos").
 3. Cauliflower fried rice with egg.
 4. Tuna salad lettuce wraps.
 5. Crispy roasted chickpeas.
@@ -85,10 +85,12 @@ Never say a movement "lowers blood sugar" without the study's size and setting (
      - `bars`: 2 or 3 of `[emoji, "LABEL", value, unit, "good" | "warn" | "bad", text]` (last three optional). Drawn to scale from zero.
      - `dots`: `{"cols": [["🥣", "ONE JAR", 20, 14]], "names": ["CARBS", "FIBER"]}`: one dot per gram, 14 of the 20 turn green on the last cue. With two cols it compares what two foods are made of.
      - `jar`: `{"layers": [["1 OZ", "chia seeds", "#C9B8A3", 0.24, "seeds"], ...]}` fills on each cue. For the finished dish: `"mix": true`, `"top"` (`"raspberry"` or an emoji), `"badge": ["14G", "FIBER"]`, `"badge2": ["0G", "ADDED", "SUGAR"]`. For puddings, oats, yogurt, smoothies. Other dishes: `plate` with its items and badges.
+     - `tin`: `{"add": [["1 CUP", "spinach", "green"], ["1/2 CUP", "bell pepper", "red"], ["1/2 CUP", "cheddar", "cheese"], ["6", "beaten eggs", "egg"]]}`: a 6-cup muffin tin that fills on each cue (these four kinds). `{"bake": [["350°F", "oven"], ["20-25", "minutes"], ["160°F", "in the middle"]]}`: the same tin turns golden, one fact per cue.
+     - `hero`: `{"item": "eggmuffin", "n": 2, "badge": ["3G", "CARBS"], "badge2": ["18G", "PROTEIN"]}`: 1 to 3 of the finished food on a plate, any emoji or drawn food. Keep `n` equal to the serving the badges are for. Works as the hook and, without badges, with an `ask`.
      - `act`: `{"pose": "calf_raise", "vs": "sit", "labels": [..]}` side by side, or one person: `"zoom": true` (lower leg), `"follow": true` with cues `[lift, lower, repeat]`, `"highlight": true` + `"label": "SOLEUS"`, or `"poses": [["squat", "HALF SQUATS"], ...]` to switch moves, one per cue. Poses: `sit`, `calf_raise`, `stand`, `heel_raise`, `squat`, `march`, `walk`.
      - `steps`: `[emoji, label]`, labels up to 25 characters. `emoji`: the closing scene only.
      - `wedge`: `{"parts": [["basmati", "RICE", 0.25], ["🥦", "VEGGIES", 0.5], ["🍗", "PROTEIN", 0.25]]}`: a plate divided to scale, one part per cue.
-     - `"raspberry"`, `"sugar"` (cubes), `"jasmine"` and `"basmati"` (rice bowls) work anywhere an emoji does, since no emoji exists for them. Never show a different food's emoji in place of the real one.
+     - `"raspberry"`, `"sugar"` (cubes), `"jasmine"` and `"basmati"` (rice bowls) and `"eggmuffin"` work anywhere an emoji does, since no emoji exists for them. Never show a different food's emoji in place of the real one.
 3. Render:
    - With Chrome: `bash studio/make.sh scripts/YYYY-MM-DD.json reels/diabetic-eats-YYYY-MM-DD.mp4`
    - **No Chrome** (fallback, works in a fresh cloud session):

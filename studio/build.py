@@ -70,6 +70,8 @@ def caption_words(words):
             if not post and i + 1 < len(words):
                 _, c2, p2 = _split(words[i+1]["w"])
                 if c2.lower() in _ONES: n += _ONES[c2.lower()]; post = p2; j = i + 1
+        if n is None and lo in ("three", "four") and i + 1 < len(words) and out and out[-1]["w"].lower() == "at" and words[i+1]["w"].lower().strip(".,") == "fifty":   # oven: "at three fifty" -> "at 350°F"
+            out.append({"w": f"{_ONES[lo]}50°F" + _split(words[i+1]["w"])[2], "t": w["t"], "end": words[i+1]["end"]}); i += 2; continue
         if n is None: out.append(dict(w)); i += 1; continue
         txt = str(n)
         if not post and j + 1 < len(words):
@@ -135,6 +137,9 @@ def scene_events(sc, t0, dur):
     at = lambda k, d: cue[k] if k < len(cue) else d
     if "bars" in sc:
         for k in range(len(sc["bars"][:3])): ev += [("pop", t0 + at(k, 0.2 + k*0.45)), ("bar", t0 + at(k, 0.2 + k*0.45) + 0.7)]
+    if "hero" in sc and sc["hero"].get("badge2"): ev.append(("ding", t0 + at(0, 1.2)))
+    if "tin" in sc:
+        for k in range(len(sc["tin"].get("add") or sc["tin"].get("bake") or [])): ev.append(("drop" if "add" in sc["tin"] else "pop", t0 + at(k, 0.3 + k*0.9) + 0.1))
     if "wedge" in sc:
         for k in range(len(sc["wedge"]["parts"])): ev.append(("drop", t0 + at(k, 0.3 + k*0.8) + 0.15))
     if "dots" in sc:
