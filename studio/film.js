@@ -45,6 +45,7 @@
   const hex = (h, a = 1) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
   function emoji(ctx, ch, x, y, size, { rot = 0, alpha = 1, shadow = true } = {}) {
     if (!ch || size < 2) return;
+    if (ch === 'stairs') { ctx.save(); ctx.globalAlpha *= alpha; stairIcon(ctx, x, y, size); ctx.restore(); return; }
     if (ch === 'eggmuffin') { ctx.save(); ctx.globalAlpha *= alpha; eggMuffin(ctx, x, y, size); ctx.restore(); return; }
     if (ch === 'jasmine' || ch === 'basmati') { ctx.save(); ctx.globalAlpha *= alpha; riceBowl(ctx, x, y, size, ch === 'basmati'); ctx.restore(); return; }
     if (ch === 'raspberry' || ch === 'sugar') { ctx.save(); ctx.globalAlpha *= alpha; (ch === 'sugar' ? sugar : raspberries)(ctx, x, y, size); ctx.restore(); return; }   // foods with no emoji of their own
@@ -776,7 +777,7 @@
   // poses: sit, calf_raise (seated), stand, heel_raise (standing), squat, march, walk. (x, y) = floor under the hips.
   function mover(ctx, pose, x, y, s, t, { hl = false, dim = false, shirt = '#2E9D6E', lift = null } = {}) {
     const TH = 150, SH = 150, FT = 78, seated = pose === 'sit' || pose === 'calf_raise';
-    const rate = { calf_raise: 0.9, heel_raise: 0.7, squat: 0.5, march: 0.8, walk: 0.9 }[pose] || 0, p = t * rate;
+    const rate = { calf_raise: 0.9, heel_raise: 0.7, squat: 0.5, march: 0.8, walk: 0.9, climb: STAIR.up, descend: STAIR.down }[pose] || 0, p = t * rate;
     const wave = (q) => (lift === null ? wave0(q) : lift);
     let hip = [0, -328], lean = 0.04, feet;                       // feet: [heelX, heelY, tilt] near + far
     const heelUp = (toeX, a) => ({ heel: [toeX - Math.cos(a) * FT, -10 - Math.sin(a) * FT], toe: [toeX, -10] });
@@ -791,10 +792,21 @@
         return { heel: [fx - 25, -10 - l], toe: [fx + 53, -10 - l * 0.6] };
       });
       hip = [0, -314 - Math.abs(Math.sin(p * Math.PI * 2)) * 8]; lean = pose === 'walk' ? 0.1 : 0.03;
+    } else if (pose === 'climb' || pose === 'descend') {   // y = 0 is the lower of the two steps in use; stairView scrolls the steps to match
+      const { R, H } = STAIR, a = STAIR.a[pose], up = pose === 'climb', e2 = ease.inOutQuad || ((k) => k);
+      feet = [0, 0.5].map((o) => {
+        const q = ((p + o) % 1 + 1) % 1, st = q < 0.5, k = st ? q * 2 : (q - 0.5) * 2;
+        const x0 = a - R, yF = up ? -H : 0, yB = up ? 0 : -H;
+        const fx = st ? lerp(a, x0, k) : lerp(x0, a, e2(k)), fy = st ? lerp(yF, yB, k) : lerp(yB, yF, up ? Math.min(1, k * 1.5) : Math.max(0, k * 1.8 - 0.8)) - Math.sin(k * Math.PI) * 34;
+        const tilt = st ? 0 : Math.sin(k * Math.PI) * 14;
+        return { heel: [fx, fy - 10 - tilt], toe: [fx + FT, fy - 10] };
+      });
+      hip = [0, (up ? -322 : -330) - Math.abs(Math.sin(p * Math.PI * 2)) * 7]; lean = up ? 0.13 : 0.01;
     } else feet = [heelUp(58, 0), heelUp(48, 0)];
     const skin = '#D9A07C', pants = '#4B6FD6', pants2 = '#3A56AB';
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s); if (dim) ctx.globalAlpha *= 0.55;
-    ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(seated ? 60 : 10, 2, seated ? 210 : 120, 16, 0, 0, Math.PI * 2); ctx.fill();
+    const onStairs = pose === 'climb' || pose === 'descend';
+    if (!onStairs) { ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(seated ? 60 : 10, 2, seated ? 210 : 120, 16, 0, 0, Math.PI * 2); ctx.fill(); }
     if (seated) {
       const w = '#B8773F';
       for (const lx of [-78, 74]) G.limb(ctx, [[lx, -130], [lx, -6]], { color: w, lw: 20, seed: 711 + lx });
@@ -814,9 +826,10 @@
         ctx.beginPath(); const a1 = at(0.32, 10), a2 = at(0.52, 26), a3 = at(0.82, 8); ctx.moveTo(...a1); ctx.quadraticCurveTo(a2[0], a2[1], a3[0], a3[1]); ctx.stroke(); ctx.restore();
       }
     };
-    const swing = pose === 'walk' || pose === 'march' ? Math.sin(p * Math.PI * 2) : 0;
+    const swing = onStairs ? Math.sin(p * Math.PI * 2) * 0.8 : pose === 'walk' || pose === 'march' ? Math.sin(p * Math.PI * 2) : 0;
     const arm = (d, near) => {
       const hand = seated ? [hip[0] + 118, hip[1] - 28] : pose === 'squat' ? [shoulder[0] + 60 + 95 * wave(p), shoulder[1] + 130 - 95 * wave(p)] : [shoulder[0] + 18 + d * 70, shoulder[1] + 150 - Math.abs(d) * 22];
+      if (onStairs && !near) { const rx = pose === 'climb' ? 104 : 62; hand[0] = rx; hand[1] = stairY(pose, rx) - STAIR.rail; }   // far hand on the rail
       const el = ik(shoulder, hand, 88, 84, 1);
       G.limb(ctx, [shoulder, el], { color: near ? shirt : G.tint(shirt, -0.25), lw: 38, seed: near ? 730 : 735 });
       G.limb(ctx, [el, hand], { color: near ? skin : G.tint(skin, -0.15), lw: 28, seed: near ? 731 : 736 });
@@ -836,7 +849,81 @@
     ctx.restore();
     return { heel: [x + feet[0].heel[0] * s, y + feet[0].heel[1] * s], toe: [x + feet[0].toe[0] * s, y - 10 * s], up: pose === 'calf_raise' || pose === 'heel_raise' ? wave(p) : 0 };
   }
-  // act: {"pose": "calf_raise", "vs": "sit", "labels": ["JUST SITTING", "CALF RAISES"], "zoom": true, "highlight": true, "label": "SOLEUS"}
+  // ---------- stairs: the steps scroll under a person who climbs or comes down ----------
+  const STAIR = { R: 122, H: 66, rail: 350, up: 0.72, down: 0.55, a: { climb: 30, descend: 38 } };   // step run, rise, rail height (person units), two-step cycles a second
+  const stairY = (pose, x) => { const k = (x - (STAIR.a[pose] - 14)) / STAIR.R; return pose === 'climb' ? -STAIR.H - k * STAIR.H : k * STAIR.H; };   // top of the steps at x
+  function stairIcon(ctx, x, y, size) {
+    const n = 4, d = size * 0.8 / n, x0 = x - size * 0.4, yb = y + size * 0.4;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(x0, yb); for (let k = 0; k < n; k++) { ctx.lineTo(x0 + k * d, yb - (k + 1) * d); ctx.lineTo(x0 + (k + 1) * d, yb - (k + 1) * d); } ctx.lineTo(x0 + n * d, yb); ctx.closePath();
+    ctx.fillStyle = '#C98A4B'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3, size * 0.04); ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore();
+  }
+  // a window onto a staircase with a person on it. dir "climb": up to the right; "descend": down to the left, on the same stairs.
+  function stairView(ctx, x, y, w, h, s, t, dir, { r = 34, at = 0.44, foot = 95, seed = 900 } = {}) {
+    const { R, H, rail } = STAIR, a = STAIR.a[dir], p = t * STAIR[dir === 'climb' ? 'up' : 'down'];
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip();
+    ctx.fillStyle = '#FFE6BF'; ctx.fillRect(x, y, w, h);
+    if (dir === 'descend') { ctx.translate(2 * x + w, 0); ctx.scale(-1, 1); }
+    ctx.translate(x + w * at, y + h - foot); ctx.scale(s, s);
+    const L = -(w * at) / s - 60, Rr = (w * (1 - at)) / s + 60, bot = foot / s + 60, X = 2 * p * R, sg = dir === 'climb' ? -1 : 1;
+    // pictures on the wall move with the stairs
+    const gap = 620, off = ((X % gap) + gap) % gap;
+    for (let k = -2; k <= 3; k++) { const wx = k * gap + 260 - off, wy = stairY(dir, wx) - 640, id = Math.round((X - off) / gap) + k; if (wx < L - 200 || wx > Rr + 200) continue;
+      ctx.fillStyle = ['#8FB8DE', '#E8A0A0', '#A8D5A2'][((id % 3) + 3) % 3]; ctx.strokeStyle = '#8A5A2B'; ctx.lineWidth = 14; ctx.beginPath(); ctx.rect(wx - 75, wy - 60, 150, 120); ctx.fill(); ctx.stroke(); }
+    const n0 = Math.floor((L + X - a + 14) / R) - 1, n1 = Math.ceil((Rr + X - a + 14) / R) + 1, left = (n) => n * R + a - 14 - X;
+    // rail behind the person
+    for (let n = n0; n <= n1; n++) { const bx = left(n) + R / 2; G.line(ctx, [[bx, stairY(dir, left(n))], [bx, stairY(dir, bx) - rail]], { color: '#D9B27C', lw: 11, seed: seed + 1 }); }
+    ctx.strokeStyle = INK; ctx.lineWidth = 34; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(L, stairY(dir, L) - rail + 8); ctx.lineTo(Rr, stairY(dir, Rr) - rail + 8); ctx.stroke();
+    ctx.strokeStyle = '#A8672F'; ctx.lineWidth = 24; ctx.stroke();
+    // steps
+    ctx.beginPath(); ctx.moveTo(left(n0), bot + 900);
+    for (let n = n0; n <= n1; n++) { const e = left(n), yy = stairY(dir, e); ctx.lineTo(e, yy); ctx.lineTo(e + R, yy); }
+    ctx.lineTo(left(n1) + R, bot + 900); ctx.closePath(); ctx.fillStyle = '#C98A4B'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke();
+    for (let n = n0; n <= n1; n++) { const e = left(n), yy = stairY(dir, e); ctx.fillStyle = '#E9B677'; ctx.fillRect(e + 3, yy + 3, R - 3, 15); }
+    mover(ctx, dir, 0, 0, 1, t, {});
+    ctx.restore();
+    ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.stroke(); ctx.restore();
+  }
+  // stairs: {"dir": "climb" | "descend", "badge": ["18%", "LOWER", "BLOOD SUGAR"], "steps": [["climb", "UP"], ["descend", "DOWN"], ["climb", "6 TIMES"], ["descend", "3 MINUTES"]]}: with "steps" the person turns and the word changes on each cue
+  function sStairs(ctx, sc, t, u) {
+    const d = sc.stairs; let y = headline(ctx, sc.headline, 395, u, { size: 100 });
+    if (sc.sub) { subline(ctx, sc.sub, y + 6, u); y += 62; }
+    const top = y + 22, h = (sc.ask ? 1190 : 1300) - top, s = Math.min(1, (h - 150) / 720);
+    let dir = d.dir || 'climb', k = -1;
+    if (d.steps) { d.steps.forEach((q, j) => { if (u >= cue(sc, j, 0.2 + j * 1.2)) k = j; }); dir = d.steps[Math.max(0, k)][0]; }
+    stairView(ctx, 40, top, W - 80, h, s, t + 0.35, dir, { at: dir === 'climb' ? 0.4 : 0.42, foot: 120 });
+    if (k >= 0) { const wd = d.steps[k][1], x = W - 265; pillTxt(ctx, wd, x, top + h - 100, { bg: GOLD, size: wd.length > 7 ? 60 : 78, fam: HEAD, weight: 400, scale: pop(u - cue(sc, k, 0.2 + k * 1.2), 0.28), seed: 905 + k }); }
+    if (d.badge) {
+      const [v, l1, l2] = d.badge, b = 1 + Math.sin(t * 5) * 0.03;
+      ctx.save(); ctx.translate(W - 205, top + h - 165); ctx.rotate(-0.08); ctx.scale(b, b);
+      G.ellipse(ctx, 0, 0, 155, 155, { fill: '#2FA45F', stroke: INK, lw: 6, seed: 910 });
+      G.text(ctx, v, 0, l2 ? -34 : -18, { size: 100, fam: HEAD, weight: 400, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+      G.text(ctx, l1, 0, 40, { size: 38, fam: BODY, weight: 800, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+      if (l2) G.text(ctx, l2, 0, 80, { size: 31, fam: BODY, weight: 800, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+      ctx.restore();
+    }
+  }
+  // timeline: [["🍽️", "0 H", "YOU EAT"], ["climb", "1 HOUR", "3 MINUTES"], ...]: what to do when, top to bottom, one row per cue ("climb" shows the person on the stairs)
+  function sTimeline(ctx, sc, t, u) {
+    const rows = sc.timeline, n = rows.length, y = headline(ctx, sc.headline, 395, u, { size: 96 }) + 30, rh = (1310 - y) / n, lx = 235;
+    const cs = rows.map((q, k) => cue(sc, k, 0.2 + k * 1.1)), mid = (k) => y + rh * (k + 0.5);
+    G.line(ctx, [[lx, mid(0)], [lx, mid(n - 1)]], { color: LOOK.dark ? '#59628C' : '#CFC8BC', lw: 16, seed: 920 });
+    let end = mid(0); for (let k = 1; k < n; k++) end += rh * clamp((u - (cs[k] - 0.45)) / 0.5);
+    if (end > mid(0) + 2) G.line(ctx, [[lx, mid(0)], [lx, end]], { color: GOLD, lw: 16, seed: 921 });
+    rows.forEach(([pic, when, what], k) => {
+      const a = k === 0 ? Math.max(pop(u - cs[k], 0.3), 0) : pop(u - cs[k], 0.3), yy = mid(k), ch = rh - 34, cx = 370, cw = W - 40 - cx;
+      G.ellipse(ctx, lx, yy, 26, 26, { fill: a > 0 ? GOLD : '#7F88AD', stroke: INK, lw: 5, seed: 922 + k }); if (a <= 0) return;
+      pillTxt(ctx, when, lx - 25, yy, { bg: GOLD, size: 54, fam: HEAD, weight: 400, padX: 22, scale: a, seed: 925 + k });
+      ctx.save(); ctx.translate(cx + cw / 2, yy); ctx.scale(a, a); ctx.translate(-cx - cw / 2, -yy);
+      card(ctx, cx, yy - ch / 2, cw, ch, { seed: 930 + k, fill: '#FFFDF7' });
+      const pw = ch - 32;
+      if (pic === 'climb' || pic === 'descend') stairView(ctx, cx + 16, yy - pw / 2, pw + 20, pw, (pw - 30) / 700, t + 0.35 + k, pic, { r: 22, at: 0.46, foot: 34, seed: 940 + k });
+      else emoji(ctx, pic, cx + 26 + pw / 2, yy, pw * 0.82);
+      const room = cw - pw - 90, sz = Math.min(66, Math.floor(66 * room / G.measure(ctx, what, 66, HEAD, 400)));
+      G.text(ctx, what, cx + pw + 60 + room / 2, yy + 3, { size: sz, fam: HEAD, weight: 400, color: INK, align: 'center', baseline: 'middle', boil: 0 });
+      ctx.restore();
+    });
+  }
+  // act: {"pose": "calf_raise", "vs: "sit", "labels": ["JUST SITTING", "CALF RAISES"], "zoom": true, "highlight": true, "label": "SOLEUS"}
   function sAct(ctx, sc, t, u) {
     const a = sc.act, tt = t + 0.5;   // frame 0 catches the move at the top, not at rest
     let y = headline(ctx, sc.headline, 395, u, { size: 100 });
@@ -984,7 +1071,7 @@
     G.text(ctx, label || 'SPIKE METER', cx, cy + 34, { size: 24, fam: BODY, weight: 800, color: '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 });
   }
 
-  const KINDS = [['curve', (c, s, t, u) => { sCurve(c, s, t, u); answer(c, s, t); }], ['bars', sBars], ['dots', sDots], ['wedge', sWedge], ['hero', sHero], ['tin', sTin], ['jar', sJar], ['act', sAct], ['guess', sGuess], ['cubes', sCubes], ['tier', sTier], ['grid', sGrid], ['fight', sFight], ['quiz', sQuiz], ['reveal', sReveal], ['plate', sPlate], ['rank', sRank],
+  const KINDS = [['curve', (c, s, t, u) => { sCurve(c, s, t, u); answer(c, s, t); }], ['bars', sBars], ['dots', sDots], ['wedge', sWedge], ['hero', sHero], ['stairs', sStairs], ['timeline', sTimeline], ['tin', sTin], ['jar', sJar], ['act', sAct], ['guess', sGuess], ['cubes', sCubes], ['tier', sTier], ['grid', sGrid], ['fight', sFight], ['quiz', sQuiz], ['reveal', sReveal], ['plate', sPlate], ['rank', sRank],
     ['steps', (c, s, t, u) => sList(c, s, t, u, true)], ['items', (c, s, t, u) => sList(c, s, t, u, false)],
     ['swap', sSwap], ['stat', sStat], ['character', sPresenter], ['presenter', sPresenter], ['emoji', sEmoji]];
 
@@ -992,7 +1079,7 @@
     if (!sc.ask) return;
     const dur = sc.t1 - sc.t0, a = pop(u - Math.min(1.2, dur * 0.4), 0.4); if (a <= 0) return;
     const txt = typeof sc.ask === 'string' ? sc.ask : sc.ask.text, ems = (sc.ask.emoji || []).concat(SPIKE ? [] : ['👇']);   // spike: a real question, no "comment below" pointer (Facebook demotes engagement bait)
-    const fs = SPIKE ? 50 : 44, tw = G.measure(ctx, txt, fs, BODY, 800), w = tw + 70 + ems.length * 68, h = SPIKE ? 108 : 96, y = ((sc.character || sc.presenter) ? 700 : SPIKE && (sc.act || sc.jar || sc.hero) ? 1256 : 1225) + Math.sin(t * 4) * 4;
+    const fs = SPIKE ? 50 : 44, tw = G.measure(ctx, txt, fs, BODY, 800), w = tw + 70 + ems.length * 68, h = SPIKE ? 108 : 96, y = ((sc.character || sc.presenter) ? 700 : SPIKE && (sc.act || sc.jar || sc.hero || sc.stairs) ? 1256 : 1225) + Math.sin(t * 4) * 4;
     ctx.save(); ctx.translate(CX, y); ctx.scale(a * Math.min(1, (W - 80) / w), a * Math.min(1, (W - 80) / w));
     G.rrect(ctx, -w / 2, -h / 2, w, h, h / 2, { fill: GOLD, stroke: INK, lw: 5, seed: 151 });
     G.text(ctx, txt, -w / 2 + 34, 3, { size: fs, fam: BODY, weight: 800, color: INK, baseline: 'middle', boil: 0 });

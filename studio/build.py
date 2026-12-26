@@ -140,6 +140,10 @@ def scene_events(sc, t0, dur):
     if "hero" in sc and sc["hero"].get("badge2"): ev.append(("ding", t0 + at(0, 1.2)))
     if "tin" in sc:
         for k in range(len(sc["tin"].get("add") or sc["tin"].get("bake") or [])): ev.append(("drop" if "add" in sc["tin"] else "pop", t0 + at(k, 0.3 + k*0.9) + 0.1))
+    if "stairs" in sc and sc["stairs"].get("steps"):
+        for k in range(len(sc["stairs"]["steps"])): ev.append(("pop", t0 + at(k, 0.2 + k*1.2)))
+    if "timeline" in sc:
+        for k in range(len(sc["timeline"])): ev.append(("pop", t0 + at(k, 0.2 + k*1.1)))
     if "wedge" in sc:
         for k in range(len(sc["wedge"]["parts"])): ev.append(("drop", t0 + at(k, 0.3 + k*0.8) + 0.15))
     if "dots" in sc:

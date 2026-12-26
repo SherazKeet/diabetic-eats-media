@@ -1,0 +1,150 @@
+{
+ "style": "spike",
+ "palette": "night",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🏠",
+  "⏱️",
+  "👟"
+ ],
+ "title": "Move After Meals: 3 minutes on the stairs",
+ "caption": "Got stairs at home? Try them after your next meal 🏠\n\nIn a 2016 study, 16 adults with type 2 diabetes walked up and down one flight of stairs for about 3 minutes, twice: 1 hour and 2 hours after eating. Over 3 hours their blood sugar averaged about 18% lower than on the day they just sat.\n\nLonger isn't always better. In a 2024 study of 31 healthy young adults, 3 minutes of stairs lowered blood sugar more than 10 minutes did, measured half an hour after the meal.\n\nBoth were small studies, so your results may differ. If you take insulin or another medicine that can cause lows, ask your care team before you add this.\n\nHow many flights do you climb on a normal day?\n\nEducational only. Responses vary, check with your care team. Check with them before new exercise if you have heart, joint or foot problems.\n\n#DiabeticEats #diabetes #type2diabetes #bloodsugar #stairs",
+ "first_comment": "Studies: Honda et al., BMJ Open Diabetes Research & Care, 2016, and a 2024 trial in the Journal of Exercise Science & Fitness. Tip: people in the 2016 study climbed at a steady pace and came down slowly. If you feel dizzy or unsteady on stairs, an easy walk on flat ground is a safer pick.",
+ "scenes": [
+  {
+   "say": "Got stairs? They cut blood sugar after a meal by about eighteen percent, in one small study.",
+   "headline": "GOT STAIRS AT HOME?",
+   "stairs": {
+    "dir": "climb",
+    "badge": [
+     "18%",
+     "LOWER",
+     "BLOOD SUGAR"
+    ]
+   }
+  },
+  {
+   "say": "Walk up one flight, then slowly down. Six times takes about three minutes.",
+   "headline": "HOW TO DO IT",
+   "cues": [
+    "walk",
+    "slowly",
+    "six",
+    "three"
+   ],
+   "stairs": {
+    "steps": [
+     [
+      "climb",
+      "UP"
+     ],
+     [
+      "descend",
+      "DOWN"
+     ],
+     [
+      "climb",
+      "6 TIMES"
+     ],
+     [
+      "descend",
+      "3 MINUTES"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Do it one hour after you eat, and again at two hours.",
+   "headline": "WHEN TO CLIMB",
+   "cues": [
+    "do",
+    "one",
+    "two"
+   ],
+   "timeline": [
+    [
+     "🥗",
+     "0 H",
+     "YOU EAT"
+    ],
+    [
+     "climb",
+     "1 H",
+     "3 MINUTES"
+    ],
+    [
+     "climb",
+     "2 H",
+     "3 MINUTES"
+    ]
+   ]
+  },
+  {
+   "say": "In sixteen adults with type two diabetes, blood sugar averaged eighteen percent lower.",
+   "headline": "AVERAGE BLOOD SUGAR, 3 HOURS",
+   "cues": [
+    "adults",
+    "eighteen"
+   ],
+   "bars": [
+    [
+     "🪑",
+     "JUST SITTING",
+     100,
+     "",
+     "bad",
+     ""
+    ],
+    [
+     "stairs",
+     "WITH STAIRS",
+     82,
+     "",
+     "good",
+     "-18%"
+    ]
+   ]
+  },
+  {
+   "say": "In healthy young adults, three minutes did more than ten.",
+   "headline": "3 MINUTES BEAT 10",
+   "sub": "mg/dL lower than just sitting",
+   "cues": [
+    "three",
+    "ten"
+   ],
+   "bars": [
+    [
+     "stairs",
+     "3 MINUTES",
+     18,
+     "",
+     "good"
+    ],
+    [
+     "stairs",
+     "10 MINUTES",
+     10,
+     "",
+     "warn"
+    ]
+   ]
+  },
+  {
+   "say": "Hold the rail on the way down. How many flights do you climb a day?",
+   "headline": "HOLD THE RAIL",
+   "stairs": {
+    "dir": "descend"
+   },
+   "ask": {
+    "text": "HOW MANY FLIGHTS A DAY?",
+    "emoji": [
+     "🏠",
+     "🏢"
+    ]
+   }
+  }
+ ]
+}
