@@ -29,7 +29,7 @@ December's 33–36 s cartoon showdowns got a median of 209 views, 2–3 s averag
 ## Ready videos (use as they are, don't render another)
 | Date | Style | Video | Script (has `title`, `caption`, `first_comment`) |
 |---|---|---|---|
-| 2026-12-27 | Move After Meals: 3 minutes on the stairs | `reels/samples/move-stairs-v3.mp4` | `scripts/samples/move-stairs-v3.json` |
+| 2026-12-28 | Spike Check: watermelon vs a donut | `reels/samples/spike-check-watermelon-donut-v3.mp4` | `scripts/samples/spike-check-watermelon-donut-v3.json` |
 
 On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists".
 
@@ -49,7 +49,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 1. White bread vs table sugar: GI 75 vs 65 (sucrose is half fructose). **Used Dec 22, 2026.** Pattern to copy: `scripts/samples/spike-check-bread-vs-sugar-v3.json`, `reels/samples/spike-check-bread-vs-sugar-v3.mp4`.
 2. Jasmine vs basmati rice: GI 91 vs 59 when the same 75 healthy men ate both (Tan 2015, Br J Nutr 113:1228); amylose 11–18% vs 20–25%; 1/3 cup cooked = 15 g carbs either way (CDC). **Used Dec 25, 2026.** Pattern to copy: `scripts/samples/spike-check-jasmine-basmati-v3.json`.
 3. Whole wheat vs white bread: nearly the same GI (about 74 vs 75). The surprise is the hook.
-4. Watermelon vs strawberries: high GI but few carbs per cup vs low GI (glycemic index vs glycemic load).
+4. Watermelon vs a donut (changed from strawberries, which have no fresh-fruit value in Atkinson 2008): older tables give both GI 76 (Atkinson 2008; LPI Oregon State); the 2021 tables put watermelon at 50, the average of 4 varieties tested in Malaysia (glycemicindex.com). USDA: 1 cup diced (152 g) 11.5 g carbs, 1 wedge (286 g) 21.6 g, 91% water; 1 medium glazed donut 26.6 g. **Reserved for Dec 28, 2026, video ready** (see "Ready videos").
 5. Brown vs white rice: about 68 vs 73. Smaller gap than people think, so portion matters.
 6. Mango vs pineapple, per cup.
 7. Freshly cooked vs cooled and reheated rice (resistant starch). Find the study before using it.
@@ -67,7 +67,7 @@ Compute carbs and fiber per serving from USDA for each ingredient and give the s
 ### Move After Meals (one movement plus one study number)
 1. Seated calf raises ("soleus pushup"): up to 52% less glucose rise during a 3-hour glucose drink test in a small lab study (Hamilton 2022, iScience, PMC9404652; people were coached and kept going for all 3 hours). **Used Dec 21, 2026** (18 s version). Newest version: `scripts/samples/move-calf-raises-v3.json`, `reels/samples/move-calf-raises-v3.mp4`.
 2. Squat, calf-raise and knee-raise breaks, 3 minutes every 30 minutes of sitting: glucose iAUC after meals 14.7 vs 24.2 mmol·h/L, about 39% lower; 3-minute light walks 14.8 (Dempsey 2016, Diabetes Care, PubMed 27208318; 24 adults with type 2 diabetes, one lab day each, insulin users excluded). **Used Dec 24, 2026.** Pattern to copy: `scripts/samples/move-squat-breaks-v3.json`.
-3. Climbing stairs after a meal: 6 rounds up and down one 21-step flight, about 3 minutes, at 1 hour and 2 hours after eating; glucose AUC over 3 hours 428 vs 521 mmol/L×min, 18% lower (Honda 2016, BMJ Open Diabetes Res Care, PMC4964213; 16 adults with type 2 diabetes, small study). Extra fact: in 31 healthy young adults 3 minutes lowered glucose by 18.4 mg/dL at 30 min, 10 minutes by 10.0 (p = 0.020 between them; Moore 2024, PMC10987319). **Reserved for Dec 27, 2026, video ready** (see "Ready videos").
+3. Climbing stairs after a meal: 6 rounds up and down one 21-step flight, about 3 minutes, at 1 hour and 2 hours after eating; glucose AUC over 3 hours 428 vs 521 mmol/L×min, 18% lower (Honda 2016, BMJ Open Diabetes Res Care, PMC4964213; 16 adults with type 2 diabetes, small study). Extra fact: in 31 healthy young adults 3 minutes lowered glucose by 18.4 mg/dL at 30 min, 10 minutes by 10.0 (p = 0.020 between them; Moore 2024, PMC10987319). **Used Dec 27, 2026.** Pattern to copy: `scripts/samples/move-stairs-v3.json`.
 4. Standing vs sitting after meals: small effect; walking breaks did more (Buffey 2022 review of 7 trials, PMC9325803).
 5. Short walking breaks during a long sit (2 min every 20 min, same review). Not "walk after dinner", which was posted Nov 25.
 6. Light housework after dinner (find a study first or skip).
@@ -83,10 +83,10 @@ Never say a movement "lowers blood sugar" without the study's size and setting (
    - **Scene kinds:**
      - `curve` (hook): `{"left": ["🍞", "WHITE BREAD", 0.9], "right": ["sugar", "TABLE SUGAR", 0.78], "vs": "food", "score": false, "draw": 2.6, "answer": "THE BREAD!"}`. `answer` stamps on the first cue. Leave out `vs` when the second line really is the better choice.
      - `bars`: 2 or 3 of `[emoji, "LABEL", value, unit, "good" | "warn" | "bad", text]` (last three optional). Drawn to scale from zero.
-     - `dots`: `{"cols": [["🥣", "ONE JAR", 20, 14]], "names": ["CARBS", "FIBER"]}`: one dot per gram, 14 of the 20 turn green on the last cue. With two cols it compares what two foods are made of.
+     - `dots`: `{"cols": [["🥣", "ONE JAR", 20, 14]], "names": ["CARBS", "FIBER"]}`: one dot per gram, 14 of the 20 turn green on the last cue. With two cols it compares what two foods are made of; add `"same": true` to compare plain amounts (11 g vs 27 g) with one dot size, `names` as `[right, left]`.
      - `jar`: `{"layers": [["1 OZ", "chia seeds", "#C9B8A3", 0.24, "seeds"], ...]}` fills on each cue. For the finished dish: `"mix": true`, `"top"` (`"raspberry"` or an emoji), `"badge": ["14G", "FIBER"]`, `"badge2": ["0G", "ADDED", "SUGAR"]`. For puddings, oats, yogurt, smoothies. Other dishes: `plate` with its items and badges.
      - `tin`: `{"add": [["1 CUP", "spinach", "green"], ["1/2 CUP", "bell pepper", "red"], ["1/2 CUP", "cheddar", "cheese"], ["6", "beaten eggs", "egg"]]}`: a 6-cup muffin tin that fills on each cue (these four kinds). `{"bake": [["350°F", "oven"], ["20-25", "minutes"], ["160°F", "in the middle"]]}`: the same tin turns golden, one fact per cue.
-     - `hero`: `{"item": "eggmuffin", "n": 2, "badge": ["3G", "CARBS"], "badge2": ["18G", "PROTEIN"]}`: 1 to 3 of the finished food on a plate, any emoji or drawn food. Keep `n` equal to the serving the badges are for. Works as the hook and, without badges, with an `ask`.
+     - `hero`: `{"item": "eggmuffin", "n": 2, "badge": ["3G", "CARBS"], "badge2": ["18G", "PROTEIN"]}`: 1 to 3 of the finished food on a plate, any emoji or drawn food. `"items": ["🍉", "🥜"]` puts different foods on it. Keep `n` equal to the serving the badges are for. Works as the hook and, without badges, with an `ask`.
      - `act`: `{"pose": "calf_raise", "vs": "sit", "labels": [..]}` side by side, or one person: `"zoom": true` (lower leg), `"follow": true` with cues `[lift, lower, repeat]`, `"highlight": true` + `"label": "SOLEUS"`, or `"poses": [["squat", "HALF SQUATS"], ...]` to switch moves, one per cue. Poses: `sit`, `calf_raise`, `stand`, `heel_raise`, `squat`, `march`, `walk`.
      - `stairs`: a person on a moving staircase with a rail. `{"dir": "climb" | "descend", "badge": ["18%", "LOWER", "BLOOD SUGAR"]}`, or `"steps": [["climb", "UP"], ["descend", "DOWN"], ...]` to turn around and change the word on each cue.
      - `timeline`: `[["🥗", "0 H", "YOU EAT"], ["climb", "1 H", "3 MINUTES"], ...]`: when to do what, one row per cue (3 rows fit best). `"climb"` shows the person on the stairs; any emoji works too.

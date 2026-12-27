@@ -531,6 +531,18 @@
     y += 20;
     if (cols.length === 2) {
       // [emoji, label, n, part]: `part` of the n dots are names[1], the rest names[0]. Drawn in pairs, colored on each side's cue.
+      // "same": true: plain amounts to compare (11 g vs 27 g): one dot size for both, five in a row, each side in one color
+      if (d.same) {
+        const per = 5, big = Math.ceil(Math.max(cols[0][2], cols[1][2]) / per), gap = Math.min(76, (1130 - y - 175) / big), r = gap * 0.42, h = big * gap + 175;
+        cols.forEach(([e, lab, tot], k) => {
+          const x = CX + (k ? 1 : -1) * 240, st = cue(sc, k, 0.4 + k * 1.2), col = k ? c0 : c1;
+          card(ctx, x - 215, y, 430, h, { seed: 640 + k, fill: '#FFFDF7' });
+          emoji(ctx, e, x - 128, y + 78, 118); G.text(ctx, lab, x + 58, y + 82, { size: 50, fam: BODY, weight: 800, color: INK, align: 'center', baseline: 'middle', boil: 0 });
+          for (let q = 0; q < tot; q++) { const a = pop(u - st - q * 0.03, 0.22); if (a > 0) G.ellipse(ctx, x + ((q % per) - 2) * gap, y + 155 + (Math.floor(q / per) + 0.5) * gap, r * a, r * a, { fill: col, stroke: INK, lw: 4, seed: 650 + q }); }
+          pillTxt(ctx, names[1 - k], x, y + h + 62, { bg: col, fg: '#FFFFFF', size: 50, scale: pop(u - st, 0.35), seed: 665 + k });
+        });
+        return;
+      }
       cols.forEach(([e, lab, tot, part], k) => {
         const rows = Math.ceil(tot / 2), gap = Math.min(96, (1140 - y - 170) / rows), r = gap * 0.4, x = CX + (k ? 1 : -1) * 240, turn = cue(sc, k, 0.4 + k * 1.2);
         card(ctx, x - 215, y, 430, rows * gap + 170, { seed: 640 + k, fill: '#FFFDF7' });
@@ -612,7 +624,7 @@
   }
   // hero: {"item": "eggmuffin" | emoji, "n": 1-3, "badge": ["3G", "CARBS"], "badge2": ["18G", "PROTEIN"]}: the finished dish, big, on a plate
   function sHero(ctx, sc, t, u) {
-    const h = sc.hero, n = Math.min(3, h.n || 1), y = headline(ctx, sc.headline, 395, u, { size: 104 }), tt = t - sc.t0;
+    const h = sc.hero, n = Math.min(3, h.n || (h.items || []).length || 1), y = headline(ctx, sc.headline, 395, u, { size: 104 }), tt = t - sc.t0;
     if (sc.sub) subline(ctx, sc.sub, y + 6, u);
     const cy = sc.ask ? 1010 : h.badge ? 925 : 980, sz = n === 1 ? 480 : 350, spots = n === 1 ? [[0, -110]] : n === 2 ? [[-150, -80], [150, -80]] : [[0, -270], [-168, -70], [168, -70]];
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.beginPath(); ctx.ellipse(CX + 12, cy + 82, 400, 62, 0, 0, Math.PI * 2); ctx.fill();
@@ -620,7 +632,7 @@
     ctx.strokeStyle = '#D9D2C7'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(CX, cy + 50, 300, 46, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     spots.forEach(([dx, dy], k) => {
       const a = k === 0 && n === 3 && sc.i === 0 ? ease.outBounce(clamp((tt - 0.5) / 0.5)) : 1; if (a <= 0) return;   // the hook's top one drops in
-      emoji(ctx, h.item, CX + dx, cy + dy - (1 - a) * 500 + Math.sin(t * 2.2 + k * 1.7) * 4, sz);
+      emoji(ctx, (h.items || [])[k] || h.item, CX + dx, cy + dy - (1 - a) * 500 + Math.sin(t * 2.2 + k * 1.7) * 4, sz);
     });
     [[h.badge, CX - 170, cy + 290, -0.07, '#2FA45F', -1], [h.badge2, CX + 170, cy + 290, 0.07, '#2E6FB8', 0]].forEach(([b, x, yy, rot, col, ci], k) => {
       if (!b) return;

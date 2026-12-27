@@ -36,8 +36,9 @@
 | 2026-12-22 | Spike Check: white bread vs table sugar (v3 video; GI 75 vs 65, specialty grain bread 53, Atkinson 2008 PMC2584181; 1 slice ~14 g carbs vs 1 tsp sugar ~4 g) | spike check | by hand | rendered, for Sheraz to post by hand | 174 | 1 | 5 |
 | 2026-12-23 | 2-Minute Recipe: chia pudding (v3 video; 1 oz chia 11.9 g carbs / 9.75 g fiber, USDA FDC 170554; with 1/2 cup raspberries ~20 g carbs, ~14 g fiber) | recipe | by hand | rendered, for Sheraz to post by hand | 199 | 0 | 2 |
 | 2026-12-24 | Move After Meals: 3-minute squat, calf-raise and knee-raise breaks every 30 min of sitting (v3 video; Dempsey 2016 Diabetes Care, PubMed 27208318: glucose iAUC 14.7 vs 24.2, ~39% lower, 24 adults w/ T2D) | move | by hand | rendered, for Sheraz to post by hand | 225 | 1 | 4 |
-| 2026-12-25 | Spike Check: jasmine vs basmati rice (v3 video; GI 91 vs 59, same 75 healthy men, Tan 2015 Br J Nutr 113:1228; 1/3 cup cooked = 15 g carbs either way, CDC) | spike check | by hand | rendered, for Sheraz to post by hand | 241 | 0 | 5 |
+| 2026-12-25 | Spike Check: jasmine vs basmati rice (v3 video; GI 91 vs 59, same 75 healthy men, Tan 2015 Br J Nutr 113:1228; 1/3 cup cooked = 15 g carbs either way, CDC) | spike check | by hand | rendered, for Sheraz to post by hand | 248 | 0 | 5 |
 | 2026-12-26 | 2-Minute Recipe: veggie egg muffins (v3 video; 6 eggs, 1 cup spinach, 1/2 cup red pepper, 1/2 cup cheddar, makes 6; USDA: 2 muffins ~3 g carbs, ~18 g protein vs 56 g carbs in a medium plain bagel; 350°F, 20 to 25 min, 160°F inside) | recipe | by hand | rendered, for Sheraz to post by hand | | | |
+| 2026-12-27 | Move After Meals: 3 minutes on the stairs (v3 video; Honda 2016 BMJ Open Diabetes Res Care PMC4964213: 16 adults w/ T2D, about 3 min up and down one flight at 1 h and 2 h after eating, glucose AUC over 3 h 18% lower; Moore 2024 PMC10987319: 3 min beat 10 min in 31 healthy young adults) | move | by hand | rendered, for Sheraz to post by hand | | | |
 
 Metrics as of 2026-12-20 16:40 PKT (Metricool, last 60 days of reels).
-Dec 14 to 25: read again 2026-12-26 14:40 PKT (Dec 25 was under a day old).
+Dec 14 to 25: read again 2026-12-27 14:40 PKT. The Dec 26 egg muffins reel did not show on the page yet at that time.

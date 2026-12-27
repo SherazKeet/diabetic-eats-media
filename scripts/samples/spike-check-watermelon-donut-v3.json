@@ -1,0 +1,180 @@
+{
+ "style": "spike",
+ "palette": "mint",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🍉",
+  "🍩",
+  "💧"
+ ],
+ "title": "Spike Check: watermelon vs a donut",
+ "caption": "Watermelon or a donut: which spikes blood sugar more? 🍉\n\nThe donut, for a normal portion. Watermelon got its bad name from an old glycemic index score of 76, the same as a donut. The 2021 international tables put it at about 50, which is low. Those newer tests used watermelons from Malaysia, so yours may differ a little.\n\nPortions matter more. 1 cup of diced watermelon has about 11 g of carbs. A medium glazed donut has about 27 g. But 2 big wedges (1/16 of a melon each) have about 43 g.\n\nWhich fruit do you eat most in a normal week?\n\nEducational only. Responses vary, check with your care team.\n\n#DiabeticEats #diabetes #type2diabetes #bloodsugar #watermelon",
+ "first_comment": "Carbs are from USDA data. Tip: whole fruit fills you up more than juice. It takes several cups of melon to make a big glass of watermelon juice, and the carbs add up just as fast.",
+ "scenes": [
+  {
+   "say": "Watermelon or a donut: which spikes more? The donut.",
+   "headline": "WATERMELON OR A DONUT?",
+   "sub": "1 cup vs 1 glazed donut",
+   "cues": [
+    "donut."
+   ],
+   "curve": {
+    "left": [
+     "🍩",
+     "DONUT",
+     0.9
+    ],
+    "right": [
+     "🍉",
+     "WATERMELON",
+     0.45
+    ],
+    "score": false,
+    "draw": 2.6,
+    "answer": "THE DONUT!"
+   }
+  },
+  {
+   "say": "But old charts scored both at seventy six. Newer tests put watermelon near fifty, and that's low.",
+   "headline": "THE OLD SCORE WAS HIGH",
+   "sub": "Glycemic index: 55 or less is low",
+   "cues": [
+    "old",
+    "both",
+    "fifty"
+   ],
+   "bars": [
+    [
+     "🍩",
+     "DONUT",
+     76,
+     "",
+     "bad"
+    ],
+    [
+     "🍉",
+     "OLD SCORE",
+     76,
+     "",
+     "warn"
+    ],
+    [
+     "🍉",
+     "NEW TESTS",
+     50,
+     "",
+     "good"
+    ]
+   ]
+  },
+  {
+   "say": "It's about ninety one percent water, so each bite is light on carbs.",
+   "headline": "INSIDE A WATERMELON",
+   "cues": [
+    "ninety",
+    "carbs"
+   ],
+   "jar": {
+    "layers": [
+     [
+      "91%",
+      "water",
+      "#8CCBEF",
+      0.91
+     ],
+     [
+      "8%",
+      "carbs",
+      "#E8606B",
+      0.08
+     ]
+    ]
+   }
+  },
+  {
+   "say": "One cup has about eleven grams of carbs. The donut has about twenty seven.",
+   "headline": "CARBS, GRAM BY GRAM",
+   "cues": [
+    "cup",
+    "donut"
+   ],
+   "dots": {
+    "cols": [
+     [
+      "🍉",
+      "1 CUP",
+      11,
+      11
+     ],
+     [
+      "🍩",
+      "1 DONUT",
+      27,
+      0
+     ]
+    ],
+    "names": [
+     "27G CARBS",
+     "11G CARBS"
+    ],
+    "colors": [
+     "#E8604C",
+     "#4CAF61"
+    ],
+    "same": true
+   }
+  },
+  {
+   "say": "But one big wedge has twenty two grams, and two wedges have more than the donut.",
+   "headline": "WATCH THE WEDGES",
+   "sub": "Grams of carbs",
+   "cues": [
+    "one",
+    "wedges",
+    "donut"
+   ],
+   "bars": [
+    [
+     "🍉",
+     "1 WEDGE",
+     22,
+     "G",
+     "warn"
+    ],
+    [
+     "🍉",
+     "2 WEDGES",
+     43,
+     "G",
+     "bad"
+    ],
+    [
+     "🍩",
+     "1 DONUT",
+     27,
+     "G",
+     "bad"
+    ]
+   ]
+  },
+  {
+   "say": "So measure a cup, and add a few nuts. What fruit do you eat most?",
+   "headline": "1 CUP, PLUS A FEW NUTS",
+   "hero": {
+    "items": [
+     "🍉",
+     "🥜"
+    ]
+   },
+   "ask": {
+    "text": "WHAT'S YOUR TOP FRUIT?",
+    "emoji": [
+     "🍎",
+     "🍌"
+    ]
+   }
+  }
+ ]
+}
