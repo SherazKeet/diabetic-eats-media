@@ -31,12 +31,11 @@ December's 33–36 s cartoon showdowns got a median of 209 views, 2–3 s averag
 ## Ready videos (use as they are, don't render another)
 | Date | Style | Video | Script (has `title`, `caption`, `first_comment`) |
 |---|---|---|---|
-| 2026-12-28 | Move After Meals: 3 minutes on the stairs | `reels/samples/move-stairs-v3.mp4` | `scripts/samples/move-stairs-v3.json` |
 | 2026-12-29 | Spike Check: watermelon vs a donut | `reels/samples/spike-check-watermelon-donut-v3.mp4` | `scripts/samples/spike-check-watermelon-donut-v3.json` |
 
 **Go by the Date column.** Use only the row whose date is today, and use it even if the day-of-month pattern gives another style. These dates were changed on Dec 27, so a copy of a video elsewhere may have an older date in its file name: ignore that date.
 
-On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists". (Sheraz got early copies of the stairs and watermelon videos on Dec 26 and 27. They still go out on the dates above.)
+On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists". (Sheraz got an early copy of the watermelon video on Dec 27. It still goes out on the date above.)
 
 ## Topic lists (use the next unused topic of the day's style)
 Before using a topic, check `posted.md` and the page's last 60 days of captions (Metricool `getAnalyticsDataByMetrics`, metrics `FBRE02`, `FBRE05`) so nothing repeats. Mark used topics in `posted.md`. **Verify every number with a source before rendering** (GI: Atkinson 2008 international tables, PMC2584181, or LPI Oregon State; carbs/fiber: USDA FoodData Central; movement: the study itself). If a number can't be sourced, swap in another topic and say so in the summary. When a list runs out, add new topics that pass the same checks.
@@ -72,7 +71,7 @@ Compute carbs and fiber per serving from USDA for each ingredient and give the s
 ### Move After Meals (one movement plus one study number)
 1. Seated calf raises ("soleus pushup"): up to 52% less glucose rise during a 3-hour glucose drink test in a small lab study (Hamilton 2022, iScience, PMC9404652; people were coached and kept going for all 3 hours). **Used Dec 21, 2026** (18 s version). Newest version: `scripts/samples/move-calf-raises-v3.json`, `reels/samples/move-calf-raises-v3.mp4`.
 2. Squat, calf-raise and knee-raise breaks, 3 minutes every 30 minutes of sitting: glucose iAUC after meals 14.7 vs 24.2 mmol·h/L, about 39% lower; 3-minute light walks 14.8 (Dempsey 2016, Diabetes Care, PubMed 27208318; 24 adults with type 2 diabetes, one lab day each, insulin users excluded). **Used Dec 24, 2026.** Pattern to copy: `scripts/samples/move-squat-breaks-v3.json`.
-3. Climbing stairs after a meal: 6 rounds up and down one 21-step flight, about 3 minutes, at 1 hour and 2 hours after eating; glucose AUC over 3 hours 428 vs 521 mmol/L×min, 18% lower (Honda 2016, BMJ Open Diabetes Res Care, PMC4964213; 16 adults with type 2 diabetes, small study). Extra fact: in 31 healthy young adults 3 minutes lowered glucose by 18.4 mg/dL at 30 min, 10 minutes by 10.0 (p = 0.020 between them; Moore 2024, PMC10987319). **Reserved for Dec 28, 2026, video ready** (see "Ready videos").
+3. Climbing stairs after a meal: 6 rounds up and down one 21-step flight, about 3 minutes, at 1 hour and 2 hours after eating; glucose AUC over 3 hours 428 vs 521 mmol/L×min, 18% lower (Honda 2016, BMJ Open Diabetes Res Care, PMC4964213; 16 adults with type 2 diabetes, small study). Extra fact: in 31 healthy young adults 3 minutes lowered glucose by 18.4 mg/dL at 30 min, 10 minutes by 10.0 (p = 0.020 between them; Moore 2024, PMC10987319). **Used Dec 28, 2026.** Pattern to copy: `scripts/samples/move-stairs-v3.json`.
 4. Standing vs sitting after meals: small effect; walking breaks did more (Buffey 2022 review of 7 trials, PMC9325803).
 5. Short walking breaks during a long sit (2 min every 20 min, same review). Not "walk after dinner", which was posted Nov 25.
 6. Light housework after dinner (find a study first or skip).
