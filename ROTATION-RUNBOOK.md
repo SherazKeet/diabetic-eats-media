@@ -11,11 +11,11 @@ Facebook page **Diabetic Eats**, Metricool brand/blogId **`8110748`**, timezone 
 
 | Day of month | Style | Script key |
 |---|---|---|
-| 1, 4, 7, 10, 13, 16, 19 (Dec: 22, 25, 29) | Spike Check | `"style": "spike"`, `curve` hook, then `bars` / `dots` |
-| 2, 5, 8, 11, 14, 17, 20 (Dec: 23, 27, 30) | 2-Minute Recipe | `"style": "spike"`, `pan`, `jar`, `hero` or `plate` hook showing the finished dish, then `jar` / `tin` / `steps`, `dots` / `bars` |
-| 3, 6, 9, 12, 15, 18 (Dec: 24, 28, 31) | Move After Meals | `"style": "spike"`, `act` or `stairs` hook (a person doing the move), then `act` zoom, `timeline`, `curve`, `bars` |
+| 1, 4, 7, 10, 13, 16, 19 (Dec: 22, 25, 30) | Spike Check | `"style": "spike"`, `curve` hook, then `bars` / `dots` |
+| 2, 5, 8, 11, 14, 17, 20 (Dec: 23, 27, 31) | 2-Minute Recipe | `"style": "spike"`, `pan`, `jar`, `hero` or `plate` hook showing the finished dish, then `jar` / `tin` / `steps`, `dots` / `bars` |
+| 3, 6, 9, 12, 15, 18 (Dec: 24, 29) | Move After Meals | `"style": "spike"`, `act` or `stairs` hook (a person doing the move), then `act` zoom, `timeline`, `curve`, `bars` |
 
-**Dec 27 to 31, 2026 run one day later than the usual pattern**, because no reel went up on Dec 26: Dec 27 Recipe, Dec 28 Move, Dec 29 Spike Check, Dec 30 Recipe, Dec 31 Move. Use these days, not `(day - 1) % 3`. The usual pattern starts again on Jan 1 (Spike Check).
+**Dec 27 to 31, 2026 don't follow the usual pattern**, because no reel went up on Dec 26 or Dec 28: Dec 27 Recipe, Dec 29 Move, Dec 30 Spike Check, Dec 31 Recipe. Use these days, not `(day - 1) % 3`. The usual pattern starts again on Jan 1 (Spike Check).
 
 So each month has 7 Spike Checks, 7 Recipes and 6 Moves.
 
@@ -31,11 +31,12 @@ December's 33–36 s cartoon showdowns got a median of 209 views, 2–3 s averag
 ## Ready videos (use as they are, don't render another)
 | Date | Style | Video | Script (has `title`, `caption`, `first_comment`) |
 |---|---|---|---|
-| 2026-12-30 | 2-Minute Recipe: cauliflower fried rice | `reels/samples/recipe-cauliflower-fried-rice-v3.mp4` | `scripts/samples/recipe-cauliflower-fried-rice-v3.json` |
+| 2026-12-30 | Spike Check: watermelon vs a donut | `reels/samples/spike-check-watermelon-donut-v3.mp4` | `scripts/samples/spike-check-watermelon-donut-v3.json` |
+| 2026-12-31 | 2-Minute Recipe: cauliflower fried rice | `reels/samples/recipe-cauliflower-fried-rice-v3.mp4` | `scripts/samples/recipe-cauliflower-fried-rice-v3.json` |
 
-**Go by the Date column.** Use only the row whose date is today, and use it even if the day-of-month pattern gives another style. These dates were changed on Dec 27, so a copy of a video elsewhere may have an older date in its file name: ignore that date.
+**Go by the Date column.** Use only the row whose date is today, and use it even if the day-of-month pattern gives another style. These dates were last changed on Dec 29, so a copy of a video elsewhere may have an older date in its file name: ignore that date.
 
-On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists".
+On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists". (Sheraz got early copies of both videos by Dec 29. Neither had gone up by then, so they still go out on the dates above.)
 
 ## Topic lists (use the next unused topic of the day's style)
 Before using a topic, check `posted.md` and the page's last 60 days of captions (Metricool `getAnalyticsDataByMetrics`, metrics `FBRE02`, `FBRE05`) so nothing repeats. Mark used topics in `posted.md`. **Verify every number with a source before rendering** (GI: Atkinson 2008 international tables, PMC2584181, or LPI Oregon State; carbs/fiber: USDA FoodData Central; movement: the study itself). If a number can't be sourced, swap in another topic and say so in the summary. When a list runs out, add new topics that pass the same checks.
@@ -53,7 +54,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 1. White bread vs table sugar: GI 75 vs 65 (sucrose is half fructose). **Used Dec 22, 2026.** Pattern to copy: `scripts/samples/spike-check-bread-vs-sugar-v3.json`, `reels/samples/spike-check-bread-vs-sugar-v3.mp4`.
 2. Jasmine vs basmati rice: GI 91 vs 59 when the same 75 healthy men ate both (Tan 2015, Br J Nutr 113:1228); amylose 11–18% vs 20–25%; 1/3 cup cooked = 15 g carbs either way (CDC). **Used Dec 25, 2026.** Pattern to copy: `scripts/samples/spike-check-jasmine-basmati-v3.json`.
 3. Whole wheat vs white bread: nearly the same GI (about 74 vs 75). The surprise is the hook.
-4. Watermelon vs a donut (changed from strawberries, which have no fresh-fruit value in Atkinson 2008): older tables give both GI 76 (Atkinson 2008; LPI Oregon State); the 2021 tables put watermelon at 50, the average of 4 varieties tested in Malaysia (glycemicindex.com). USDA: 1 cup diced (152 g) 11.5 g carbs, 1 wedge (286 g) 21.6 g, 91% water; 1 medium glazed donut 26.6 g. **Used Dec 29, 2026.** Pattern to copy: `scripts/samples/spike-check-watermelon-donut-v3.json`.
+4. Watermelon vs a donut (changed from strawberries, which have no fresh-fruit value in Atkinson 2008): older tables give both GI 76 (Atkinson 2008; LPI Oregon State); the 2021 tables put watermelon at 50, the average of 4 varieties tested in Malaysia (glycemicindex.com). USDA: 1 cup diced (152 g) 11.5 g carbs, 1 wedge (286 g) 21.6 g, 91% water; 1 medium glazed donut 26.6 g. **Reserved for Dec 30, 2026, video ready** (see "Ready videos").
 5. Brown vs white rice: about 68 vs 73. Smaller gap than people think, so portion matters.
 6. Mango vs pineapple, per cup.
 7. Freshly cooked vs cooled and reheated rice (resistant starch). Find the study before using it.
@@ -61,7 +62,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 ### 2-Minute Recipe (3–4 steps, carbs and fiber per serving)
 1. Chia pudding: 1 oz chia (11.9 g carbs, 9.75 g fiber, USDA FDC 170554), 3/4 cup unsweetened almond milk (~1 g, varies by brand), vanilla, ½ cup raspberries (~7.5 g carbs, 4 g fiber). About 20 g carbs, 14 g fiber. **Used Dec 23, 2026.** Pattern to copy: `scripts/samples/recipe-chia-pudding-v3.json`, `reels/samples/recipe-chia-pudding-v3.mp4`.
 2. Veggie egg muffins: 6 large eggs, 1 cup raw spinach, 1/2 cup chopped red pepper, 1/2 cup shredded cheddar, makes 6 (USDA: whole tin 9.2 g carbs, 2.2 g fiber, 52.9 g protein). 2 muffins: about 3 g carbs, under 1 g fiber, 18 g protein; a medium plain bagel has 56 g carbs. 350°F, 20 to 25 min, to 160°F inside. **Used Dec 27, 2026.** Pattern to copy: `scripts/samples/recipe-egg-muffins-v3.json`.
-3. Cauliflower fried rice, one big bowl: 2 cups raw riced cauliflower (214 g: 10.6 g carbs, 4.3 g fiber, 4.1 g protein), 1/2 cup frozen peas and carrots (8.1 / 2.5 / 2.5), 2 large eggs (1 / 0 / 12.4), 1 tbsp low-sodium soy sauce (0.9 / 0.1 / 1.5), 1 tsp oil. Total about 21 g carbs, 7 g fiber, 20 g protein. 1 cup cooked white rice: 44.5 g carbs (USDA for all). **Reserved for Dec 30, 2026, video ready** (see "Ready videos").
+3. Cauliflower fried rice, one big bowl: 2 cups raw riced cauliflower (214 g: 10.6 g carbs, 4.3 g fiber, 4.1 g protein), 1/2 cup frozen peas and carrots (8.1 / 2.5 / 2.5), 2 large eggs (1 / 0 / 12.4), 1 tbsp low-sodium soy sauce (0.9 / 0.1 / 1.5), 1 tsp oil. Total about 21 g carbs, 7 g fiber, 20 g protein. 1 cup cooked white rice: 44.5 g carbs (USDA for all). **Reserved for Dec 31, 2026, video ready** (see "Ready videos").
 4. Tuna salad lettuce wraps.
 5. Crispy roasted chickpeas.
 6. Cottage cheese berry bowl.
@@ -71,7 +72,7 @@ Compute carbs and fiber per serving from USDA for each ingredient and give the s
 ### Move After Meals (one movement plus one study number)
 1. Seated calf raises ("soleus pushup"): up to 52% less glucose rise during a 3-hour glucose drink test in a small lab study (Hamilton 2022, iScience, PMC9404652; people were coached and kept going for all 3 hours). **Used Dec 21, 2026** (18 s version). Newest version: `scripts/samples/move-calf-raises-v3.json`, `reels/samples/move-calf-raises-v3.mp4`.
 2. Squat, calf-raise and knee-raise breaks, 3 minutes every 30 minutes of sitting: glucose iAUC after meals 14.7 vs 24.2 mmol·h/L, about 39% lower; 3-minute light walks 14.8 (Dempsey 2016, Diabetes Care, PubMed 27208318; 24 adults with type 2 diabetes, one lab day each, insulin users excluded). **Used Dec 24, 2026.** Pattern to copy: `scripts/samples/move-squat-breaks-v3.json`.
-3. Climbing stairs after a meal: 6 rounds up and down one 21-step flight, about 3 minutes, at 1 hour and 2 hours after eating; glucose AUC over 3 hours 428 vs 521 mmol/L×min, 18% lower (Honda 2016, BMJ Open Diabetes Res Care, PMC4964213; 16 adults with type 2 diabetes, small study). Extra fact: in 31 healthy young adults 3 minutes lowered glucose by 18.4 mg/dL at 30 min, 10 minutes by 10.0 (p = 0.020 between them; Moore 2024, PMC10987319). **Used Dec 28, 2026.** Pattern to copy: `scripts/samples/move-stairs-v3.json`.
+3. Climbing stairs after a meal: 6 rounds up and down one 21-step flight, about 3 minutes, at 1 hour and 2 hours after eating; glucose AUC over 3 hours 428 vs 521 mmol/L×min, 18% lower (Honda 2016, BMJ Open Diabetes Res Care, PMC4964213; 16 adults with type 2 diabetes, small study). Extra fact: in 31 healthy young adults 3 minutes lowered glucose by 18.4 mg/dL at 30 min, 10 minutes by 10.0 (p = 0.020 between them; Moore 2024, PMC10987319). **Used Dec 29, 2026.** Pattern to copy: `scripts/samples/move-stairs-v3.json`.
 4. Standing vs sitting after meals: small effect; walking breaks did more (Buffey 2022 review of 7 trials, PMC9325803).
 5. Short walking breaks during a long sit (2 min every 20 min, same review). Not "walk after dinner", which was posted Nov 25.
 6. Light housework after dinner (find a study first or skip).
