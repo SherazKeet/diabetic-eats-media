@@ -1,0 +1,137 @@
+{
+ "style": "spike",
+ "presenter": false,
+ "voice": "af_heart",
+ "speed": 1.12,
+ "bg_icons": [
+  "🥢",
+  "🥕",
+  "🥚"
+ ],
+ "title": "2-Minute Recipe: cauliflower fried rice",
+ "caption": "Fried rice with about 21 g of carbs for the whole bowl 🍳\n\nServes 1:\n1 tsp oil\n2 cups riced cauliflower, fresh or frozen\n1/2 cup frozen peas and carrots\n2 large eggs\n1 tbsp low-sodium soy sauce\n\nCook the cauliflower and veggies in a hot pan for 6 to 8 minutes, until soft. Push them to one side, scramble the eggs until fully set, then stir in the soy sauce.\n\nOne bowl has about 21 g of carbs, 7 g of fiber and 20 g of protein. For comparison, 1 cup of cooked white rice has about 45 g of carbs, and 1 cup of raw riced cauliflower about 5 g.\n\nWhat do you put in your fried rice?\n\nEducational only. Responses vary, check with your care team.\n\n#DiabeticEats #diabetes #type2diabetes #bloodsugar #cauliflowerrice",
+ "first_comment": "Numbers are worked out from USDA data. Tip: cook the cauliflower without a lid and don't stir it too much. The water steams off, so it stays fluffy instead of mushy.",
+ "scenes": [
+  {
+   "say": "Fried rice with just twenty one grams of carbs? Yes, the rice is cauliflower.",
+   "headline": "FRIED RICE, 21G CARBS",
+   "sub": "For the whole big bowl",
+   "pan": {
+    "toss": true,
+    "badge": [
+     "21G",
+     "CARBS"
+    ]
+   }
+  },
+  {
+   "say": "Cook two cups of riced cauliflower in a hot pan, with half a cup of peas and carrots.",
+   "headline": "HOT PAN",
+   "cues": [
+    "two",
+    "half"
+   ],
+   "pan": {
+    "add": [
+     [
+      "2 CUPS",
+      "riced cauliflower",
+      "cauliflower"
+     ],
+     [
+      "1/2 CUP",
+      "peas + carrots",
+      "veg"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Once it's soft, scramble in two eggs, then add a tablespoon of soy sauce.",
+   "headline": "ADD THE EGGS",
+   "cues": [
+    "two",
+    "tablespoon"
+   ],
+   "pan": {
+    "have": [
+     "cauliflower",
+     "veg"
+    ],
+    "add": [
+     [
+      "2",
+      "eggs, scrambled",
+      "egg"
+     ],
+     [
+      "1 TBSP",
+      "low-sodium soy sauce",
+      "soy"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "A cup of white rice has about forty five grams of carbs. Cauliflower has five.",
+   "headline": "CARBS IN 1 CUP",
+   "cues": [
+    "cup",
+    "cauliflower"
+   ],
+   "bars": [
+    [
+     "🍚",
+     "WHITE RICE",
+     45,
+     "G",
+     "bad"
+    ],
+    [
+     "cauliflower",
+     "CAULIFLOWER",
+     5,
+     "G",
+     "good"
+    ]
+   ],
+   "sub": "Cooked rice vs raw riced cauliflower"
+  },
+  {
+   "say": "Of the twenty one grams in your bowl, about seven are fiber.",
+   "headline": "THE WHOLE BOWL",
+   "cues": [
+    "twenty",
+    "seven"
+   ],
+   "dots": {
+    "cols": [
+     [
+      "🍳",
+      "ONE BOWL",
+      21,
+      7
+     ]
+    ],
+    "names": [
+     "CARBS",
+     "FIBER"
+    ]
+   }
+  },
+  {
+   "say": "With the eggs, you get twenty grams of protein. What do you put in yours?",
+   "headline": "20G OF PROTEIN TOO",
+   "pan": {
+    "toss": true
+   },
+   "ask": {
+    "text": "WHAT GOES IN YOURS?",
+    "emoji": [
+     "🍤",
+     "🌶️"
+    ]
+   }
+  }
+ ]
+}

@@ -144,6 +144,8 @@ def scene_events(sc, t0, dur):
         for k in range(len(sc["stairs"]["steps"])): ev.append(("pop", t0 + at(k, 0.2 + k*1.2)))
     if "timeline" in sc:
         for k in range(len(sc["timeline"])): ev.append(("pop", t0 + at(k, 0.2 + k*1.1)))
+    if "pan" in sc:
+        for k in range(len(sc["pan"].get("add") or [])): ev.append(("drop", t0 + at(k, 0.3 + k*1.2) + 0.2))
     if "wedge" in sc:
         for k in range(len(sc["wedge"]["parts"])): ev.append(("drop", t0 + at(k, 0.3 + k*0.8) + 0.15))
     if "dots" in sc:

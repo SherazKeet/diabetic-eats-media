@@ -46,6 +46,7 @@
   function emoji(ctx, ch, x, y, size, { rot = 0, alpha = 1, shadow = true } = {}) {
     if (!ch || size < 2) return;
     if (ch === 'stairs') { ctx.save(); ctx.globalAlpha *= alpha; stairIcon(ctx, x, y, size); ctx.restore(); return; }
+    if (ch === 'cauliflower') { ctx.save(); ctx.globalAlpha *= alpha; cauliflower(ctx, x, y, size); ctx.restore(); return; }
     if (ch === 'eggmuffin') { ctx.save(); ctx.globalAlpha *= alpha; eggMuffin(ctx, x, y, size); ctx.restore(); return; }
     if (ch === 'jasmine' || ch === 'basmati') { ctx.save(); ctx.globalAlpha *= alpha; riceBowl(ctx, x, y, size, ch === 'basmati'); ctx.restore(); return; }
     if (ch === 'raspberry' || ch === 'sugar') { ctx.save(); ctx.globalAlpha *= alpha; (ch === 'sugar' ? sugar : raspberries)(ctx, x, y, size); ctx.restore(); return; }   // foods with no emoji of their own
@@ -914,6 +915,67 @@
       ctx.restore();
     }
   }
+  function cauliflower(ctx, x, y, size) {
+    const s = size; ctx.save(); ctx.translate(x, y); ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2.5, s * 0.026); ctx.lineJoin = 'round';
+    [[-0.3, 0.12, -0.75], [0.3, 0.12, 0.75], [-0.16, 0.24, -0.35], [0.16, 0.24, 0.35]].forEach(([lx, ly, r], k) => { ctx.save(); ctx.translate(lx * s, ly * s); ctx.rotate(r); ctx.fillStyle = k < 2 ? '#5FA84C' : '#7CC061'; ctx.beginPath(); ctx.ellipse(0, 0, s * 0.15, s * 0.29, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); });
+    const F = [[-0.23, -0.02, 0.15], [0.23, -0.02, 0.15], [0, 0.03, 0.18], [-0.13, -0.18, 0.16], [0.13, -0.18, 0.16], [0, -0.25, 0.14], [0, -0.1, 0.17]];
+    F.forEach(([a, b, r]) => { ctx.fillStyle = '#FFF8E7'; ctx.beginPath(); ctx.arc(a * s, b * s, r * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+    F.forEach(([a, b, r], k) => { ctx.fillStyle = '#FFF8E7'; ctx.beginPath(); ctx.arc(a * s, b * s, r * s * 0.86, 0, Math.PI * 2); ctx.fill(); for (let i = 0; i < 6; i++) { const q = U.hash(i, 60 + k) * 6.28, d = U.hash(i, 61 + k) * r * s * 0.65; ctx.fillStyle = '#E9DDC0'; ctx.beginPath(); ctx.arc(a * s + Math.cos(q) * d, b * s + Math.sin(q) * d, s * 0.018, 0, Math.PI * 2); ctx.fill(); } });
+    ctx.restore();
+  }
+  // pan: a skillet on the heat. {"toss": true, "badge": ["21G", "CARBS"]}: the finished dish flies up and lands, over and over (hook, closing scene)
+  //      {"have": ["cauliflower"], "add": [["2 CUPS", "riced cauliflower", "cauliflower"], ["1/2 CUP", "peas + carrots", "veg"], ["2", "eggs, scrambled", "egg"], ["1 TBSP", "soy sauce", "soy"]]}: 2 of these per scene, each drops in on its cue
+  function sPan(ctx, sc, t, u) {
+    const d = sc.pan, y = headline(ctx, sc.headline, 395, u, { size: 100 }); if (sc.sub) subline(ctx, sc.sub, y + 6, u);
+    const toss = !!d.toss, add = d.add || [], rx = 335, ry = 122, cx = 440, cy = toss ? (sc.ask ? 1045 : 1150) : 930, T = 1.7;
+    const ph = toss ? (((t - sc.t0) / T + 0.24) % 1 + 1) % 1 : 0, tilt = toss ? Math.sin(ph * Math.PI * 2 + 0.6) * 0.05 : Math.sin(t * 3) * 0.008, lift = toss ? -Math.max(0, Math.sin((ph + 0.12) * Math.PI * 2)) * 26 : 0;
+    const lv = {}; (d.have || (toss ? ['cauliflower', 'veg', 'egg', 'soy'] : [])).forEach((k) => { lv[k] = 9; });
+    add.forEach((a, k) => { lv[a[2]] = u - cue(sc, k, 0.3 + k * 1.2); });
+    // flames
+    for (let i = 0; i < 9; i++) { const fx = cx - 210 + i * 52, fh = 34 + 14 * Math.sin(t * 13 + i * 2.1); ctx.fillStyle = i % 2 ? '#4FA3F7' : '#2E7BE0'; ctx.beginPath(); ctx.moveTo(fx - 17, cy + 168); ctx.quadraticCurveTo(fx - 15, cy + 168 - fh * 0.6, fx, cy + 168 - fh); ctx.quadraticCurveTo(fx + 15, cy + 168 - fh * 0.6, fx + 17, cy + 168); ctx.fill(); }
+    G.rrect(ctx, cx - 260, cy + 166, 520, 22, 10, { fill: '#4A4F5C', stroke: INK, lw: 4, seed: 960 });
+    ctx.save(); ctx.translate(cx, cy + lift); ctx.rotate(tilt);
+    ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 62; ctx.beginPath(); ctx.moveTo(rx - 10, 12); ctx.lineTo(rx + 215, -28); ctx.stroke(); ctx.strokeStyle = '#7A4A2A'; ctx.lineWidth = 50; ctx.stroke();
+    ctx.fillStyle = '#2C3038'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-rx, 0); ctx.bezierCurveTo(-rx + 20, 150, -rx + 90, 168, 0, 168); ctx.bezierCurveTo(rx - 90, 168, rx - 20, 150, rx, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#596070'; ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#3A3F4A'; ctx.beginPath(); ctx.ellipse(0, 8, rx - 24, ry - 16, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    const maxH = cy - (y + (sc.sub ? 78 : 26)) - 75;   // the highest bit stays under the headline
+    // the food: every bit keeps its place in the pan and, in a toss, its own flight
+    const soy = clamp((lv.soy === undefined ? -1 : lv.soy) / 0.8), mix = (a, b) => Math.round(lerp(a, b, soy)), cream = `rgb(${mix(255, 238)},${mix(248, 212)},${mix(231, 160)})`, bitsN = [];
+    [['cauliflower', 150], ['veg', 46], ['egg', 26]].forEach(([k, n], s) => { if (lv[k] === undefined || lv[k] <= 0) return; for (let i = 0; i < n; i++) { const a = U.hash(i, 970 + s * 5) * 6.283, r = Math.sqrt(U.hash(i, 971 + s * 5)) * 0.9; bitsN.push([k, i, Math.cos(a) * r, Math.sin(a) * r, U.hash(i, 972 + s * 5)]); } });
+    bitsN.sort((a, b) => a[3] - b[3]);
+    bitsN.forEach(([k, i, px, py, h]) => {
+      const inn = ease.outBounce(clamp((lv[k] - h * 0.3) / 0.5)), stir = toss ? 0 : Math.sin(t * 2.6 + i) * 5;
+      let x = px * (rx - 40) + stir, yy = py * (ry - 30) - (1 - r2(px, py)) * 26 - (1 - inn) * 420, rot = h * 6.28;
+      if (toss) { const q = ((ph - h * 0.10) % 1 + 1) % 1, f = q < 0.62 ? Math.sin(q / 0.62 * Math.PI) : 0, on = h > 0.18 ? 1 : 0.12; yy -= f * on * maxH * (0.36 + 0.64 * U.hash(i, 990)); x += f * on * (U.hash(i, 991) - 0.5) * 150 - f * on * 20; rot += q * 7 * on; }
+      if (inn <= 0) return;
+      ctx.save(); ctx.globalAlpha *= clamp((lv[k] - h * 0.3) / 0.1); ctx.translate(cx + x, cy + lift * 0.6 + yy); ctx.rotate(rot); ctx.strokeStyle = 'rgba(43,33,24,0.75)'; ctx.lineWidth = 2.5; ctx.beginPath();
+      if (k === 'cauliflower') { ctx.fillStyle = cream; ctx.roundRect(-13, -9, 26, 18, 8); }
+      else if (k === 'veg') { if (i % 2) { ctx.fillStyle = '#4CAF50'; ctx.arc(0, 0, 13, 0, 6.3); } else { ctx.fillStyle = '#F28C28'; ctx.roundRect(-12, -12, 24, 24, 5); } }
+      else { ctx.fillStyle = '#FFD447'; ctx.ellipse(0, 0, 27, 17, 0, 0, 6.3); }
+      ctx.fill(); ctx.stroke(); ctx.restore();
+    });
+    if (lv.soy !== undefined && lv.soy > 0 && lv.soy < 0.9) { ctx.save(); ctx.strokeStyle = '#5A2E12'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); const sx = cx + Math.sin(lv.soy * 9) * 130; ctx.moveTo(sx, cy - 260 + 60 * lv.soy); ctx.quadraticCurveTo(sx + 14, cy - 140, sx, cy - 20); ctx.stroke(); ctx.restore(); }
+    // steam
+    if (!toss) for (let i = 0; i < 3; i++) { const q = (t * 0.45 + i / 3) % 1; ctx.save(); ctx.globalAlpha *= 0.4 * Math.sin(q * Math.PI); ctx.strokeStyle = '#A99F92'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); for (let k = 0; k <= 8; k++) { const xx = cx - 150 + i * 150 + Math.sin(k * 0.8 + t * 3 + i) * 12, yy = cy - 125 - q * 80 - k * 8; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); ctx.restore(); }
+    add.forEach(([q, nm], k) => {
+      const a = pop(u - cue(sc, k, 0.3 + k * 1.2), 0.3); if (a <= 0) return;
+      const cw = 880, ch = 108, yy = 1190 + k * 122;
+      ctx.save(); ctx.translate(CX, yy); ctx.scale(a, a); card(ctx, -cw / 2, -ch / 2, cw, ch, { seed: 965 + k, fill: '#FFFFFF' });
+      const qw = G.measure(ctx, q, 62, HEAD, 400), ns = Math.min(52, Math.floor(52 * (cw - qw - 110) / G.measure(ctx, nm, 52, BODY, 800)));
+      G.text(ctx, q, -cw / 2 + 36, 3, { size: 62, fam: HEAD, weight: 400, color: LOOK.accent, baseline: 'middle', boil: 0 });
+      G.text(ctx, nm, -cw / 2 + 64 + qw, 3, { size: ns, fam: BODY, weight: 800, color: INK, baseline: 'middle', boil: 0 }); ctx.restore();
+    });
+    if (d.badge) {
+      const [v, lab] = d.badge, b = 1 + Math.sin(t * 5) * 0.03;
+      ctx.save(); ctx.translate(W - 185, cy - 300); ctx.rotate(0.1); ctx.scale(b, b);
+      G.ellipse(ctx, 0, 0, 145, 145, { fill: '#2FA45F', stroke: INK, lw: 6, seed: 966 });
+      G.text(ctx, v, 0, -20, { size: 98, fam: HEAD, weight: 400, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 });
+      G.text(ctx, lab, 0, 58, { size: 42, fam: BODY, weight: 800, color: '#FFFFFF', align: 'center', baseline: 'middle', boil: 0 }); ctx.restore();
+    }
+  }
+  const r2 = (a, b) => Math.min(1, a * a + b * b);
   // timeline: [["🍽️", "0 H", "YOU EAT"], ["climb", "1 HOUR", "3 MINUTES"], ...]: what to do when, top to bottom, one row per cue ("climb" shows the person on the stairs)
   function sTimeline(ctx, sc, t, u) {
     const rows = sc.timeline, n = rows.length, y = headline(ctx, sc.headline, 395, u, { size: 96 }) + 30, rh = (1310 - y) / n, lx = 235;
@@ -1083,7 +1145,7 @@
     G.text(ctx, label || 'SPIKE METER', cx, cy + 34, { size: 24, fam: BODY, weight: 800, color: '#6B5B4E', align: 'center', baseline: 'middle', boil: 0 });
   }
 
-  const KINDS = [['curve', (c, s, t, u) => { sCurve(c, s, t, u); answer(c, s, t); }], ['bars', sBars], ['dots', sDots], ['wedge', sWedge], ['hero', sHero], ['stairs', sStairs], ['timeline', sTimeline], ['tin', sTin], ['jar', sJar], ['act', sAct], ['guess', sGuess], ['cubes', sCubes], ['tier', sTier], ['grid', sGrid], ['fight', sFight], ['quiz', sQuiz], ['reveal', sReveal], ['plate', sPlate], ['rank', sRank],
+  const KINDS = [['curve', (c, s, t, u) => { sCurve(c, s, t, u); answer(c, s, t); }], ['bars', sBars], ['dots', sDots], ['wedge', sWedge], ['hero', sHero], ['stairs', sStairs], ['timeline', sTimeline], ['pan', sPan], ['tin', sTin], ['jar', sJar], ['act', sAct], ['guess', sGuess], ['cubes', sCubes], ['tier', sTier], ['grid', sGrid], ['fight', sFight], ['quiz', sQuiz], ['reveal', sReveal], ['plate', sPlate], ['rank', sRank],
     ['steps', (c, s, t, u) => sList(c, s, t, u, true)], ['items', (c, s, t, u) => sList(c, s, t, u, false)],
     ['swap', sSwap], ['stat', sStat], ['character', sPresenter], ['presenter', sPresenter], ['emoji', sEmoji]];
 
@@ -1091,7 +1153,7 @@
     if (!sc.ask) return;
     const dur = sc.t1 - sc.t0, a = pop(u - Math.min(1.2, dur * 0.4), 0.4); if (a <= 0) return;
     const txt = typeof sc.ask === 'string' ? sc.ask : sc.ask.text, ems = (sc.ask.emoji || []).concat(SPIKE ? [] : ['👇']);   // spike: a real question, no "comment below" pointer (Facebook demotes engagement bait)
-    const fs = SPIKE ? 50 : 44, tw = G.measure(ctx, txt, fs, BODY, 800), w = tw + 70 + ems.length * 68, h = SPIKE ? 108 : 96, y = ((sc.character || sc.presenter) ? 700 : SPIKE && (sc.act || sc.jar || sc.hero || sc.stairs) ? 1256 : 1225) + Math.sin(t * 4) * 4;
+    const fs = SPIKE ? 50 : 44, tw = G.measure(ctx, txt, fs, BODY, 800), w = tw + 70 + ems.length * 68, h = SPIKE ? 108 : 96, y = ((sc.character || sc.presenter) ? 700 : SPIKE && (sc.act || sc.jar || sc.hero || sc.stairs || sc.pan) ? 1256 : 1225) + Math.sin(t * 4) * 4;
     ctx.save(); ctx.translate(CX, y); ctx.scale(a * Math.min(1, (W - 80) / w), a * Math.min(1, (W - 80) / w));
     G.rrect(ctx, -w / 2, -h / 2, w, h, h / 2, { fill: GOLD, stroke: INK, lw: 5, seed: 151 });
     G.text(ctx, txt, -w / 2 + 34, 3, { size: fs, fam: BODY, weight: 800, color: INK, baseline: 'middle', boil: 0 });

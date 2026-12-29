@@ -12,7 +12,7 @@ Facebook page **Diabetic Eats**, Metricool brand/blogId **`8110748`**, timezone 
 | Day of month | Style | Script key |
 |---|---|---|
 | 1, 4, 7, 10, 13, 16, 19 (Dec: 22, 25, 29) | Spike Check | `"style": "spike"`, `curve` hook, then `bars` / `dots` |
-| 2, 5, 8, 11, 14, 17, 20 (Dec: 23, 27, 30) | 2-Minute Recipe | `"style": "spike"`, `jar`, `hero` or `plate` hook showing the finished dish, then `jar` / `tin` / `steps`, `dots` / `bars` |
+| 2, 5, 8, 11, 14, 17, 20 (Dec: 23, 27, 30) | 2-Minute Recipe | `"style": "spike"`, `pan`, `jar`, `hero` or `plate` hook showing the finished dish, then `jar` / `tin` / `steps`, `dots` / `bars` |
 | 3, 6, 9, 12, 15, 18 (Dec: 24, 28, 31) | Move After Meals | `"style": "spike"`, `act` or `stairs` hook (a person doing the move), then `act` zoom, `timeline`, `curve`, `bars` |
 
 **Dec 27 to 31, 2026 run one day later than the usual pattern**, because no reel went up on Dec 26: Dec 27 Recipe, Dec 28 Move, Dec 29 Spike Check, Dec 30 Recipe, Dec 31 Move. Use these days, not `(day - 1) % 3`. The usual pattern starts again on Jan 1 (Spike Check).
@@ -31,11 +31,11 @@ December's 33–36 s cartoon showdowns got a median of 209 views, 2–3 s averag
 ## Ready videos (use as they are, don't render another)
 | Date | Style | Video | Script (has `title`, `caption`, `first_comment`) |
 |---|---|---|---|
-| 2026-12-29 | Spike Check: watermelon vs a donut | `reels/samples/spike-check-watermelon-donut-v3.mp4` | `scripts/samples/spike-check-watermelon-donut-v3.json` |
+| 2026-12-30 | 2-Minute Recipe: cauliflower fried rice | `reels/samples/recipe-cauliflower-fried-rice-v3.mp4` | `scripts/samples/recipe-cauliflower-fried-rice-v3.json` |
 
 **Go by the Date column.** Use only the row whose date is today, and use it even if the day-of-month pattern gives another style. These dates were changed on Dec 27, so a copy of a video elsewhere may have an older date in its file name: ignore that date.
 
-On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists". (Sheraz got an early copy of the watermelon video on Dec 27. It still goes out on the date above.)
+On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists".
 
 ## Topic lists (use the next unused topic of the day's style)
 Before using a topic, check `posted.md` and the page's last 60 days of captions (Metricool `getAnalyticsDataByMetrics`, metrics `FBRE02`, `FBRE05`) so nothing repeats. Mark used topics in `posted.md`. **Verify every number with a source before rendering** (GI: Atkinson 2008 international tables, PMC2584181, or LPI Oregon State; carbs/fiber: USDA FoodData Central; movement: the study itself). If a number can't be sourced, swap in another topic and say so in the summary. When a list runs out, add new topics that pass the same checks.
@@ -53,7 +53,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 1. White bread vs table sugar: GI 75 vs 65 (sucrose is half fructose). **Used Dec 22, 2026.** Pattern to copy: `scripts/samples/spike-check-bread-vs-sugar-v3.json`, `reels/samples/spike-check-bread-vs-sugar-v3.mp4`.
 2. Jasmine vs basmati rice: GI 91 vs 59 when the same 75 healthy men ate both (Tan 2015, Br J Nutr 113:1228); amylose 11–18% vs 20–25%; 1/3 cup cooked = 15 g carbs either way (CDC). **Used Dec 25, 2026.** Pattern to copy: `scripts/samples/spike-check-jasmine-basmati-v3.json`.
 3. Whole wheat vs white bread: nearly the same GI (about 74 vs 75). The surprise is the hook.
-4. Watermelon vs a donut (changed from strawberries, which have no fresh-fruit value in Atkinson 2008): older tables give both GI 76 (Atkinson 2008; LPI Oregon State); the 2021 tables put watermelon at 50, the average of 4 varieties tested in Malaysia (glycemicindex.com). USDA: 1 cup diced (152 g) 11.5 g carbs, 1 wedge (286 g) 21.6 g, 91% water; 1 medium glazed donut 26.6 g. **Reserved for Dec 29, 2026, video ready** (see "Ready videos").
+4. Watermelon vs a donut (changed from strawberries, which have no fresh-fruit value in Atkinson 2008): older tables give both GI 76 (Atkinson 2008; LPI Oregon State); the 2021 tables put watermelon at 50, the average of 4 varieties tested in Malaysia (glycemicindex.com). USDA: 1 cup diced (152 g) 11.5 g carbs, 1 wedge (286 g) 21.6 g, 91% water; 1 medium glazed donut 26.6 g. **Used Dec 29, 2026.** Pattern to copy: `scripts/samples/spike-check-watermelon-donut-v3.json`.
 5. Brown vs white rice: about 68 vs 73. Smaller gap than people think, so portion matters.
 6. Mango vs pineapple, per cup.
 7. Freshly cooked vs cooled and reheated rice (resistant starch). Find the study before using it.
@@ -61,7 +61,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 ### 2-Minute Recipe (3–4 steps, carbs and fiber per serving)
 1. Chia pudding: 1 oz chia (11.9 g carbs, 9.75 g fiber, USDA FDC 170554), 3/4 cup unsweetened almond milk (~1 g, varies by brand), vanilla, ½ cup raspberries (~7.5 g carbs, 4 g fiber). About 20 g carbs, 14 g fiber. **Used Dec 23, 2026.** Pattern to copy: `scripts/samples/recipe-chia-pudding-v3.json`, `reels/samples/recipe-chia-pudding-v3.mp4`.
 2. Veggie egg muffins: 6 large eggs, 1 cup raw spinach, 1/2 cup chopped red pepper, 1/2 cup shredded cheddar, makes 6 (USDA: whole tin 9.2 g carbs, 2.2 g fiber, 52.9 g protein). 2 muffins: about 3 g carbs, under 1 g fiber, 18 g protein; a medium plain bagel has 56 g carbs. 350°F, 20 to 25 min, to 160°F inside. **Used Dec 27, 2026.** Pattern to copy: `scripts/samples/recipe-egg-muffins-v3.json`.
-3. Cauliflower fried rice with egg.
+3. Cauliflower fried rice, one big bowl: 2 cups raw riced cauliflower (214 g: 10.6 g carbs, 4.3 g fiber, 4.1 g protein), 1/2 cup frozen peas and carrots (8.1 / 2.5 / 2.5), 2 large eggs (1 / 0 / 12.4), 1 tbsp low-sodium soy sauce (0.9 / 0.1 / 1.5), 1 tsp oil. Total about 21 g carbs, 7 g fiber, 20 g protein. 1 cup cooked white rice: 44.5 g carbs (USDA for all). **Reserved for Dec 30, 2026, video ready** (see "Ready videos").
 4. Tuna salad lettuce wraps.
 5. Crispy roasted chickpeas.
 6. Cottage cheese berry bowl.
@@ -94,9 +94,10 @@ Never say a movement "lowers blood sugar" without the study's size and setting (
      - `act`: `{"pose": "calf_raise", "vs": "sit", "labels": [..]}` side by side, or one person: `"zoom": true` (lower leg), `"follow": true` with cues `[lift, lower, repeat]`, `"highlight": true` + `"label": "SOLEUS"`, or `"poses": [["squat", "HALF SQUATS"], ...]` to switch moves, one per cue. Poses: `sit`, `calf_raise`, `stand`, `heel_raise`, `squat`, `march`, `walk`.
      - `stairs`: a person on a moving staircase with a rail. `{"dir": "climb" | "descend", "badge": ["18%", "LOWER", "BLOOD SUGAR"]}`, or `"steps": [["climb", "UP"], ["descend", "DOWN"], ...]` to turn around and change the word on each cue.
      - `timeline`: `[["🥗", "0 H", "YOU EAT"], ["climb", "1 H", "3 MINUTES"], ...]`: when to do what, one row per cue (3 rows fit best). `"climb"` shows the person on the stairs; any emoji works too.
+     - `pan`: a skillet on the heat. `{"toss": true, "badge": ["21G", "CARBS"]}`: the food flies up and lands, over and over (a good recipe hook, moves from frame 0; also works with an `ask`). `{"have": ["cauliflower", "veg"], "add": [["2", "eggs, scrambled", "egg"], ["1 TBSP", "low-sodium soy sauce", "soy"]]}`: 2 ingredients per scene drop in on their cues. Kinds: `cauliflower` (white grains), `veg` (peas and carrots), `egg`, `soy`.
      - `steps`: `[emoji, label]`, labels up to 25 characters. `emoji`: the closing scene only.
      - `wedge`: `{"parts": [["basmati", "RICE", 0.25], ["🥦", "VEGGIES", 0.5], ["🍗", "PROTEIN", 0.25]]}`: a plate divided to scale, one part per cue.
-     - `"raspberry"`, `"sugar"` (cubes), `"jasmine"` and `"basmati"` (rice bowls), `"eggmuffin"` and `"stairs"` work anywhere an emoji does, since no emoji exists for them. Never show a different food's emoji in place of the real one.
+     - `"raspberry"`, `"sugar"` (cubes), `"jasmine"` and `"basmati"` (rice bowls), `"eggmuffin"`, `"cauliflower"` and `"stairs"` work anywhere an emoji does, since no emoji exists for them. Never show a different food's emoji in place of the real one.
 3. Render:
    - With Chrome: `bash studio/make.sh scripts/YYYY-MM-DD.json reels/diabetic-eats-YYYY-MM-DD.mp4`
    - **No Chrome** (fallback, works in a fresh cloud session):
