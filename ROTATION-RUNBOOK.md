@@ -31,12 +31,11 @@ December's 33–36 s cartoon showdowns got a median of 209 views, 2–3 s averag
 ## Ready videos (use as they are, don't render another)
 | Date | Style | Video | Script (has `title`, `caption`, `first_comment`) |
 |---|---|---|---|
-| 2026-12-30 | Spike Check: watermelon vs a donut | `reels/samples/spike-check-watermelon-donut-v3.mp4` | `scripts/samples/spike-check-watermelon-donut-v3.json` |
 | 2026-12-31 | 2-Minute Recipe: cauliflower fried rice | `reels/samples/recipe-cauliflower-fried-rice-v3.mp4` | `scripts/samples/recipe-cauliflower-fried-rice-v3.json` |
 
 **Go by the Date column.** Use only the row whose date is today, and use it even if the day-of-month pattern gives another style. These dates were last changed on Dec 29, so a copy of a video elsewhere may have an older date in its file name: ignore that date.
 
-On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists". (Sheraz got early copies of both videos by Dec 29. Neither had gone up by then, so they still go out on the dates above.)
+On a date listed here: skip the script and render steps, send this video with the title, caption and first comment from its JSON word for word, and do the usual logging. Facts and picture were checked when it was made. A video listed here has **not** been sent to Sheraz yet, so it doesn't count as "a reel for today already exists". (Sheraz got an early copy of the fried rice video on Dec 29. It still goes out on the date above.)
 
 ## Topic lists (use the next unused topic of the day's style)
 Before using a topic, check `posted.md` and the page's last 60 days of captions (Metricool `getAnalyticsDataByMetrics`, metrics `FBRE02`, `FBRE05`) so nothing repeats. Mark used topics in `posted.md`. **Verify every number with a source before rendering** (GI: Atkinson 2008 international tables, PMC2584181, or LPI Oregon State; carbs/fiber: USDA FoodData Central; movement: the study itself). If a number can't be sourced, swap in another topic and say so in the summary. When a list runs out, add new topics that pass the same checks.
@@ -54,7 +53,7 @@ Before using a topic, check `posted.md` and the page's last 60 days of captions 
 1. White bread vs table sugar: GI 75 vs 65 (sucrose is half fructose). **Used Dec 22, 2026.** Pattern to copy: `scripts/samples/spike-check-bread-vs-sugar-v3.json`, `reels/samples/spike-check-bread-vs-sugar-v3.mp4`.
 2. Jasmine vs basmati rice: GI 91 vs 59 when the same 75 healthy men ate both (Tan 2015, Br J Nutr 113:1228); amylose 11–18% vs 20–25%; 1/3 cup cooked = 15 g carbs either way (CDC). **Used Dec 25, 2026.** Pattern to copy: `scripts/samples/spike-check-jasmine-basmati-v3.json`.
 3. Whole wheat vs white bread: nearly the same GI (about 74 vs 75). The surprise is the hook.
-4. Watermelon vs a donut (changed from strawberries, which have no fresh-fruit value in Atkinson 2008): older tables give both GI 76 (Atkinson 2008; LPI Oregon State); the 2021 tables put watermelon at 50, the average of 4 varieties tested in Malaysia (glycemicindex.com). USDA: 1 cup diced (152 g) 11.5 g carbs, 1 wedge (286 g) 21.6 g, 91% water; 1 medium glazed donut 26.6 g. **Reserved for Dec 30, 2026, video ready** (see "Ready videos").
+4. Watermelon vs a donut (changed from strawberries, which have no fresh-fruit value in Atkinson 2008): older tables give both GI 76 (Atkinson 2008; LPI Oregon State); the 2021 tables put watermelon at 50, the average of 4 varieties tested in Malaysia (glycemicindex.com). USDA: 1 cup diced (152 g) 11.5 g carbs, 1 wedge (286 g) 21.6 g, 91% water; 1 medium glazed donut 26.6 g. **Used Dec 30, 2026.** Pattern to copy: `scripts/samples/spike-check-watermelon-donut-v3.json`.
 5. Brown vs white rice: about 68 vs 73. Smaller gap than people think, so portion matters.
 6. Mango vs pineapple, per cup.
 7. Freshly cooked vs cooled and reheated rice (resistant starch). Find the study before using it.
