@@ -1,5 +1,42 @@
 # Diabetic Eats – Daily Reel Rotation Runbook
 
+## From Dec 31, 2026: four new kinds of reel (this section comes first)
+
+Sheraz chose these on Dec 31, 2026. They **replace** Spike Check, 2-Minute Recipe and Move After Meals. Don't make or post those three any more, and don't use the "Ready videos" table below. Everything under "The old rotation" is kept only for its sources, the duplicate check and the posting steps.
+
+| Kind | For | Look | Length |
+|---|---|---|---|
+| **True story** | Real people in diabetes history, or one everyday person and a study | Cartoon true-story look with a narrator and word captions | 45 to 55 s |
+| **Food fight** | Two foods compared | 1990s arcade fighting game in pixel art, three rounds | 30 to 35 s |
+| **Recipe** | One dish people can cook | Cut paper filmed from above, moved by hand | 30 to 35 s |
+| **Moves** | One to four moves, or when to move | Neon tubes on a dark street, with light trails | 35 to 40 s |
+
+They take turns, one reel a day from the 1st to the 20th, never the same kind two days in a row. The day-by-day plan with sources, `STORIES.md`, and the drawing kit are in the project's shared folder under `new-style/`, not in this repo.
+
+### Logo rule
+Use only the page's previous logo: a circle with an apple, a red drop with a white cross, a meter and "Diabetic Eats". It goes on every end card. **Never** use the drop with a fork, or options A or B. Look at the end card before sending.
+
+### How to make each kind
+The kit's `README.md` has the setup and commands. For every reel: write the lines, make the voice, time every picture and sound from the real word times, draw, add the sound, then check.
+- **True story** (example `rice`): one person, one obstacle, one turn, one thing to use today. Dates and quotes only from the source. Invented people are never shown as real patients.
+- **Food fight** (example `f1`): normal servings, named on screen. Round 1 carbs, round 2 fiber or protein, round 3 a surprise where the loser wins something true. Don't say a food raises blood sugar more unless a study compared the two.
+- **Recipe** (example `f2`): each amount on screen as it lands, temperature in F and C, carbs per serving. Full recipe in the caption, in our own words. Name the recipe's owner on the end card.
+- **Moves** (example `f3`): each move from start to finish, at least twice, with the working muscle lit up. Give a chair to hold for anything on the toes. Say the study's size and who was in it, and who should ask their doctor first (foot, heart or balance problems, insulin).
+
+### Rules for all four
+1. The first picture and first line show the question, and the reel answers it before the end card.
+2. Read every number at its source on the day, and write down where it was read.
+3. No cures, no medicine advice, no quick full-white flashes.
+4. One real question at the end. Sources go in the first comment, with a line that the voice is made by a computer.
+5. Don't bring back the looks Sheraz turned down: 3D liver, teaspoon and toy samples, see-through body, phone chat, real video, pencil notebook.
+
+### Checks before sending
+Look at frames across the whole reel, the first frame, the logo and every word on the end card. Loudness is about -14 LUFS. Save the title, caption, first comment and sources in a text file beside the video. Send it to Sheraz first: **a reel is scheduled only after their yes**, for 6:30 PM Asia/Karachi, never more than one a day. Then log it in `posted.md`.
+
+---
+
+# The old rotation (until Dec 30, 2026)
+
 This replaces `RUNBOOK.md` for daily reels. Where the routine's own prompt sets other dates (such as a daily reel through Dec 31, 2026), follow the prompt. `RUNBOOK.md`, `performance.md` and `posted.md` stay as history and for the duplicate check.
 
 Facebook page **Diabetic Eats**, Metricool brand/blogId **`8110748`**, timezone **`Asia/Karachi`**. Audience is international (mainly US/UK): US spelling, US/UK foods.
