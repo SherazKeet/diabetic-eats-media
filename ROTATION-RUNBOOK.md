@@ -1,8 +1,8 @@
 # Diabetic Eats – Daily Reel Rotation Runbook
 
-## From Dec 31, 2026: four new kinds of reel (this section comes first)
+## From Dec 31, 2026: new kinds of reel (this section comes first)
 
-Sheraz chose these on Dec 31, 2026. They **replace** Spike Check, 2-Minute Recipe and Move After Meals. Don't make or post those three any more, and don't use the "Ready videos" table below. Everything under "The old rotation" is kept only for its sources, the duplicate check and the posting steps.
+Sheraz chose the first four on Dec 31, 2026, and asked for the fifth, the cartoon mystery, on Jan 2, 2027. They **replace** Spike Check, 2-Minute Recipe and Move After Meals. Don't make or post those three any more, and don't use the "Ready videos" table below. Everything under "The old rotation" is kept only for its sources, the duplicate check and the posting steps.
 
 | Kind | For | Look | Length |
 |---|---|---|---|
@@ -10,8 +10,9 @@ Sheraz chose these on Dec 31, 2026. They **replace** Spike Check, 2-Minute Recip
 | **Food fight** | Two foods compared | 1990s arcade fighting game in pixel art, three rounds | 30 to 35 s |
 | **Recipe** | One dish people can cook | Cut paper filmed from above, moved by hand | 30 to 35 s |
 | **Moves** | One to four moves, or when to move | Neon tubes on a dark street, with light trails | 35 to 40 s |
+| **Cartoon mystery** | "Why does this happen to me?": a puzzling number or feeling, solved inside the body or the device | Soft rounded cartoon with no outlines, a live blood sugar gauge, small characters inside | 40 to 50 s |
 
-They take turns, one reel a day from the 1st to the 20th, never the same kind two days in a row. The day-by-day plan with sources, `STORIES.md`, and the drawing kit are in the project's shared folder under `new-style/`, not in this repo.
+They take turns, one reel a day from the 1st to the 20th, never the same kind two days in a row. From Jan 7 to 20, 2027, the cartoon mystery runs about every second day. The day-by-day plan with sources, `STORIES.md`, and the drawing kit are in the project's shared folder under `new-style/`, not in this repo.
 
 ### Logo rule
 Use only the page's previous logo: a circle with an apple, a red drop with a white cross, a meter and "Diabetic Eats". It goes on every end card. **Never** use the drop with a fork, or options A or B. Look at the end card before sending.
@@ -22,8 +23,9 @@ The kit's `README.md` has the setup and commands. For every reel: write the line
 - **Food fight** (example `f1`): normal servings, named on screen. Round 1 carbs, round 2 fiber or protein, round 3 a surprise where the loser wins something true. Don't say a food raises blood sugar more unless a study compared the two.
 - **Recipe** (example `f2`): each amount on screen as it lands, temperature in F and C, carbs per serving. Full recipe in the caption, in our own words. Name the recipe's owner on the end card.
 - **Moves** (example `f3`): each move from start to finish, at least twice, with the working muscle lit up. Give a chair to hold for anything on the toes. Say the study's size and who was in it, and who should ask their doctor first (foot, heart or balance problems, insulin).
+- **Cartoon mystery** (example `m1`): an everyday person with a puzzling number in the first second, a look inside where small characters act out one cause, one thing to do, and when to ask the care team. Use a study's numbers or mark them as an example. Never make a high or low reading sound safe to ignore.
 
-### Rules for all four
+### Rules for all five
 1. The first picture and first line show the question, and the reel answers it before the end card.
 2. Read every number at its source on the day, and write down where it was read.
 3. No cures, no medicine advice, no quick full-white flashes.
